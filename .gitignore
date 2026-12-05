@@ -26,3 +26,4 @@ dist-ssr
 # OneDrive / Windows
 desktop.ini
 .env
+tracker/

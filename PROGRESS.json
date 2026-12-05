@@ -3,7 +3,7 @@
   "updated": "2026-12-05",
   "currentSlice": 1,
   "previewUrl": null,
-  "trackerArtifactUrl": null,
+  "trackerArtifactUrl": "https://claude.ai/artifact/GqAfPZCWXEG8mKPhktLeRp",
   "slices": [
     {
       "id": 1,
@@ -253,5 +253,6 @@
       "submitted": null,
       "approved": null
     }
-  ]
+  ],
+  "trackerArtifactSlug": "8032bc36-47e7-4989-9f02-b6f0ede207db"
 }
