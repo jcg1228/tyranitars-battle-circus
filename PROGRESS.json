@@ -1,0 +1,257 @@
+{
+  "project": "Tyranitar's Battle Circus",
+  "updated": "2026-12-05",
+  "currentSlice": 1,
+  "previewUrl": null,
+  "trackerArtifactUrl": null,
+  "slices": [
+    {
+      "id": 1,
+      "title": "Setup and research",
+      "status": "Building",
+      "checklist": [
+        {
+          "item": "Repo builds",
+          "done": true
+        },
+        {
+          "item": "Site deploys to a public URL",
+          "done": false
+        },
+        {
+          "item": "Supabase connects",
+          "done": false
+        },
+        {
+          "item": "NOTES.md answers every item in section 3",
+          "done": true
+        }
+      ],
+      "howToTest": [],
+      "feedback": [],
+      "started": "2026-12-05",
+      "submitted": null,
+      "approved": null
+    },
+    {
+      "id": 2,
+      "title": "Data and pool",
+      "status": "Not started",
+      "checklist": [
+        {
+          "item": "The legal list matches the real format",
+          "done": false
+        },
+        {
+          "item": "The 3 buckets are sized sensibly",
+          "done": false
+        },
+        {
+          "item": "20 generated pools in a row pass the balance checks",
+          "done": false
+        },
+        {
+          "item": "Anchors always come from Mid",
+          "done": false
+        },
+        {
+          "item": "The dev pool page works on my phone",
+          "done": false
+        }
+      ],
+      "howToTest": [],
+      "feedback": [],
+      "started": null,
+      "submitted": null,
+      "approved": null
+    },
+    {
+      "id": 3,
+      "title": "Look and feel",
+      "status": "Not started",
+      "checklist": [
+        {
+          "item": "Home and rules screens match section 5: retro Pokémon colors, pixel headings, Game Boy text boxes, circus theme, Tyranitar host",
+          "done": false
+        },
+        {
+          "item": "No Poké Ball or official logos anywhere",
+          "done": false
+        }
+      ],
+      "howToTest": [],
+      "feedback": [],
+      "started": null,
+      "submitted": null,
+      "approved": null
+    },
+    {
+      "id": 4,
+      "title": "Profiles and trainers",
+      "status": "Not started",
+      "checklist": [
+        {
+          "item": "Creating a player opens the trainer creator",
+          "done": false
+        },
+        {
+          "item": "All 6 part toggles and the sidekick save",
+          "done": false
+        },
+        {
+          "item": "The phone remembers who I am",
+          "done": false
+        }
+      ],
+      "howToTest": [],
+      "feedback": [],
+      "started": null,
+      "submitted": null,
+      "approved": null
+    },
+    {
+      "id": 5,
+      "title": "Rooms and lobby",
+      "status": "Not started",
+      "checklist": [
+        {
+          "item": "Three phones can join one room by link",
+          "done": false
+        },
+        {
+          "item": "Settings sync live",
+          "done": false
+        },
+        {
+          "item": "The rules screen shows the room's real settings",
+          "done": false
+        }
+      ],
+      "howToTest": [],
+      "feedback": [],
+      "started": null,
+      "submitted": null,
+      "approved": null
+    },
+    {
+      "id": 6,
+      "title": "Draft",
+      "status": "Not started",
+      "checklist": [
+        {
+          "item": "A full 3-player draft works on three phones with no double picks",
+          "done": false
+        },
+        {
+          "item": "Timeouts auto-pick",
+          "done": false
+        },
+        {
+          "item": "Refreshing mid-draft restores the state",
+          "done": false
+        },
+        {
+          "item": "Cries play on picks",
+          "done": false
+        }
+      ],
+      "howToTest": [],
+      "feedback": [],
+      "started": null,
+      "submitted": null,
+      "approved": null
+    },
+    {
+      "id": 7,
+      "title": "Build phase",
+      "status": "Not started",
+      "checklist": [
+        {
+          "item": "Pasted exports are checked against the player's roster (format validation dropped for v1 by decision 2026-12-05)",
+          "done": false
+        },
+        {
+          "item": "Picking 6 produces a team Showdown accepts on import",
+          "done": false
+        }
+      ],
+      "howToTest": [],
+      "feedback": [],
+      "started": null,
+      "submitted": null,
+      "approved": null
+    },
+    {
+      "id": 8,
+      "title": "Game modes",
+      "status": "Not started",
+      "checklist": [
+        {
+          "item": "Round Robin schedules and scores correctly",
+          "done": false
+        },
+        {
+          "item": "King of the Hill rotates the queue and handles draws, MVP rests and clean sweeps",
+          "done": false
+        },
+        {
+          "item": "Tests cover both modes",
+          "done": false
+        }
+      ],
+      "howToTest": [],
+      "feedback": [],
+      "started": null,
+      "submitted": null,
+      "approved": null
+    },
+    {
+      "id": 9,
+      "title": "Results",
+      "status": "Not started",
+      "checklist": [
+        {
+          "item": "A real saved replay produces the right winner, KOs and MVP",
+          "done": false
+        },
+        {
+          "item": "The manual fallback works",
+          "done": false
+        },
+        {
+          "item": "Victory, draw and crown screens show trainers, sidekicks and the MVP sprite",
+          "done": false
+        }
+      ],
+      "howToTest": [],
+      "feedback": [],
+      "started": null,
+      "submitted": null,
+      "approved": null
+    },
+    {
+      "id": 10,
+      "title": "Records and polish",
+      "status": "Not started",
+      "checklist": [
+        {
+          "item": "Standings, streaks, seasons and player pages are correct",
+          "done": false
+        },
+        {
+          "item": "Empty, loading and error states are handled",
+          "done": false
+        },
+        {
+          "item": "Everything feels fast on a phone",
+          "done": false
+        }
+      ],
+      "howToTest": [],
+      "feedback": [],
+      "started": null,
+      "submitted": null,
+      "approved": null
+    }
+  ]
+}

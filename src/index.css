@@ -1,0 +1,75 @@
+/* Slice 1 base styles only. The full design system arrives in slice 3. */
+:root {
+  --ink: #1a1a22;
+  --paper: #fffdf5;
+  --red: #d42a2a;
+  --gold: #f8c820;
+  --blue: #2a5bd4;
+  --muted: #5a5a66;
+  --ok: #1f7a3a;
+  --fail: #b3261e;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--ink);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: repeating-linear-gradient(90deg, #b81f1f 0 48px, #e8e2d4 48px 96px); }
+
+.page {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 24px 32px;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+@media (max-width: 600px) { .page { margin: 0; padding: 16px; box-shadow: none; border-width: 0 0 4px; } }
+
+.pixel { font-family: 'Press Start 2P', monospace; line-height: 1.5; }
+h1.pixel { font-size: 20px; color: var(--red); margin-top: 0; }
+a { color: var(--blue); font-weight: 700; }
+.muted { color: var(--muted); font-size: 14px; }
+
+.textbox {
+  display: flex; align-items: center; gap: 16px;
+  border: 4px solid var(--ink); border-radius: 6px;
+  padding: 12px 16px; background: #fff;
+  box-shadow: inset 0 0 0 3px #d9d4c4;
+}
+.textbox p { margin: 0; }
+.host-sprite { image-rendering: pixelated; flex: none; }
+
+.links { display: flex; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+.links a { min-height: 44px; display: inline-flex; align-items: center; }
+
+.progress { height: 20px; border: 3px solid var(--ink); background: #e8e2d4; margin: 16px 0 8px; }
+.progress-fill { height: 100%; background: var(--gold); }
+
+.slices { list-style: none; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.slice { border: 3px solid var(--ink); padding: 12px 14px; background: #fff; }
+.slice-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.slice-num { font-size: 12px; background: var(--ink); color: var(--gold); padding: 4px 6px; }
+.slice-title { font-weight: 800; flex: 1; }
+.badge { font-size: 13px; font-weight: 800; padding: 2px 8px; border: 2px solid var(--ink); white-space: nowrap; }
+.s-none { background: #eee; }
+.s-building { background: #cfe0ff; }
+.s-review { background: var(--gold); }
+.s-changes { background: #ffc9b8; }
+.s-approved { background: #b9ecc6; }
+.checklist { list-style: none; padding: 0; margin: 10px 0 0; font-size: 15px; }
+.checklist li { margin: 4px 0; }
+.checklist li.done { color: var(--ok); }
+.feedback { margin-top: 8px; background: #fff3d6; padding: 8px; font-size: 15px; }
+details { margin-top: 8px; font-size: 15px; }
+summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+
+.health-list { list-style: none; padding: 0; }
+.health-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 3px solid var(--ink); margin-bottom: 10px; background: #fff; }
+.health-icon { font-size: 22px; width: 28px; text-align: center; }
+.health-ok .health-icon { color: var(--ok); }
+.health-fail .health-icon { color: var(--fail); }
+.health-detail { font-size: 15px; color: var(--muted); word-break: break-word; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

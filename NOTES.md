@@ -1,0 +1,158 @@
+# NOTES — research findings (SPEC section 3)
+
+Researched 2026-12-05. Sources are listed at the bottom. ⚠️ marks a point where reality differs from what SPEC.md assumes.
+
+---
+
+## 1. Format ID and ruleset
+
+**Showdown name:** `[Gen 9 Champions] National Dex` · **format ID:** `gen9championsnationaldex` · **mod:** `champions`
+
+The format is on the main Pokémon Showdown server, under "Featured Tiers." Smogon calls it "National Dex Champions OU." ⚠️ The Showdown name has no "OU" in it, so the config value is `gen9championsnationaldex`.
+
+Upstream added it on 2026-11-25 (PR #12488, "Implement Champions National Dex"). Smogon announced it on 2026-11-23. It replaces SV NatDex OU as the main NatDex generation and has a permanent ladder on main Showdown.
+
+`config/formats.ts` (upstream master, 2026-12-05):
+
+```ts
+{
+  name: "[Gen 9 Champions] National Dex",
+  mod: 'champions',
+  ruleset: ['Standard NatDex'],
+  banlist: ['ND Uber', 'ND AG', 'Arena Trap', 'Moody', 'Power Construct', 'Shadow Tag',
+            "King's Rock", 'Quick Claw', 'Razor Fang', 'Assist', 'Baton Pass', 'Last Respects', 'Shed Tail'],
+}
+```
+
+The Champions mod overrides `Standard NatDex` (`data/mods/champions/rulesets.ts`) with these rules:
+Obtainable, NatDex Mod, Team Preview, Cancel Mod, Endless Battle Clause, Species Clause, Level Clause Mod (level 100, not fixed at 50), Sleep Moves Clause, Nickname Clause, OHKO Clause, Evasion Clause, **Z-Move Clause**, **Terastal Clause**.
+
+| Mechanic | Status |
+|---|---|
+| Mega Evolution | ✅ Allowed. Each Mega is limited by the ND Uber tier list. The Champions mechanics allow one Mega per battle, the same as in-game, so no clause is needed. |
+| Z-Moves | ❌ Z-Move Clause bans Z-Crystals |
+| Terastallization | ❌ Terastal Clause |
+| Dynamax | ❌ Not in Gen 9 |
+| Item Clause | None, so duplicate items are allowed |
+| Sleep | Sleep Moves Clause bans sleep-inducing moves outright. This is stricter than Sleep Clause Mod. |
+
+**Pokémon bans:** the format uses the `ND Uber` and `ND AG` tags from the mod's `formats-data.ts` (`natDexTier`). The Smogon thread still says "details coming soon" for Pokémon bans. Because we pull from Showdown's data, we pick up bans automatically when the council acts.
+
+**Side server:** `champsnatdex.dedyn.io` is an unofficial, Showdown-based fan server. Its last news post is from 2026-10-01. Now that the format is on main Showdown, we ignore the side server and use main Showdown everywhere (replays, ladder, teambuilder).
+
+Champions mechanics differ from SV (nerfed paralysis, PP rework, an extra EV point). Showdown handles all of that, so nothing on our side changes.
+
+## 2. Getting Showdown data into the app
+
+**Versions on npm (2026-12-05):** `@pkmn/sim`, `@pkmn/dex`, `@pkmn/data` and `@pkmn/mods` are 0.11.0 (2026-11-09). `@pkmn/sets` is 8.0.0 (2026-11-26). `@pkmn/img` is 0.3.5 (2026-10-28). `pokemon-showdown` is 0.11.11 (2026-07-28).
+
+⚠️ **None of the published packages have this format yet.** All of them predate the 2026-11-25 upstream change. I tested this in a scratch project:
+
+- `@pkmn/mods/champions` 0.11.0 has no Champions `Standard NatDex` override.
+- `@pkmn/sim` 0.11.0 has no `Z-Move Clause` rule. Registering the format by hand fails with `Unrecognized rule "Z-Move Clause"`.
+- Patching around this would mean copying validator logic by hand (the `natdexmod` rule overrides `checkCanLearn`). That breaks the "never hardcode competitive data" rule and drifts out of date.
+
+**Decision (2026-12-05): no Showdown code in the app at all.** Three public files cover everything:
+
+1. **Legal list:** `https://play.pokemonshowdown.com/data/teambuilder-tables.js`. This is the tier list Showdown's own teambuilder shows for this format, under the key `natdexchampions`. Showdown regenerates it whenever it updates; it was last modified 2026-12-05, and it sends `Access-Control-Allow-Origin: *`.
+   - The **OU** section lists **738 legal Pokémon, 82 of them Megas**. The **Uber** section is the ban list (Arceus, Flutter Mane, Chien-Pao, Mega Salamence, Mega Gengar, Mega Kangaskhan, Urshifu and others). `overrideTier` gives each Pokémon's tier, with `Illegal` for anything not in the format.
+   - The same table includes learnsets for the format, which feed the role-detection fallback.
+2. **Usage and common moves:** the Smogon chaos JSON (section 3).
+3. **Types and base stats:** `https://play.pokemonshowdown.com/data/pokedex.json` (plain JSON).
+
+A small script, `npm run sync-data`, downloads these files, reads them as data (it never runs them as code), and writes `public/data/format.json`. It runs:
+
+- **Automatically:** a nightly GitHub Action, which redeploys if anything changed.
+- **On demand:** a "Run workflow" button on the GitHub Actions page (works from a phone), or `npm run sync-data` locally.
+
+**Set validation: dropped for v1 (your call, 2026-12-05).** The build phase checks only that every pasted species is on that player's drafted roster. Showdown itself rejects illegal sets when the team is used.
+
+**Text parsing and export:** `@pkmn/sets` (`Sets.importSet` / export). It has no data dependency, so its version doesn't matter here.
+
+## 3. Usage stats
+
+Smogon publishes monthly stats for this format. The latest month is **2026-11**, folder dated 2026-12-01:
+
+`https://www.smogon.com/stats/2026-11/chaos/gen9championsnationaldex-{0,1500,1630,1760}.json` (1.4–2.8 MB each). There are no 1695 or 1825 cutoffs for this format.
+
+- Plan: use the **1630** cutoff, with **1500** as a fallback if the 1630 file is missing.
+- ⚠️ Caveat: November's stats come from the ladder that existed before the official Smogon tier launched on Nov 23–25. Some of it may be under slightly different rules. The December stats, published around Jan 1, will be cleaner. The nightly job always takes the newest month.
+- Each chaos entry has a `Moves` usage map, so role detection can use real usage first, with the learnset as a fallback.
+- Fallback if a month is ever missing: use the previous month. If there is no usage data at all, fall back to the `natDexTier` field as a crude bucket.
+
+## 4. Sprites
+
+All three sprite styles below exist (HTTP 200, checked for Tyranitar):
+
+- Animated, modern style: `https://play.pokemonshowdown.com/sprites/ani/<id>.gif`
+- Animated, pixel style: `https://play.pokemonshowdown.com/sprites/gen5ani/<id>.gif`
+- Static: `https://play.pokemonshowdown.com/sprites/gen5/<id>.png`
+
+`@pkmn/img` (`Sprites.getPokemon(name, {gen})`) builds these URLs and the right sprite IDs (formes, megas). Recommendation: use **gen5ani** (animated pixel art, which fits the Game Boy look) and fall back to `gen5` static for Pokémon that have no animated sprite. Show static sprites when the user has reduced motion turned on. ⚠️ The `@pkmn/img` README doesn't document the animated option names. I'll confirm them in slice 2 and build the URL directly if needed.
+
+## 5. Cries
+
+`https://play.pokemonshowdown.com/audio/cries/<id>.mp3` (audio/mpeg, about 9 KB) and `.ogg` (audio/ogg) both exist. Use `.mp3`, because Safari on iOS doesn't play ogg. Megas and formes may need their base species' ID (for example `tyranitar-mega` → `tyranitar`); we try the forme first and then the base. `@pkmn/img` has no audio helper, so the app builds the URL itself.
+
+## 6. Replay data
+
+`https://replay.pokemonshowdown.com/<id>.json` works. Its keys are `id, format, formatid, players, log, uploadtime, views, rating, private, password`. `log` is the full protocol text.
+
+**CORS confirmed 2026-12-05:** the `/health` page fetched `search.json?format=gen9championsnationaldex` and a full replay JSON straight from the browser. **No proxy needed.** Search by format also works, which could later power a "pick from recent replays" list.
+
+Private or password replays use an ID suffix like `<id>-<password>pw`. The UI tells users to save replays and to paste the full link.
+
+## 7. Battle-log lines we'll parse
+
+Seen in a real gen9 replay:
+`|player|p1|Naturmacht|drake-gen3|1372`, `|poke|p1|Rillaboom, M|`, `|switch|p1a: Rillaboom|Rillaboom, M|100/100`.
+
+Formats used for KO attribution (from protocol knowledge; slice 9 will check each one against saved replay fixtures):
+
+- `|move|p1a: X|Move|p2a: Y` → `|-damage|p2a: Y|0 fnt` → `|faint|p2a: Y`: a direct KO by X.
+- `|-damage|p2a: Y|0 fnt|[from] Stealth Rock` (also Spikes): credit whoever set the hazard. We track `|move|…|Stealth Rock` followed by `|-sidestart|p2: …|move: Stealth Rock`.
+- `[from] psn` / `[from] tox` / `[from] brn`: credit whoever caused the status, from the `|-status|p2a: Y|tox` that followed their move. If the status came from an `[from] item: Toxic Orb` or `[from] ability:` on the victim itself, there is no credit.
+- `[from] Sandstorm` / `[from] Hail`: credit whoever set the weather (`|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar`, or a weather move).
+- `[from] Leech Seed|[of] p1a: X`: credit X.
+- `[from] Recoil` and `[from] item: Life Orb`: a self-faint. Credit the opponent who was hit last turn? **Uncertain, see the open questions below.**
+- `|-activate|p1a: X|move: Destiny Bond` followed by a faint: credit X.
+- `|-start|p2a: Y|perish0` followed by a faint: credit whoever used Perish Song.
+- `|win|Username` / `|tie|`.
+
+### Open questions / uncertain KO cases
+
+1. **Recoil or Life Orb self-KOs.** Recommendation: **no credit** to anyone, since the attacker fainted itself.
+2. **Destiny Bond and Perish Song.** The faint lines are well defined, but a double Perish faint gives no KO to either side.
+3. **Spikes stacks set by two different Pokémon.** Recommendation: credit whoever set the most recent layer.
+4. **Draw MVP.** Recommendation: draws get **no MVP**, just a "Draw!" screen with both trainers. That's simpler and avoids a strange reward.
+
+## Security / RLS tradeoff (applies from slice 5)
+
+There are no accounts. Every client uses the Supabase anon key, so anyone with the site link can read and write rooms, profiles and results. Mitigations:
+
+- All writes go through RPCs that check game rules (turn order, availability, deadlines), and direct table writes are denied by RLS.
+- Room codes are short and unguessable enough for a friend group.
+- The risk is acceptable for a private friends' app. The table design keeps a nullable `pin_hash` on profiles for the v1.1 PIN feature.
+
+## Decisions log
+
+- 2026-12-05: legal list from Showdown's `teambuilder-tables.js`. No Showdown code and no validator function.
+- 2026-12-05: no format validation of pasted sets in v1. The app only checks sets against the roster.
+- 2026-12-05: **desktop-first** layout, with phones still usable. SPEC section 2 updated.
+- 2026-12-05: no router library. A ~30-line pathname router covers the handful of routes, which avoids a dependency not in the spec.
+
+## Dependencies beyond SPEC
+
+None. The Showdown-source build and the Vercel validation function are no longer needed.
+
+---
+
+### Sources
+
+- Showdown formats: https://github.com/smogon/pokemon-showdown/blob/master/config/formats.ts
+- Champions rulesets: https://github.com/smogon/pokemon-showdown/blob/master/data/mods/champions/rulesets.ts
+- Smogon announcement: https://www.smogon.com/forums/threads/re-national-dex-champions.3791742/
+- Smogon metagame thread: https://www.smogon.com/forums/threads/national-dex-champions-ou-metagame-discussion.3791733/
+- Usage stats: https://www.smogon.com/stats/2026-11/chaos/
+- Web API (CORS): https://github.com/smogon/pokemon-showdown-client/blob/master/WEB-API.md
+- @pkmn packages: https://github.com/pkmn/ps
