@@ -83,7 +83,7 @@
     {
       "id": 3,
       "title": "Look and feel",
-      "status": "Ready for review",
+      "status": "Changes requested",
       "checklist": [
         {
           "item": "Home and rules screens match section 5: retro Pokémon colors, pixel headings, Game Boy text boxes, circus theme, Tyranitar host",
@@ -104,7 +104,13 @@
         "Open the site on your phone and check the home and rules pages read fine.",
         "Optional: open src/content/hostLines.ts on GitHub. That one file holds every Tyranitar line, and you can edit it."
       ],
-      "feedback": [],
+      "feedback": [
+        {
+          "text": "* Is there any chance you can make a catalogue of tyranitar voice lines that show up at different parts of the game and where he appears.  Like on the home screen, after a battle throwing some shade or praising someone, etc.  Maybe one is a joke about how a trainer gave him a radioactive potion and now he runs a circus.  Another one or two sprinkled in with the online jjokes about him being the GOAT.\n* can you load certain memes in to winning screens (lets add a results screen with stats and awards to pokemon not just the mvp.  But go find some popular memes around tyranitar and when you win a match with him it pops on the screen for a second and then goes away.\n* Do you have any music picked out yet?  If not go find some pokemon soothing music, nothing annoying\n* We need to add a ban phase to the gaemplay before your locks/staples and of course before you fill out the rest of your team\n* I dont love the visual design.  I think the circus colors are a bit jarring. Before executing anything can you suggest me some new names that would have a fun brand/vibe that are somewhat pokemon related",
+          "status": "open",
+          "date": "2026-12-05"
+        }
+      ],
       "started": "2026-12-05",
       "submitted": "2026-12-05",
       "approved": null
