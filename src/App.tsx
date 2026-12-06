@@ -1,4 +1,5 @@
 import { Link, matchPath, usePathname } from './lib/router';
+import DevPool from './pages/DevPool';
 import Health from './pages/Health';
 import RingmasterLog from './pages/RingmasterLog';
 
@@ -11,6 +12,7 @@ function Home() {
       </div>
       <nav className="links">
         <Link to="/ringmaster-log">The Ringmaster's Log</Link>
+        <Link to="/dev/pool">Pool lab (dev)</Link>
         <Link to="/health">Health check</Link>
       </nav>
     </main>
@@ -21,6 +23,7 @@ const ROUTES: [string, () => React.JSX.Element][] = [
   ['/', Home],
   ['/health', Health],
   ['/ringmaster-log', RingmasterLog],
+  ['/dev/pool', DevPool],
 ];
 
 export default function App() {

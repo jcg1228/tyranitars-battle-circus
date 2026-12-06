@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "tracker": "node scripts/build-tracker.mjs"
+    "tracker": "node scripts/build-tracker.mjs",
+    "sync-data": "node scripts/sync-format.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

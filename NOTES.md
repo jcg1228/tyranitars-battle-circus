@@ -78,7 +78,7 @@ Smogon publishes monthly stats for this format. The latest month is **2026-11**,
 - Plan: use the **1630** cutoff, with **1500** as a fallback if the 1630 file is missing.
 - ⚠️ Caveat: November's stats come from the ladder that existed before the official Smogon tier launched on Nov 23–25. Some of it may be under slightly different rules. The December stats, published around Jan 1, will be cleaner. The nightly job always takes the newest month.
 - Each chaos entry has a `Moves` usage map, so role detection can use real usage first, with the learnset as a fallback.
-- Fallback if a month is ever missing: use the previous month. If there is no usage data at all, fall back to the `natDexTier` field as a crude bucket.
+- Fallback if a month is ever missing: the sync tries the three newest months, each at 1630 and then 1500. If none is found, the sync fails and the site keeps its last good data. (This replaces the earlier idea of a crude `natDexTier` bucket.)
 
 ## 4. Sprites
 
@@ -126,6 +126,41 @@ Formats used for KO attribution (from protocol knowledge; slice 9 will check eac
 3. **Spikes stacks set by two different Pokémon.** Recommendation: credit whoever set the most recent layer.
 4. **Draw MVP.** Recommendation: draws get **no MVP**, just a "Draw!" screen with both trainers. That's simpler and avoids a strange reward.
 
+## Pool data and buckets (slice 2)
+
+`npm run sync-data` (`scripts/sync-format.ts`) writes `public/data/format.json`. The nightly GitHub Action `.github/workflows/sync-data.yml` runs the same script and commits only when the data really changed, which makes Vercel redeploy.
+
+**Bucket cutoffs** (`POOL.buckets` in `src/lib/config.ts`, by share of teams in the Smogon stats):
+
+| Bucket | Usage share | Size (2026-11 stats, 1630+, 186,706 battles) |
+|---|---|---|
+| Top | 5% and up | **32** |
+| Mid | 1% to 5% | **66** |
+| Niche | 0.2% to 1% | **74** |
+| Excluded | under 0.2% | never in a pool |
+
+The legal list has 1,221 Pokémon, and Showdown's Uber section bans 76. 172 legal Pokémon are above the 0.2% minimum.
+
+The November stats still include Pokémon that are now banned: Lugia, Chien-Pao, Chi-Yu, Pheromosa, Mega Starmie, Mega Lucario-Z, Iron Bundle, Mega Baxcalibur and Urshifu. The legal list filters them out.
+
+The pool has the most room at the largest setting: 4 players × 10 picks × 2.5 = 100 Pokémon, or 20 Top / 40 Mid / 40 Niche. Every bucket stays within its size.
+
+**Roles.** A Pokémon has a role if at least 15% of its sets in the usage stats run a move for that role. The learnset is the fallback, and no pool Pokémon needs it today.
+- Hazards, removal and pivot moves follow the SPEC lists.
+- Priority means any attacking move with priority above 0, from Showdown's moves.json.
+- Setup means any self-targeting status move that raises Attack, Special Attack or Speed, plus Curse and Belly Drum.
+
+Role counts across the 172: hazards 45, removal 23, priority 36, pivot 61, setup 78.
+
+**Generator decisions:**
+- **Anchors** are taken from the Mid Pokémon *inside* the generated pool, then removed from it. With default settings, 48 are generated, 6 become anchors, and 42 can be drafted for 18 picks.
+- **One entry per base species per pool.** For example, Absol and Mega Absol-Z never appear in the same pool, because Species Clause would let a team use only one of them anyway.
+- If no attempt passes within 50 tries, the generator keeps the attempt closest to passing. That attempt must still have enough Mid Pokémon for the anchors.
+- **Variety** comes from the `recent` input: Pokémon seen recently get 0.35× odds. Slice 5 wires it to past sessions.
+- **Results.** In tests, 20 of 20 default pools pass, and all 108 setting combinations (2 to 4 players) pass. Most pools pass on the first try (about 1.1 tries on average).
+
+**Sprites.** Seven new Champions Megas have no gen5 pixel sprite: Barbaracle, Dragalge, Pyroar, Raichu-Y, Staraptor, Scolipede and Falinks. For those, the app uses Showdown's modern animated sprite (`sprites/ani/`). With reduced motion on, it shows the base species' static sprite instead.
+
 ## Security / RLS tradeoff (applies from slice 5)
 
 There are no accounts. Every client uses the Supabase anon key, so anyone with the site link can read and write rooms, profiles and results. Mitigations:
@@ -139,6 +174,8 @@ There are no accounts. Every client uses the Supabase anon key, so anyone with t
 - 2026-12-05: legal list from Showdown's `teambuilder-tables.js`. No Showdown code and no validator function.
 - 2026-12-05: no format validation of pasted sets in v1. The app only checks sets against the roster.
 - 2026-12-05: **desktop-first** layout, with phones still usable. SPEC section 2 updated.
+- 2026-12-05: pool data is a saved snapshot, refreshed nightly or by hand (GitHub → Actions → Sync format data → Run workflow, about 1 to 2 minutes). It is not pulled live while drafting.
+- 2026-12-05: anchors come from the pool's own Mid entries; one base species per pool.
 - 2026-12-05: no router library. A ~30-line pathname router covers the handful of routes, which avoids a dependency not in the spec.
 
 ## Dependencies beyond SPEC

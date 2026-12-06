@@ -73,3 +73,49 @@ summary { cursor: pointer; font-weight: 700; min-height: 32px; }
 .health-detail { font-size: 15px; color: var(--muted); word-break: break-word; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Slice 2: pool lab (dev page). Desktop-first, wraps down for phones. */
+.page-wide { max-width: 1280px; }
+h2 { font-size: 17px; margin: 0 0 8px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; margin: 16px 0; }
+.picker { display: flex; flex-direction: column; font-weight: 700; font-size: 14px; gap: 4px; }
+.picker select { font: inherit; font-size: 16px; min-height: 44px; padding: 0 8px; border: 3px solid var(--ink); background: #fff; }
+.control-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { font: inherit; font-weight: 800; min-height: 44px; padding: 0 16px; border: 3px solid var(--ink); background: #fff; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn-primary { background: var(--gold); }
+.batch { font-weight: 700; background: #fff3d6; padding: 8px 12px; border: 2px solid var(--ink); }
+.pool-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 16px 0; }
+@media (max-width: 800px) { .pool-summary { grid-template-columns: 1fr; } }
+.mixbar { display: flex; height: 32px; border: 3px solid var(--ink); font-weight: 800; font-size: 13px; }
+.mixbar > div { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+.mix-top { background: #f4a7a7; }
+.mix-mid { background: #f8dd7a; }
+.mix-niche { background: #a9d2f5; }
+.checks, .anchors { list-style: none; padding: 0; margin: 10px 0; }
+.checks li { margin: 4px 0; font-weight: 700; }
+.checks .pass { color: var(--ok); }
+.checks .fail { color: var(--fail); }
+.snake { margin: 0 0 12px; padding-left: 28px; font-size: 15px; }
+.anchors li { margin: 6px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.anchor-chip { display: inline-flex; align-items: center; gap: 2px; border: 2px solid var(--ink); background: #fff; padding: 0 8px 0 0; font-size: 14px; font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+.chip { font: inherit; font-size: 14px; font-weight: 700; min-height: 36px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 18px; background: #fff; cursor: pointer; }
+.chip.on { background: var(--ink); color: var(--gold); }
+.pool-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.mon-card { position: relative; border: 3px solid var(--ink); background: #fff; padding: 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.mon-card.is-anchor { outline: 4px solid var(--gold); outline-offset: -8px; }
+.sprite { image-rendering: pixelated; object-fit: contain; }
+.bucket-tag { position: absolute; top: 6px; left: 6px; font-size: 11px; font-weight: 800; padding: 1px 6px; border: 2px solid var(--ink); }
+.mon-name { font-weight: 800; font-size: 15px; line-height: 1.2; }
+.types, .roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.type { font-size: 11px; font-weight: 800; color: #fff; padding: 1px 6px; border-radius: 3px; text-shadow: 0 1px 0 rgba(0,0,0,.4); }
+.role { font-size: 11px; font-weight: 700; padding: 1px 6px; border: 1px solid var(--muted); border-radius: 3px; }
+.usage { font-size: 12px; }
+.anchor-label { font-size: 12px; font-weight: 800; background: var(--gold); padding: 1px 6px; }
+.type-normal { background: #9a9a6c; } .type-fire { background: #e0701f; } .type-water { background: #4f78d8; }
+.type-electric { background: #c9a400; } .type-grass { background: #5ea33a; } .type-ice { background: #5fb8b8; }
+.type-fighting { background: #b0281f; } .type-poison { background: #923c92; } .type-ground { background: #b8953e; }
+.type-flying { background: #8a72d8; } .type-psychic { background: #e04876; } .type-bug { background: #8a9a1a; }
+.type-rock { background: #a08c34; } .type-ghost { background: #634e8a; } .type-dragon { background: #5a2ef0; }
+.type-dark { background: #5e4a3c; } .type-steel { background: #8c8ca8; } .type-fairy { background: #d2609a; }

@@ -1,14 +1,14 @@
 {
   "project": "Tyranitar's Battle Circus",
   "updated": "2026-12-05",
-  "currentSlice": 1,
+  "currentSlice": 2,
   "previewUrl": "https://tyranitars-battle-circus.vercel.app",
   "trackerArtifactUrl": "https://claude.ai/artifact/GqAfPZCWXEG8mKPhktLeRp",
   "slices": [
     {
       "id": 1,
       "title": "Setup and research",
-      "status": "Ready for review",
+      "status": "Approved",
       "checklist": [
         {
           "item": "Repo builds",
@@ -37,38 +37,47 @@
       "feedback": [],
       "started": "2026-12-05",
       "submitted": "2026-12-05",
-      "approved": null
+      "approved": "2026-12-05"
     },
     {
       "id": 2,
       "title": "Data and pool",
-      "status": "Not started",
+      "status": "Ready for review",
       "checklist": [
         {
           "item": "The legal list matches the real format",
-          "done": false
+          "done": true
         },
         {
           "item": "The 3 buckets are sized sensibly",
-          "done": false
+          "done": true
         },
         {
           "item": "20 generated pools in a row pass the balance checks",
-          "done": false
+          "done": true
         },
         {
           "item": "Anchors always come from Mid",
-          "done": false
+          "done": true
         },
         {
           "item": "The dev pool page works on my phone",
-          "done": false
+          "done": true
         }
       ],
-      "howToTest": [],
+      "howToTest": [
+        "Open https://tyranitars-battle-circus.vercel.app/dev/pool (or click Pool lab (dev) on the home page). A pool of 48 Pokémon appears with sprites, types, a Top/Mid/Niche tag and role tags.",
+        "Look at the Mix bar (Top 10, Mid 19, Niche 19) and the six balance checks. All should be green.",
+        "Click Test 20 pools. It should say 20 of 20 pools passed.",
+        "Check the Anchors list: every anchor has a Mid tag and a gold outline in the grid. Click the Mid filter chip to compare.",
+        "Click Reroll pool a few times, and try other settings (players, picks, anchors, pool size). Say whether the pools look fair and varied to you.",
+        "Skim the list for anything banned (for example Chien-Pao, Lugia, Mega Starmie). None should appear.",
+        "Open the same page on your phone and check it still reads fine.",
+        "Optional: on GitHub, click Actions, then Sync format data, then Run workflow. It should finish with a green check in about a minute."
+      ],
       "feedback": [],
-      "started": null,
-      "submitted": null,
+      "started": "2026-12-05",
+      "submitted": "2026-12-05",
       "approved": null
     },
     {

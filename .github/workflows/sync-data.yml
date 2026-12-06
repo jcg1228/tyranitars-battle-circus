@@ -1,0 +1,39 @@
+# Refreshes public/data/format.json (legal list, bans, usage buckets, roles).
+# Runs every night, and by hand: GitHub → Actions → "Sync format data" → Run workflow.
+# If the data changed, it commits the new file and Vercel redeploys the site.
+name: Sync format data
+
+on:
+  schedule:
+    - cron: '17 9 * * *' # daily, 09:17 UTC (early morning US time)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Download and rebuild format data
+        run: node scripts/sync-format.ts
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- public/data/format.json; then
+            echo "Data unchanged, nothing to deploy."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/format.json
+          git commit -m "Sync format data"
+          git push
