@@ -48,7 +48,8 @@ export async function listProfiles(): Promise<Profile[]> {
   const { data, error } = await db()
     .from('profiles')
     .select('id, display_name, showdown_name, trainer, sidekick, created_at')
-    .order('created_at');
+    .order('created_at')
+    .order('display_name');
   if (error) throw new Error(explain(error));
   return (data as Row[]).map(fromRow);
 }

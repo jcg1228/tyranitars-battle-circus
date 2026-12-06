@@ -151,25 +151,33 @@
     {
       "id": 4,
       "title": "Profiles and trainers",
-      "status": "Building",
+      "status": "Ready for review",
       "checklist": [
         {
           "item": "Creating a player opens the trainer creator",
-          "done": false
+          "done": true
         },
         {
           "item": "All 6 part toggles and the sidekick save",
-          "done": false
+          "done": true
         },
         {
           "item": "The phone remembers who I am",
-          "done": false
+          "done": true
         }
       ],
-      "howToTest": [],
+      "howToTest": [
+        "Open https://tyranitars-battle-circus.vercel.app on your PC. In the \"Your trainer\" box, tap your name. Tyranitar should greet you by name.",
+        "Click Edit trainer. Try each hat style, the color swatches and Surprise me, and watch the preview change.",
+        "Search for a sidekick (try \"tyranitar\"), tap it, then click Save trainer. Back on home, your trainer and sidekick should show.",
+        "Reload the page. It should still know you're John.",
+        "Click Not you? and tap New player. Try saving with the name Hayden. It should say that player already exists. Then click Cancel.",
+        "On your phone, open the site and tap your name. That phone remembers you separately from your PC.",
+        "Optional: send the link to Connor and Hayden so they can dress up their own trainers."
+      ],
       "feedback": [],
       "started": "2026-12-05",
-      "submitted": null,
+      "submitted": "2026-12-05",
       "approved": null
     },
     {
