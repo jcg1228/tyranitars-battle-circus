@@ -2,7 +2,7 @@
   "project": "Tyranitar's Battle Circus",
   "updated": "2026-12-05",
   "currentSlice": 1,
-  "previewUrl": null,
+  "previewUrl": "https://tyranitars-battle-circus.vercel.app",
   "trackerArtifactUrl": "https://claude.ai/artifact/GqAfPZCWXEG8mKPhktLeRp",
   "slices": [
     {
@@ -16,11 +16,11 @@
         },
         {
           "item": "Site deploys to a public URL",
-          "done": false
+          "done": true
         },
         {
           "item": "Supabase connects",
-          "done": false
+          "done": true
         },
         {
           "item": "NOTES.md answers every item in section 3",
