@@ -6,7 +6,7 @@ import Trainer from '../components/Trainer';
 import { Plaque, PixelButton, TextBox } from '../components/ui';
 import { SAY_KEY, saveProfile, setMeId, useProfiles, type Profile } from '../lib/profiles';
 import { navigate } from '../lib/router';
-import { DEFAULT_LOOK, HAT_STYLES, isLight, PALETTES, PART_KEYS, randomLook, type TrainerLook } from '../lib/trainer';
+import { DEFAULT_LOOK, isLight, PALETTES, PART_KEYS, randomLook, STYLE_KEYS, STYLES, type TrainerLook } from '../lib/trainer';
 
 /** /players/new and /players/:id/edit: name, Showdown username, trainer look and sidekick. */
 export default function TrainerEditor({ id }: { id?: string }) {
@@ -54,7 +54,7 @@ function EditorForm({ profile }: { profile?: Profile }) {
         <div className="editor-preview">
           <TextBox title="Preview">
             <div className="preview-stage">
-              <Trainer look={look} size={216} title={`${name || 'Your'} trainer`} />
+              <Trainer look={look} size={260} platform title={`${name || 'Your'} trainer`} />
               {sidekick && <Sprite key={sidekick.id} id={sidekick.sprite} alt={sidekick.name} size={120} />}
             </div>
             <p className="preview-name pixel">{name.trim() || '???'}</p>
@@ -76,17 +76,19 @@ function EditorForm({ profile }: { profile?: Profile }) {
           </TextBox>
 
           <TextBox title="Trainer">
-            <fieldset className="part">
-              <legend>Hat</legend>
-              <div className="hat-styles">
-                {HAT_STYLES.map((h) => (
-                  <PixelButton key={h.id} variant={look.hat === h.id ? 'primary' : 'secondary'} pressed={look.hat === h.id} onClick={() => set('hat', h.id)}>
-                    {h.label}
-                  </PixelButton>
-                ))}
-              </div>
-            </fieldset>
-            {PART_KEYS.filter((k) => k !== 'hatColor' || look.hat !== 'none').map((k) => (
+            {STYLE_KEYS.map((k) => (
+              <fieldset key={k} className="part">
+                <legend>{STYLES[k].label}</legend>
+                <div className="hat-styles">
+                  {STYLES[k].options.map((o) => (
+                    <PixelButton key={o.id} variant={look[k] === o.id ? 'primary' : 'secondary'} pressed={look[k] === o.id} onClick={() => set(k, o.id)}>
+                      {o.label}
+                    </PixelButton>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+            {PART_KEYS.filter((k) => (k !== 'hatColor' || look.hat !== 'none') && (k !== 'jacket' || look.outfit === 'jacket')).map((k) => (
               <fieldset key={k} className="part">
                 <legend>{PALETTES[k].label}</legend>
                 <div className="swatches" role="radiogroup" aria-label={PALETTES[k].label}>

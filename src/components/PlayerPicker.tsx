@@ -8,7 +8,7 @@ function PlayerButton({ p, onPick }: { p: Profile; onPick: (p: Profile) => void 
   const sidekick = useSidekick(p.sidekick);
   return (
     <button type="button" className="player-option" onClick={() => onPick(p)}>
-      <Trainer look={p.trainer} size={72} title="" />
+      <Trainer look={p.trainer} size={96} platform title="" />
       {sidekick && <Sprite id={sidekick.sprite} alt="" size={48} />}
       <span className="player-name pixel">{p.displayName}</span>
     </button>

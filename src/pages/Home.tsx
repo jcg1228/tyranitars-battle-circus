@@ -135,7 +135,7 @@ function MyTrainer({ me }: { me: Profile }) {
   return (
     <div className="my-trainer">
       <div className="my-trainer-art">
-        <Trainer look={me.trainer} size={144} title={`${me.displayName}'s trainer`} />
+        <Trainer look={me.trainer} size={176} platform title={`${me.displayName}'s trainer`} />
         {sidekick && <Sprite key={sidekick.id} id={sidekick.sprite} alt={sidekick.name} size={80} />}
       </div>
       <div>

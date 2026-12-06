@@ -372,8 +372,7 @@ h2 { font-size: 17px; margin: 0 0 8px; }
 .lines-tag.is-live { background: var(--ttar); color: var(--white); }
 
 /* ---------- Players and trainers (slice 4) ---------- */
-.trainer { image-rendering: pixelated; flex: none;
-  filter: drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink)); }
+.trainer { image-rendering: pixelated; flex: none; }
 .player-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 .gb-box .player-list { padding: 0; }
 .gb-box .player-list li { margin: 0; }
@@ -388,8 +387,9 @@ h2 { font-size: 17px; margin: 0 0 8px; }
 .player-new { border-style: dashed; align-items: center; }
 .player-plus { font-family: var(--font-pixel); font-size: 32px; color: var(--poke-red); line-height: 1; }
 .my-trainer { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-.my-trainer-art { display: flex; align-items: flex-end; gap: 4px; padding: 8px 12px 4px;
-  background: linear-gradient(180deg, transparent 70%, #cfe8c4 70%); border-bottom: 4px solid #6aa95a; }
+.my-trainer-art { display: flex; align-items: flex-end; gap: 0; padding: 8px 8px 4px; border: 3px solid var(--ink);
+  background: linear-gradient(180deg, #b8ecf5 0%, #d9f6f0 55%, #bfeab0 55%, #9fdc8c 100%); }
+.my-trainer-art .sprite, .preview-stage .sprite { margin-left: -14px; margin-bottom: 10px; }
 .my-trainer-name { font-size: 15px; margin: 0 0 6px; color: var(--poke-blue); }
 .my-trainer p { margin: 2px 0; }
 .my-trainer-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
@@ -400,7 +400,7 @@ h2 { font-size: 17px; margin: 0 0 8px; }
 .editor-preview { position: sticky; top: 12px; }
 @media (max-width: 860px) { .editor-preview { position: static; } }
 .preview-stage { display: flex; align-items: flex-end; justify-content: center; gap: 8px; min-height: 240px; padding: 12px 8px 0;
-  background: linear-gradient(180deg, #bfe0ff 0%, #e6f3ff 68%, #9fd38a 68%, #6aa95a 100%); border: 3px solid var(--ink); }
+  background: linear-gradient(180deg, #8fdcef 0%, #c9f1f4 30%, #e4fbf3 52%, #bfeab0 52%, #a6e08f 74%, #8fd16f 100%); border: 3px solid var(--ink); }
 .preview-name { text-align: center; font-size: 14px; margin: 12px 0 0; }
 .preview-sidekick { text-align: center; }
 .field { display: flex; flex-direction: column; gap: 4px; font-weight: 700; margin: 0 0 12px; }

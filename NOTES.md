@@ -201,6 +201,12 @@ There are no accounts. Every client uses the Supabase anon key, so anyone with t
   - The trainer is an original 32×48 pixel figure drawn in SVG (`src/components/Trainer.tsx`). The six parts and their 6 to 8 swatch palettes are in `src/lib/trainer.ts`. Saved looks are cleaned on read, so an old or empty look still draws.
   - The device remembers its player in localStorage (`bc.me`), with "Not you?" on the home card. The Showdown username is optional for now and becomes needed in slice 9.
   - Sidekick picker: all 1,221 legal Pokémon, most-used first, searchable, shown 36 at a time.
+- 2026-12-06 (slice 4 rework, John's feedback): the trainer was redrawn as a battle-pose sprite.
+  - John's reference was a handheld-era style trainer sprite: black outline, shading, jacket over a tee, one arm pointing up, a Poké Ball in hand, standing on a grass patch. The new sprite (`src/lib/trainerSprite.ts`) is an original drawing in that general style, not a copy of the reference art.
+  - Built from letter maps on a 41×63 grid. Each letter becomes the player's color, its shadow or its highlight, and a 1px dark outline is added around the figure automatically.
+  - New options: hair style (short, spiky, afro, long, ponytail), outfit (jacket + tee, or just a tee) and a jacket color. A hat hides the hair it would cover.
+  - The cap logo is a lightning bolt, to match the club theme.
+  - Looks saved before this change still load; the new fields get defaults.
 - 2026-12-05: no router library. A ~30-line pathname router covers the handful of routes, which avoids a dependency not in the spec.
 
 ## Dependencies beyond SPEC
