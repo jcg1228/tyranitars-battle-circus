@@ -45,29 +45,29 @@ end $$;
 
 create or replace function public.create_profile(p_name text, p_showdown text, p_trainer jsonb, p_sidekick text)
 returns public.profiles language plpgsql security definer set search_path = public as $$
-declare row public.profiles;
+declare rec public.profiles;
 begin
   perform public._check_profile(p_name, p_showdown, p_trainer, p_sidekick);
   insert into public.profiles (display_name, showdown_name, trainer, sidekick)
   values (trim(p_name), nullif(trim(p_showdown), ''), p_trainer, p_sidekick)
-  returning * into row;
-  return row;
+  returning * into rec;
+  return rec;
 exception when unique_violation then
   raise exception 'There is already a player called %.', trim(p_name);
 end $$;
 
 create or replace function public.update_profile(p_id uuid, p_name text, p_showdown text, p_trainer jsonb, p_sidekick text)
 returns public.profiles language plpgsql security definer set search_path = public as $$
-declare row public.profiles;
+declare rec public.profiles;
 begin
   perform public._check_profile(p_name, p_showdown, p_trainer, p_sidekick);
   update public.profiles
      set display_name = trim(p_name), showdown_name = nullif(trim(p_showdown), ''),
          trainer = p_trainer, sidekick = p_sidekick, updated_at = now()
    where id = p_id
-  returning * into row;
-  if row.id is null then raise exception 'Player not found.'; end if;
-  return row;
+  returning * into rec;
+  if rec.id is null then raise exception 'Player not found.'; end if;
+  return rec;
 exception when unique_violation then
   raise exception 'There is already a player called %.', trim(p_name);
 end $$;

@@ -371,6 +371,58 @@ h2 { font-size: 17px; margin: 0 0 8px; }
 .lines-tag { font-size: 12px; font-weight: 800; padding: 1px 8px; border: 2px solid var(--ink); background: var(--cream); }
 .lines-tag.is-live { background: var(--ttar); color: var(--white); }
 
+/* ---------- Players and trainers (slice 4) ---------- */
+.trainer { image-rendering: pixelated; flex: none;
+  filter: drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink)); }
+.player-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.gb-box .player-list { padding: 0; }
+.gb-box .player-list li { margin: 0; }
+.player-option {
+  width: 100%; min-height: 132px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 4px;
+  padding: 10px 8px 8px; cursor: pointer; background: var(--white);
+  border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+}
+.player-option:hover { background: var(--poke-yellow-pale); }
+.player-option:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.player-name { flex-basis: 100%; text-align: center; font-size: 11px; margin-top: 6px; }
+.player-new { border-style: dashed; align-items: center; }
+.player-plus { font-family: var(--font-pixel); font-size: 32px; color: var(--poke-red); line-height: 1; }
+.my-trainer { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.my-trainer-art { display: flex; align-items: flex-end; gap: 4px; padding: 8px 12px 4px;
+  background: linear-gradient(180deg, transparent 70%, #cfe8c4 70%); border-bottom: 4px solid #6aa95a; }
+.my-trainer-name { font-size: 15px; margin: 0 0 6px; color: var(--poke-blue); }
+.my-trainer p { margin: 2px 0; }
+.my-trainer-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+
+.editor .host { margin-bottom: 20px; }
+.editor-grid { display: grid; grid-template-columns: minmax(260px, 0.8fr) 1.2fr; gap: 24px; align-items: start; }
+@media (max-width: 860px) { .editor-grid { grid-template-columns: 1fr; } }
+.editor-preview { position: sticky; top: 12px; }
+@media (max-width: 860px) { .editor-preview { position: static; } }
+.preview-stage { display: flex; align-items: flex-end; justify-content: center; gap: 8px; min-height: 240px; padding: 12px 8px 0;
+  background: linear-gradient(180deg, #bfe0ff 0%, #e6f3ff 68%, #9fd38a 68%, #6aa95a 100%); border: 3px solid var(--ink); }
+.preview-name { text-align: center; font-size: 14px; margin: 12px 0 0; }
+.preview-sidekick { text-align: center; }
+.field { display: flex; flex-direction: column; gap: 4px; font-weight: 700; margin: 0 0 12px; }
+.field .px-input { width: 100%; max-width: 420px; }
+.part { border: 0; padding: 0; margin: 0 0 14px; }
+.part legend { font-weight: 800; padding: 0; margin-bottom: 6px; }
+.hat-styles { display: flex; gap: 10px; flex-wrap: wrap; }
+.swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+.swatch { width: 44px; height: 44px; border: 3px solid var(--ink); cursor: pointer; box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.2); }
+.swatch[aria-checked='true'] { outline: 4px solid var(--poke-yellow); outline-offset: 2px; box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.2), 0 0 0 9px var(--ink); }
+.sidekick-picker .field .px-input { max-width: 320px; }
+.sidekick-grid { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.gb-box .sidekick-grid { padding: 0; }
+.gb-box .sidekick-grid li { margin: 0; }
+.sidekick-option { width: 100%; min-height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px;
+  padding: 6px 4px; font-size: 13px; font-weight: 700; line-height: 1.2; background: var(--white); border: 2px solid var(--ink); cursor: pointer; }
+.sidekick-option:hover { background: var(--poke-yellow-pale); }
+.sidekick-option.on { background: var(--poke-yellow); border-width: 3px; }
+.show-more { margin-top: 12px; }
+.editor-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 24px; }
+.editor-problem { flex-basis: 100%; margin: 0; padding: 10px 14px; background: #ffe1df; color: var(--fail); border: 3px solid var(--fail); font-weight: 700; }
+
 /* ---------- Summit Log (slice 1) ---------- */
 .textbox {
   display: flex; align-items: center; gap: 16px;

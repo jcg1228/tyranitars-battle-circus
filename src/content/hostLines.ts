@@ -48,6 +48,32 @@ export const HOST_LINES = {
     'Not so fast. That opens in a later update.',
   ],
 
+  // Home screen, when this device knows who you are
+  welcomeBack: [
+    'Back on the mountain, {name}? Good. The air up here suits you.',
+    '{name} returns! I was starting to think the climb scared you off.',
+    'Ah, {name}. Ready to draft something terrifying?',
+  ],
+
+  // ----- Players -----
+  whoAreYou: [
+    'Who goes there? Pick your name, challenger.',
+    "Halt! Identify yourself. I don't let strangers onto my mountain.",
+    'Tap your name. New faces, tap New player.',
+  ],
+  newPlayer: [
+    'A new challenger! Dress yourself up. Nobody climbs this mountain looking ordinary.',
+    'Fresh blood! Build your trainer and choose a sidekick to tag along.',
+  ],
+  editTrainer: [
+    'A new look? Bold. Change whatever you like.',
+    'Back to the dressing tent. Er, cave.',
+  ],
+  trainerSaved: [
+    'Saved! You look ready for the summit.',
+    'Looking sharp. Almost as sharp as my spikes.',
+  ],
+
   // ----- Rules page -----
   rules: [
     "Listen close, challengers. Here's how a night on the summit works.",
@@ -180,6 +206,11 @@ export const HOST_MOMENTS: Record<HostMoment, { screen: string; when: string; li
   menuLog: { screen: 'Home', when: 'While you point at "The Summit Log"', live: true },
   menuJoin: { screen: 'Home', when: 'While you type in the "Join with code" box', live: true },
   comingSoon: { screen: 'Home', when: "When you tap something that isn't built yet", live: true },
+  welcomeBack: { screen: 'Home', when: 'When this device already knows who you are', live: true },
+  whoAreYou: { screen: 'Players', when: 'When you pick which player you are', live: true },
+  newPlayer: { screen: 'Players', when: 'When you create a new player', live: true },
+  editTrainer: { screen: 'Players', when: 'When you edit your trainer', live: true },
+  trainerSaved: { screen: 'Players', when: 'Right after you save your trainer', live: true },
   rules: { screen: 'Rules', when: 'At the top of the rules page', live: true },
   lobby: { screen: 'Lobby', when: 'While players gather in a room', live: false },
   banPhase: { screen: 'Ban phase', when: 'When the ban phase starts', live: false },

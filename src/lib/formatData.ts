@@ -57,3 +57,13 @@ export async function loadFormatData(): Promise<FormatData> {
 export function toID(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]/g, '');
 }
+
+let cached: Promise<FormatData> | null = null;
+/** Same as loadFormatData, but fetched once per page load and shared. */
+export function getFormatData(): Promise<FormatData> {
+  cached ??= loadFormatData().catch((e) => {
+    cached = null;
+    throw e;
+  });
+  return cached;
+}

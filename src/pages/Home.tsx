@@ -1,15 +1,35 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Host from '../components/Host';
+import PlayerPicker from '../components/PlayerPicker';
+import { useSidekick } from '../components/SidekickPicker';
+import Sprite from '../components/Sprite';
+import Trainer from '../components/Trainer';
 import { Menu, PixelButton, TextBox } from '../components/ui';
 import type { HostMoment } from '../content/hostLines';
+import { HOST_LINES } from '../content/hostLines';
 import { pickLine } from '../lib/host';
 import { prefersReducedMotion } from '../lib/motion';
+import { SAY_KEY, setMeId, useMeId, useProfiles, type Profile } from '../lib/profiles';
 import { navigate } from '../lib/router';
 import { DEFAULT_SETTINGS } from '../lib/settings';
 
+/** A one-off line left for the home screen by another page (e.g. "saved!" after editing a trainer). */
+function pendingLine(): string | null {
+  const m = sessionStorage.getItem(SAY_KEY);
+  return m && m in HOST_LINES ? pickLine(m as HostMoment) : null;
+}
+
 export default function Home() {
+  const { profiles, error } = useProfiles();
+  const meId = useMeId();
+  const me = profiles?.find((p) => p.id === meId) ?? null;
+
   // What Tyranitar is saying right now. `n` makes every new line restart his speech box.
-  const [say, setSay] = useState<{ line: string; n: number } | null>(null);
+  const [say, setSay] = useState<{ line: string; n: number } | null>(() => {
+    const line = pendingLine();
+    return line ? { line, n: 1 } : null;
+  });
+  useEffect(() => sessionStorage.removeItem(SAY_KEY), []);
   const pointed = useRef<HostMoment | null>(null);
   const speak = (moment: HostMoment) => setSay((s) => ({ line: pickLine(moment), n: (s?.n ?? 0) + 1 }));
 
@@ -20,7 +40,7 @@ export default function Home() {
     speak(moment);
   };
 
-  // Rooms and profiles arrive in later slices; until then those buttons get a "coming soon" line.
+  // Rooms arrive in slice 5; until then those buttons get a "coming soon" line.
   const soon = () => {
     pointed.current = null;
     speak('comingSoon');
@@ -29,10 +49,13 @@ export default function Home() {
   };
   const [code, setCode] = useState('');
 
+  // Until something else is said, greet a known player by name.
+  const greeting = say?.line ?? (me ? pickLine('welcomeBack', { name: me.displayName }) : undefined);
+
   return (
     <main className="page page-open home">
       <div className="home-hero">
-        <Host key={say?.n ?? 0} moment="welcome" line={say?.line} scene />
+        <Host key={say?.n ?? `welcome-${me?.id ?? ''}`} moment="welcome" line={greeting} scene />
       </div>
 
       <div className="home-grid">
@@ -74,14 +97,18 @@ export default function Home() {
 
         <div className="home-side">
           <TextBox title="Your trainer" className="trainer-card">
-            <div className="trainer-empty">
-              <div className="trainer-silhouette" aria-hidden />
-              <div>
-                <p><strong>Who's climbing tonight?</strong></p>
-                <p className="muted">Pick your player and dress your trainer. Coming in the next update.</p>
-                <PixelButton onClick={soon}>Edit trainer</PixelButton>
-              </div>
-            </div>
+            {error ? (
+              <p role="alert">{error}</p>
+            ) : !profiles ? (
+              <p className="muted">Loading players…</p>
+            ) : me ? (
+              <MyTrainer me={me} />
+            ) : (
+              <>
+                <p><strong>Who's climbing tonight?</strong> Tap your name. This device will remember you.</p>
+                <PlayerPicker profiles={profiles} />
+              </>
+            )}
           </TextBox>
 
           <TextBox title="Standings">
@@ -90,7 +117,7 @@ export default function Home() {
                 <tr><th scope="col">Player</th><th scope="col">W</th><th scope="col">L</th><th scope="col">D</th></tr>
               </thead>
               <tbody>
-                {DEFAULT_SETTINGS.players.map((p) => (
+                {(profiles?.map((p) => p.displayName) ?? DEFAULT_SETTINGS.players).map((p) => (
                   <tr key={p}><td>{p}</td><td>0</td><td>0</td><td>0</td></tr>
                 ))}
               </tbody>
@@ -100,5 +127,26 @@ export default function Home() {
         </div>
       </div>
     </main>
+  );
+}
+
+function MyTrainer({ me }: { me: Profile }) {
+  const sidekick = useSidekick(me.sidekick);
+  return (
+    <div className="my-trainer">
+      <div className="my-trainer-art">
+        <Trainer look={me.trainer} size={144} title={`${me.displayName}'s trainer`} />
+        {sidekick && <Sprite key={sidekick.id} id={sidekick.sprite} alt={sidekick.name} size={80} />}
+      </div>
+      <div>
+        <p className="pixel my-trainer-name">{me.displayName}</p>
+        {sidekick ? <p className="muted">Sidekick: {sidekick.name}</p> : <p className="muted">No sidekick yet.</p>}
+        {me.showdownName && <p className="muted">Showdown: {me.showdownName}</p>}
+        <div className="my-trainer-actions">
+          <PixelButton variant="primary" to={`/players/${me.id}/edit`}>Edit trainer</PixelButton>
+          <PixelButton onClick={() => setMeId(null)}>Not you?</PixelButton>
+        </div>
+      </div>
+    </div>
   );
 }

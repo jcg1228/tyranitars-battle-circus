@@ -5,18 +5,25 @@ import { matchPath, usePathname } from './lib/router';
 import DevPool from './pages/DevPool';
 import Health from './pages/Health';
 import Home from './pages/Home';
-import SummitLog from './pages/SummitLog';
-import TyranitarLines from './pages/TyranitarLines';
+import Players from './pages/Players';
 import Rules from './pages/Rules';
+import SummitLog from './pages/SummitLog';
+import TrainerEditor from './pages/TrainerEditor';
+import TyranitarLines from './pages/TyranitarLines';
 
-const ROUTES: [string, () => React.JSX.Element][] = [
-  ['/', Home],
+type Params = Record<string, string>;
+
+const ROUTES: [string, (p: Params) => React.JSX.Element][] = [
+  ['/', () => <Home />],
   ['/rules', () => <Rules />],
-  ['/health', Health],
-  ['/summit-log', SummitLog],
-  ['/ringmaster-log', SummitLog], // old address, kept so saved links still work
-  ['/tyranitar-lines', TyranitarLines],
-  ['/dev/pool', DevPool],
+  ['/players', () => <Players />],
+  ['/players/new', () => <TrainerEditor />],
+  ['/players/:id/edit', (p) => <TrainerEditor id={p.id} />],
+  ['/health', () => <Health />],
+  ['/summit-log', () => <SummitLog />],
+  ['/ringmaster-log', () => <SummitLog />], // old address, kept so saved links still work
+  ['/tyranitar-lines', () => <TyranitarLines />],
+  ['/dev/pool', () => <DevPool />],
 ];
 
 function NotFound() {
@@ -30,8 +37,10 @@ function NotFound() {
 
 export default function App() {
   const path = usePathname();
-  const match = ROUTES.find(([pattern]) => matchPath(pattern, path));
-  const Page = match ? match[1] : NotFound;
-  // key: a fresh page (and a fresh Tyranitar line) on every navigation.
-  return <Layout><Page key={path} /></Layout>;
+  for (const [pattern, render] of ROUTES) {
+    const params = matchPath(pattern, path);
+    // key: a fresh page (and a fresh Tyranitar line) on every navigation.
+    if (params) return <Layout><div key={path} className="route">{render(params)}</div></Layout>;
+  }
+  return <Layout><NotFound key={path} /></Layout>;
 }
