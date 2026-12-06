@@ -2,15 +2,14 @@ import { setMeId, type Profile } from '../lib/profiles';
 import { navigate } from '../lib/router';
 import Sprite from './Sprite';
 import { useSidekick } from './SidekickPicker';
-import Trainer from './Trainer';
+import { NamePlate, TrainerStage } from './Trainer';
 
 function PlayerButton({ p, onPick }: { p: Profile; onPick: (p: Profile) => void }) {
   const sidekick = useSidekick(p.sidekick);
   return (
     <button type="button" className="player-option" onClick={() => onPick(p)}>
-      <Trainer look={p.trainer} size={96} platform title="" />
-      {sidekick && <Sprite id={sidekick.sprite} alt="" size={48} />}
-      <span className="player-name pixel">{p.displayName}</span>
+      <TrainerStage look={p.trainer} size={88} title="" sidekick={sidekick && <Sprite id={sidekick.sprite} alt="" size={56} />} />
+      <NamePlate name={p.displayName} look={p.trainer} small />
     </button>
   );
 }

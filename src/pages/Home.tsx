@@ -3,7 +3,7 @@ import Host from '../components/Host';
 import PlayerPicker from '../components/PlayerPicker';
 import { useSidekick } from '../components/SidekickPicker';
 import Sprite from '../components/Sprite';
-import Trainer from '../components/Trainer';
+import { NamePlate, TrainerStage } from '../components/Trainer';
 import { Menu, PixelButton, TextBox } from '../components/ui';
 import type { HostMoment } from '../content/hostLines';
 import { HOST_LINES } from '../content/hostLines';
@@ -134,12 +134,15 @@ function MyTrainer({ me }: { me: Profile }) {
   const sidekick = useSidekick(me.sidekick);
   return (
     <div className="my-trainer">
-      <div className="my-trainer-art">
-        <Trainer look={me.trainer} size={176} platform title={`${me.displayName}'s trainer`} />
-        {sidekick && <Sprite key={sidekick.id} id={sidekick.sprite} alt={sidekick.name} size={80} />}
-      </div>
+      <TrainerStage
+        className="my-trainer-art"
+        look={me.trainer}
+        size={128}
+        title={`${me.displayName}'s trainer`}
+        sidekick={sidekick && <Sprite key={sidekick.id} id={sidekick.sprite} alt={sidekick.name} size={88} />}
+      />
       <div>
-        <p className="pixel my-trainer-name">{me.displayName}</p>
+        <NamePlate name={me.displayName} look={me.trainer} />
         {sidekick ? <p className="muted">Sidekick: {sidekick.name}</p> : <p className="muted">No sidekick yet.</p>}
         {me.showdownName && <p className="muted">Showdown: {me.showdownName}</p>}
         <div className="my-trainer-actions">

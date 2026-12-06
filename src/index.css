@@ -373,12 +373,39 @@ h2 { font-size: 17px; margin: 0 0 8px; }
 
 /* ---------- Players and trainers (slice 4) ---------- */
 .trainer { image-rendering: pixelated; flex: none; }
+.trainer.flip { transform: scaleX(-1); }
+.trainer-stage { position: relative; overflow: hidden; border: 3px solid var(--ink); min-height: 120px; }
+.stage-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 42%; }
+.stage-patch { position: absolute; left: 8%; right: 8%; bottom: 6%; height: 24%; border-radius: 50%;
+  background: var(--patch); border: 3px solid var(--edge); box-shadow: inset 0 -5px 0 var(--rim); }
+.stage-cast { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 0; padding: 8px 8px 9%; }
+.stage-cast .sprite { margin-left: -12px; margin-bottom: 2px; }
+.name-plate { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 12px; margin-top: 10px;
+  border: 3px solid var(--ink); box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.2); text-align: center; }
+.name-plate-name { font-size: 14px; line-height: 1.3; }
+.name-plate-title { font-size: 14px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.name-plate.small { padding: 4px 6px; margin-top: 6px; width: 100%; }
+.name-plate.small .name-plate-name { font-size: 11px; }
+.name-plate.small .name-plate-title { font-size: 12px; }
+.outfits { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.outfit { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 104px; padding: 4px; font-size: 12px; font-weight: 700;
+  line-height: 1.2; background: var(--white); border: 2px solid var(--ink); cursor: pointer; text-align: center; }
+.outfit:hover { background: var(--poke-yellow-pale); }
+.outfit.on { background: var(--poke-yellow); border-width: 3px; }
+.scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.scene-option { display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-height: 44px; padding: 4px; font-weight: 700; font-size: 13px;
+  background: var(--white); border: 2px solid var(--ink); cursor: pointer; }
+.scene-option:hover { background: var(--poke-yellow-pale); }
+.scene-option.on { background: var(--poke-yellow); border-width: 3px; }
+.scene-chip { display: block; height: 36px; border: 2px solid var(--ink); }
+.trainer-grid .sidekick-option { min-height: 124px; }
+.outfit-count { font-size: 11px; font-weight: 600; color: var(--muted, #555); }
 .player-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 .gb-box .player-list { padding: 0; }
 .gb-box .player-list li { margin: 0; }
 .player-option {
-  width: 100%; min-height: 132px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 4px;
-  padding: 10px 8px 8px; cursor: pointer; background: var(--white);
+  width: 100%; min-height: 132px; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 0;
+  padding: 8px; cursor: pointer; background: var(--white);
   border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
 }
 .player-option:hover { background: var(--poke-yellow-pale); }
@@ -387,10 +414,8 @@ h2 { font-size: 17px; margin: 0 0 8px; }
 .player-new { border-style: dashed; align-items: center; }
 .player-plus { font-family: var(--font-pixel); font-size: 32px; color: var(--poke-red); line-height: 1; }
 .my-trainer { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-.my-trainer-art { display: flex; align-items: flex-end; gap: 0; padding: 8px 8px 4px; border: 3px solid var(--ink);
-  background: linear-gradient(180deg, #b8ecf5 0%, #d9f6f0 55%, #bfeab0 55%, #9fdc8c 100%); }
-.my-trainer-art .sprite, .preview-stage .sprite { margin-left: -14px; margin-bottom: 10px; }
-.my-trainer-name { font-size: 15px; margin: 0 0 6px; color: var(--poke-blue); }
+.my-trainer-art { min-width: 220px; }
+.my-trainer .name-plate { margin: 0 0 8px; align-items: flex-start; text-align: left; }
 .my-trainer p { margin: 2px 0; }
 .my-trainer-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
 
@@ -399,9 +424,6 @@ h2 { font-size: 17px; margin: 0 0 8px; }
 @media (max-width: 860px) { .editor-grid { grid-template-columns: 1fr; } }
 .editor-preview { position: sticky; top: 12px; }
 @media (max-width: 860px) { .editor-preview { position: static; } }
-.preview-stage { display: flex; align-items: flex-end; justify-content: center; gap: 8px; min-height: 240px; padding: 12px 8px 0;
-  background: linear-gradient(180deg, #8fdcef 0%, #c9f1f4 30%, #e4fbf3 52%, #bfeab0 52%, #a6e08f 74%, #8fd16f 100%); border: 3px solid var(--ink); }
-.preview-name { text-align: center; font-size: 14px; margin: 12px 0 0; }
 .preview-sidekick { text-align: center; }
 .field { display: flex; flex-direction: column; gap: 4px; font-weight: 700; margin: 0 0 12px; }
 .field .px-input { width: 100%; max-width: 420px; }

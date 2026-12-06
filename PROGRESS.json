@@ -167,17 +167,28 @@
         }
       ],
       "howToTest": [
-        "Open https://tyranitars-battle-circus.vercel.app on your PC. In the \"Your trainer\" box, tap your name. Tyranitar should greet you by name.",
-        "Click Edit trainer. The trainer is now a big battle-pose sprite on a grass patch. Try every hair style, hat and outfit, the color swatches and Surprise me, and watch the preview change.",
-        "Search for a sidekick (try \"tyranitar\"), tap it, then click Save trainer. Back on home, your trainer and sidekick should show.",
+        "Open https://tyranitars-battle-circus.vercel.app on your PC. In the \"Your trainer\" box, tap your name. Tyranitar should greet you by name. (Everyone starts as Red, because the old drawn trainers are gone.)",
+        "Click Edit trainer. In the Trainer box near the bottom, search for a trainer (try \"Hilbert\" or \"Hiker\") and tap one. The preview at the top changes.",
+        "Under Style, try their other outfits, Flipped, each Scene and the name plate colors. Hit Surprise me a few times.",
+        "Type your own title (up to 24 characters). It shows on your name plate under your name.",
+        "Pick a sidekick, then click Save trainer. Back on home, your trainer, scene, name plate and title should show.",
         "Reload the page. It should still know you're John.",
         "Click Not you? and tap New player. Try saving with the name Hayden. It should say that player already exists. Then click Cancel.",
-        "On your phone, open the site and tap your name. That phone remembers you separately from your PC.",
-        "Optional: send the link to Connor and Hayden so they can dress up their own trainers."
+        "On your phone, open the site and tap your name. That phone remembers you separately from your PC."
       ],
       "feedback": [
         {
           "text": "* i dont like the design of the spriates but everything else is great.  Can we make it look more like this?  but customizeable\n(Attached a reference picture: a big, detailed trainer battle sprite with a black outline, shading, a jacket over a T-shirt, pointing up with a Poké Ball in the other hand, standing on a round grass patch.)",
+          "status": "fixed",
+          "date": "2026-12-06"
+        },
+        {
+          "text": "dont like it.  Can you find an online source that is free that has pokemon like sprites?  Give me preview before building this time",
+          "status": "fixed",
+          "date": "2026-12-06"
+        },
+        {
+          "text": "lets do this instead and set your own title\n(Replying to the simpler option: pick a Showdown trainer, then an outfit from their different game versions; flip them left or right; choose the card style: background, grass patch and name-plate color; and a title under your name.)",
           "status": "fixed",
           "date": "2026-12-06"
         }

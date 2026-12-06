@@ -2,11 +2,24 @@ import { useState } from 'react';
 import Host from '../components/Host';
 import SidekickPicker, { useSidekick } from '../components/SidekickPicker';
 import Sprite from '../components/Sprite';
-import Trainer from '../components/Trainer';
+import { NamePlate, TrainerStage } from '../components/Trainer';
+import TrainerPicker from '../components/TrainerPicker';
 import { Plaque, PixelButton, TextBox } from '../components/ui';
+import { TRAINERS } from '../content/trainers';
 import { SAY_KEY, saveProfile, setMeId, useProfiles, type Profile } from '../lib/profiles';
 import { navigate } from '../lib/router';
-import { DEFAULT_LOOK, isLight, PALETTES, PART_KEYS, randomLook, STYLE_KEYS, STYLES, type TrainerLook } from '../lib/trainer';
+import {
+  cleanTitle,
+  DEFAULT_LOOK,
+  groupOf,
+  isLight,
+  PLATE_COLORS,
+  randomLook,
+  SCENES,
+  spriteUrl,
+  TITLE_MAX,
+  type TrainerLook,
+} from '../lib/trainer';
 
 /** /players/new and /players/:id/edit: name, Showdown username, trainer look and sidekick. */
 export default function TrainerEditor({ id }: { id?: string }) {
@@ -27,15 +40,21 @@ function EditorForm({ profile }: { profile?: Profile }) {
   const [saving, setSaving] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const sidekick = useSidekick(sidekickId);
+  const group = groupOf(look.sprite) ?? TRAINERS[0];
 
   const set = <K extends keyof TrainerLook>(k: K, v: TrainerLook[K]) => setLook((l) => ({ ...l, [k]: v }));
+  const pickTrainer = (groupId: string) => {
+    const g = TRAINERS.find((t) => t.id === groupId);
+    if (g) set('sprite', g.outfits[0][0]);
+  };
 
   const save = async () => {
     if (!name.trim()) return setProblem('Give your player a name first.');
     setSaving(true);
     setProblem(null);
     try {
-      const saved = await saveProfile({ displayName: name, showdownName: showdown, trainer: look, sidekick: sidekickId }, profile?.id);
+      const trainer = { ...look, title: look.title.trim() };
+      const saved = await saveProfile({ displayName: name, showdownName: showdown, trainer, sidekick: sidekickId }, profile?.id);
       setMeId(saved.id);
       sessionStorage.setItem(SAY_KEY, 'trainerSaved');
       navigate('/');
@@ -53,13 +72,19 @@ function EditorForm({ profile }: { profile?: Profile }) {
       <div className="editor-grid">
         <div className="editor-preview">
           <TextBox title="Preview">
-            <div className="preview-stage">
-              <Trainer look={look} size={260} platform title={`${name || 'Your'} trainer`} />
-              {sidekick && <Sprite key={sidekick.id} id={sidekick.sprite} alt={sidekick.name} size={120} />}
-            </div>
-            <p className="preview-name pixel">{name.trim() || '???'}</p>
-            {sidekick && <p className="muted preview-sidekick">Sidekick: {sidekick.name}</p>}
-            <PixelButton onClick={() => setLook(randomLook())}>🎲 Surprise me</PixelButton>
+            <TrainerStage
+              look={look}
+              size={176}
+              title={`${name || 'Your'} trainer`}
+              sidekick={sidekick && <Sprite key={sidekick.id} id={sidekick.sprite} alt={sidekick.name} size={112} />}
+            />
+            <NamePlate name={name.trim() || '???'} look={look} />
+            <p className="muted preview-sidekick">
+              {group.name}
+              {group.outfits.length > 1 && ` · ${group.outfits.find(([f]) => f === look.sprite)?.[1] ?? ''}`}
+              {sidekick && ` · with ${sidekick.name}`}
+            </p>
+            <PixelButton onClick={() => setLook((l) => randomLook(Math.random, { title: l.title }))}>🎲 Surprise me</PixelButton>
           </TextBox>
         </div>
 
@@ -70,47 +95,94 @@ function EditorForm({ profile }: { profile?: Profile }) {
               <input className="px-input" value={name} maxLength={20} onChange={(e) => setName(e.target.value)} placeholder="e.g. Hayden" />
             </label>
             <label className="field">
+              <span>Your title <span className="muted">(shows under your name, up to {TITLE_MAX} characters)</span></span>
+              <input
+                className="px-input"
+                value={look.title}
+                maxLength={TITLE_MAX}
+                onChange={(e) => set('title', cleanTitle(e.target.value))}
+                placeholder="e.g. Sandstorm Enjoyer"
+                autoComplete="off"
+              />
+            </label>
+            <label className="field">
               <span>Showdown username <span className="muted">(optional for now, needed to read replays later)</span></span>
               <input className="px-input" value={showdown} maxLength={30} onChange={(e) => setShowdown(e.target.value)} autoComplete="off" />
             </label>
           </TextBox>
 
-          <TextBox title="Trainer">
-            {STYLE_KEYS.map((k) => (
-              <fieldset key={k} className="part">
-                <legend>{STYLES[k].label}</legend>
-                <div className="hat-styles">
-                  {STYLES[k].options.map((o) => (
-                    <PixelButton key={o.id} variant={look[k] === o.id ? 'primary' : 'secondary'} pressed={look[k] === o.id} onClick={() => set(k, o.id)}>
-                      {o.label}
-                    </PixelButton>
-                  ))}
-                </div>
-              </fieldset>
-            ))}
-            {PART_KEYS.filter((k) => (k !== 'hatColor' || look.hat !== 'none') && (k !== 'jacket' || look.outfit === 'jacket')).map((k) => (
-              <fieldset key={k} className="part">
-                <legend>{PALETTES[k].label}</legend>
-                <div className="swatches" role="radiogroup" aria-label={PALETTES[k].label}>
-                  {PALETTES[k].swatches.map((s) => (
+          <TextBox title="Style">
+            {group.outfits.length > 1 && (
+              <fieldset className="part">
+                <legend>{group.name}'s outfits</legend>
+                <div className="outfits" role="radiogroup" aria-label="Outfit">
+                  {group.outfits.map(([file, label]) => (
                     <button
-                      key={s.hex}
+                      key={file}
                       type="button"
                       role="radio"
-                      aria-checked={look[k] === s.hex}
-                      aria-label={s.name}
-                      title={s.name}
-                      className={`swatch${isLight(s.hex) ? ' light' : ''}`}
-                      style={{ background: s.hex }}
-                      onClick={() => set(k, s.hex)}
-                    />
+                      aria-checked={look.sprite === file}
+                      className={`outfit${look.sprite === file ? ' on' : ''}`}
+                      onClick={() => set('sprite', file)}
+                    >
+                      <img className="trainer" src={spriteUrl(file)} alt="" width={64} height={64} loading="lazy" />
+                      <span>{label}</span>
+                    </button>
                   ))}
                 </div>
               </fieldset>
-            ))}
+            )}
+            <fieldset className="part">
+              <legend>Facing</legend>
+              <div className="hat-styles">
+                <PixelButton variant={!look.flip ? 'primary' : 'secondary'} pressed={!look.flip} onClick={() => set('flip', false)}>As drawn</PixelButton>
+                <PixelButton variant={look.flip ? 'primary' : 'secondary'} pressed={look.flip} onClick={() => set('flip', true)}>Flipped</PixelButton>
+              </div>
+            </fieldset>
+            <fieldset className="part">
+              <legend>Scene</legend>
+              <div className="scenes" role="radiogroup" aria-label="Scene">
+                {SCENES.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={look.scene === s.id}
+                    className={`scene-option${look.scene === s.id ? ' on' : ''}`}
+                    onClick={() => set('scene', s.id)}
+                  >
+                    <span className="scene-chip" style={{ background: `linear-gradient(180deg, transparent 58%, ${s.ground} 58%), ${s.sky}` }} aria-hidden="true" />
+                    <span>{s.label}</span>
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset className="part">
+              <legend>Name plate</legend>
+              <div className="swatches" role="radiogroup" aria-label="Name plate color">
+                {PLATE_COLORS.map((s) => (
+                  <button
+                    key={s.hex}
+                    type="button"
+                    role="radio"
+                    aria-checked={look.plate === s.hex}
+                    aria-label={s.name}
+                    title={s.name}
+                    className={`swatch${isLight(s.hex) ? ' light' : ''}`}
+                    style={{ background: s.hex }}
+                    onClick={() => set('plate', s.hex)}
+                  />
+                ))}
+              </div>
+            </fieldset>
           </TextBox>
         </div>
       </div>
+
+      <TextBox title="Trainer">
+        <p>Pick who you are. These are trainers from the Pokémon games; many come with outfits from different games, which you can choose under Style.</p>
+        <TrainerPicker value={group.id} onChange={pickTrainer} />
+      </TextBox>
 
       <TextBox title="Sidekick">
         <p>Pick any Pokémon in the format. It stands next to your trainer on the home screen, in the lobby and on victory screens.</p>

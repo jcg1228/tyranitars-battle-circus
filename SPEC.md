@@ -80,15 +80,13 @@ Vibe: Tyranitar-themed with general Pokémon elements. The players gather at the
 - **Profiles:** a saved list of players. Each profile has a display name, Showdown username (needed to match replays to players), trainer look, sidekick Pokémon, and created date.
 - **Choosing who you are:** on first visit, or when joining a room, a player taps their name from the list or taps "New player." The device remembers the choice in localStorage so they skip the list next time, with an easy "Not you?" switch.
 - Anyone who misses a night keeps their profile, history and stats.
-- **Trainer creator:** shown when a new player is created, and editable later from the home screen. It has a live preview of an original trainer figure built from layered parts (an SVG you draw from scratch; do not copy any game's trainer designs). Toggles:
-  - Hat style (cap, beanie, none) and hat color
-  - Hair color
-  - Skin tone
-  - Shirt color
-  - Pants color
-  - Shoes color
-
-  Use a curated palette for each part, about 6 to 8 swatches.
+- **Trainer creator:** shown when a new player is created, and editable later from the home screen, with a live preview. (Changed 2026-12-06 at John's request: instead of an original drawn figure, players pick a real trainer sprite from Pokémon Showdown's trainer folder, game sprites only, since the fan-made ones there ask for artist credit.) Choices:
+  - Trainer: a searchable grid of about 300 trainers, main characters first
+  - Outfit: that trainer's versions from different games, when there are several
+  - Facing: as drawn, or flipped
+  - Scene: the background and ground patch behind them (meadow, summit storm, beach, snowfield, cave, sunset)
+  - Name plate color: 8 swatches
+  - Title: free text the player writes, up to 24 characters, shown under their name
 - **Sidekick:** pick any Pokémon legal in the current format, from a searchable grid with sprites. It appears next to the trainer on the home screen, in the lobby, and on victory screens.
 - Everything saves to the profile in the database.
 
