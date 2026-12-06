@@ -208,6 +208,16 @@ There are no accounts. Every client uses the Supabase anon key, so anyone with t
   - Catalog: `src/content/trainers.ts`, generated from the folder's sprite listing. Of 1,500 sprites, about 850 are fan-made and credited to artists; those are left out, leaving 646 game sprites in 298 trainers. Trainers with several versions show them as outfits.
   - The look is now { sprite, flip, scene, plate, title }. Older saved looks (the pixel trainer) fall back to Red in the meadow.
   - The title is cleaned on both typing and loading: whitespace squashed, control characters removed, 24 characters max. React escapes it when shown.
+- 2026-12-06 (slice 5): rooms and lobby.
+  - Database setup is `supabase/migrations/002_rooms.sql`, run by hand in the SQL Editor like slice 4.
+  - Anyone can read rooms. All writes go through `create_room`, `update_room_settings`, `set_room_pool` and `set_room_status`, which check the settings against the app's options and that the caller is the room's host.
+  - "Host" means the profile id the browser sends. There are no accounts, so someone could pretend to be the host by editing their browser. That's accepted for a friends' app (see the RLS tradeoff above).
+  - Room codes are 4 characters without look-alikes (no 0/O or 1/I/L).
+  - Who's in the room uses Realtime presence (nothing saved). Settings and status changes use Realtime database changes.
+  - Gotcha: a Realtime change message leaves out large unchanged columns (the pool), so the app reloads the room on every change and keeps only the newest copy (by `updated_at`).
+  - The host rolls the pool in their browser with the slice 2 generator and saves it to the room. With the ban phase on, anchors are not dealt yet; slice 6 deals them after the bans.
+  - Settings can only change in the lobby. Going back to the lobby clears the pool.
+  - Test room 5T8S was left in the database from testing. It's harmless.
 - 2026-12-05: no router library. A ~30-line pathname router covers the handful of routes, which avoids a dependency not in the spec.
 
 ## Dependencies beyond SPEC

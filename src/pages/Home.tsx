@@ -11,6 +11,7 @@ import { pickLine } from '../lib/host';
 import { prefersReducedMotion } from '../lib/motion';
 import { SAY_KEY, setMeId, useMeId, useProfiles, type Profile } from '../lib/profiles';
 import { navigate } from '../lib/router';
+import { createRoom, roomPath } from '../lib/rooms';
 import { DEFAULT_SETTINGS } from '../lib/settings';
 
 /** A one-off line left for the home screen by another page (e.g. "saved!" after editing a trainer). */
@@ -40,14 +41,33 @@ export default function Home() {
     speak(moment);
   };
 
-  // Rooms arrive in slice 5; until then those buttons get a "coming soon" line.
-  const soon = () => {
+  // Says a line and, on a phone, scrolls his speech box back into view.
+  const announce = (moment: HostMoment) => {
     pointed.current = null;
-    speak('comingSoon');
-    // On a phone the speech box may be scrolled away; bring it back into view.
+    speak(moment);
     document.querySelector('.home-hero .speech')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
   };
   const [code, setCode] = useState('');
+  const [starting, setStarting] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+
+  const startRoom = async () => {
+    if (!me || !profiles) {
+      announce('whoAreYou');
+      document.querySelector('.trainer-card')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+      return;
+    }
+    setStarting(true);
+    setProblem(null);
+    try {
+      // Everyone starts out playing (up to 4); the host can change that in the lobby.
+      const room = await createRoom(me.id, { ...DEFAULT_SETTINGS, players: profiles.slice(0, 4).map((p) => p.id) });
+      navigate(roomPath(room.code));
+    } catch (e) {
+      setProblem((e as Error).message);
+      setStarting(false);
+    }
+  };
 
   // Until something else is said, greet a known player by name.
   const greeting = say?.line ?? (me ? pickLine('welcomeBack', { name: me.displayName }) : undefined);
@@ -64,7 +84,7 @@ export default function Home() {
             <Menu
               label="Main menu"
               items={[
-                { label: 'Start a room', hint: 'Host a new draft night', onSelect: soon, onPoint: point('menuStart') },
+                { label: starting ? 'Starting…' : 'Start a room', hint: 'Host a new draft night', onSelect: startRoom, onPoint: point('menuStart') },
                 { label: 'How it works', hint: 'The rules of the club', onSelect: () => navigate('/rules'), onPoint: point('menuRules') },
                 { label: 'The Summit Log', hint: 'Build progress', onSelect: () => navigate('/summit-log'), onPoint: point('menuLog') },
               ]}
@@ -73,7 +93,7 @@ export default function Home() {
               className="join"
               onSubmit={(e) => {
                 e.preventDefault();
-                soon();
+                if (code.length === 4) navigate(roomPath(code));
               }}
             >
               <label htmlFor="join-code" className="join-label">Join with code</label>
@@ -92,6 +112,7 @@ export default function Home() {
                 <PixelButton type="submit" variant="primary" disabled={code.length < 4}>Join</PixelButton>
               </div>
             </form>
+            {problem && <p className="editor-problem" role="alert">{problem}</p>}
           </TextBox>
         </div>
 

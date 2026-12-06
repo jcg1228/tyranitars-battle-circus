@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from './supabase';
+
+/** Where to go after making a new player (e.g. back into a room), kept for this tab only. */
+export const RETURN_KEY = 'bc.return';
 import { normalizeLook, type TrainerLook } from './trainer';
 
 export interface Profile {

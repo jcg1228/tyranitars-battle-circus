@@ -88,6 +88,16 @@ export const HOST_LINES = {
     "The summit is filling up. Who's still climbing?",
   ],
 
+  poolReady: [
+    'Behold, the pool! Every one of these could end up on your team. Or worse, on theirs.',
+    "Fresh from the mountain. Don't like it? The host can reroll. I won't be offended. Much.",
+    'The pool is set. Study it. The draft waits for no one.',
+  ],
+  noRoom: [
+    "There's no room by that code on this mountain. Check it and try again.",
+    'That room code leads nowhere. Ask your host for the right one.',
+  ],
+
   // ----- Ban phase -----
   banPhase: [
     "Before anyone drafts, everyone bans one. Choose the thing you fear most.",
@@ -212,7 +222,9 @@ export const HOST_MOMENTS: Record<HostMoment, { screen: string; when: string; li
   editTrainer: { screen: 'Players', when: 'When you edit your trainer', live: true },
   trainerSaved: { screen: 'Players', when: 'Right after you save your trainer', live: true },
   rules: { screen: 'Rules', when: 'At the top of the rules page', live: true },
-  lobby: { screen: 'Lobby', when: 'While players gather in a room', live: false },
+  lobby: { screen: 'Lobby', when: 'While players gather in a room', live: true },
+  poolReady: { screen: 'Pool Ready', when: 'When the host rolls the pool', live: true },
+  noRoom: { screen: 'Lobby', when: "When a room code doesn't exist", live: true },
   banPhase: { screen: 'Ban phase', when: 'When the ban phase starts', live: false },
   ban: { screen: 'Ban phase', when: 'Each time someone bans a Pokémon', live: false },
   anchors: { screen: 'Ban phase', when: 'When anchors are dealt, right after the bans', live: false },

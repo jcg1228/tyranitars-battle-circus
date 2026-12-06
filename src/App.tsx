@@ -6,6 +6,7 @@ import DevPool from './pages/DevPool';
 import Health from './pages/Health';
 import Home from './pages/Home';
 import Players from './pages/Players';
+import Room from './pages/Room';
 import Rules from './pages/Rules';
 import SummitLog from './pages/SummitLog';
 import TrainerEditor from './pages/TrainerEditor';
@@ -19,6 +20,8 @@ const ROUTES: [string, (p: Params) => React.JSX.Element][] = [
   ['/players', () => <Players />],
   ['/players/new', () => <TrainerEditor />],
   ['/players/:id/edit', (p) => <TrainerEditor id={p.id} />],
+  ['/room/:code', (p) => <Room code={p.code.toUpperCase()} />],
+  ['/room/:code/rules', (p) => <Room code={p.code.toUpperCase()} rulesOnly />],
   ['/health', () => <Health />],
   ['/summit-log', () => <SummitLog />],
   ['/ringmaster-log', () => <SummitLog />], // old address, kept so saved links still work

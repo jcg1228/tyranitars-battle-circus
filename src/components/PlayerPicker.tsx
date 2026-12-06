@@ -1,4 +1,4 @@
-import { setMeId, type Profile } from '../lib/profiles';
+import { RETURN_KEY, setMeId, type Profile } from '../lib/profiles';
 import { navigate } from '../lib/router';
 import Sprite from './Sprite';
 import { useSidekick } from './SidekickPicker';
@@ -15,7 +15,7 @@ function PlayerButton({ p, onPick }: { p: Profile; onPick: (p: Profile) => void 
 }
 
 /** "Who are you?": tap your name, or make a new player. This device remembers the choice. */
-export default function PlayerPicker({ profiles, onPicked }: { profiles: Profile[]; onPicked?: (p: Profile) => void }) {
+export default function PlayerPicker({ profiles, onPicked, returnTo }: { profiles: Profile[]; onPicked?: (p: Profile) => void; returnTo?: string }) {
   const pick = (p: Profile) => {
     setMeId(p.id);
     onPicked?.(p);
@@ -27,7 +27,11 @@ export default function PlayerPicker({ profiles, onPicked }: { profiles: Profile
           <li key={p.id}><PlayerButton p={p} onPick={pick} /></li>
         ))}
         <li>
-          <button type="button" className="player-option player-new" onClick={() => navigate('/players/new')}>
+          <button type="button" className="player-option player-new" onClick={() => {
+            if (returnTo) sessionStorage.setItem(RETURN_KEY, returnTo);
+            else sessionStorage.removeItem(RETURN_KEY);
+            navigate('/players/new');
+          }}>
             <span className="player-plus" aria-hidden>+</span>
             <span className="player-name pixel">New player</span>
           </button>

@@ -1,7 +1,7 @@
 {
   "project": "Tyranitar's Draft Club",
   "updated": "2026-12-05",
-  "currentSlice": 4,
+  "currentSlice": 5,
   "previewUrl": "https://tyranitars-battle-circus.vercel.app",
   "trackerArtifactUrl": "https://claude.ai/artifact/GqAfPZCWXEG8mKPhktLeRp",
   "slices": [
@@ -151,7 +151,7 @@
     {
       "id": 4,
       "title": "Profiles and trainers",
-      "status": "Ready for review",
+      "status": "Approved",
       "checklist": [
         {
           "item": "Creating a player opens the trainer creator",
@@ -195,34 +195,47 @@
       ],
       "started": "2026-12-05",
       "submitted": "2026-12-06",
-      "approved": null
+      "approved": "2026-12-06"
     },
     {
       "id": 5,
       "title": "Rooms and lobby",
-      "status": "Not started",
+      "status": "Ready for review",
       "checklist": [
         {
           "item": "Three phones can join one room by link",
-          "done": false
+          "done": true
         },
         {
           "item": "Settings sync live",
-          "done": false
+          "done": true
         },
         {
           "item": "The rules screen shows the room's real settings",
-          "done": false
+          "done": true
         },
         {
           "item": "Ban phase setting is on by default",
-          "done": false
+          "done": true
+        },
+        {
+          "item": "Pool Ready screen: mix, balance checks, ban and snake order, reroll, continue to the rules",
+          "done": true
         }
       ],
-      "howToTest": [],
+      "howToTest": [
+        "On your PC, open https://tyranitars-battle-circus.vercel.app, tap your name if asked, then click Start a room. You land in the lobby with a 4-letter code.",
+        "Click Copy link and open it on your phone (or text it to Connor and Hayden). Each phone taps its name and shows up under \"On the summit\" on every screen.",
+        "On the PC (you are the host), change a few settings: picks, ban phase, pool size, game mode. Watch them change on the phone right away. The phone can see them but not change them.",
+        "Tap a player under \"Who's playing tonight\" to sit them out, then add them back. The pool size updates.",
+        "Click Read the rules. They show this room's real settings and players. Then go back to the room.",
+        "Click Roll the pool. Every screen switches to Pool Ready: the mix bar, the balance checks, the ban order and the snake order. Try Reroll.",
+        "Click Continue to the rules, then Start the draft (Tyranitar says it's coming in a later update), then Back to the pool and Back to settings.",
+        "Try Join with code on the home screen with the room code, and with a made-up code like QQQQ."
+      ],
       "feedback": [],
-      "started": null,
-      "submitted": null,
+      "started": "2026-12-06",
+      "submitted": "2026-12-06",
       "approved": null
     },
     {

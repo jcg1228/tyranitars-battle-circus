@@ -6,7 +6,7 @@ import { NamePlate, TrainerStage } from '../components/Trainer';
 import TrainerPicker from '../components/TrainerPicker';
 import { Plaque, PixelButton, TextBox } from '../components/ui';
 import { TRAINERS } from '../content/trainers';
-import { SAY_KEY, saveProfile, setMeId, useProfiles, type Profile } from '../lib/profiles';
+import { RETURN_KEY, SAY_KEY, saveProfile, setMeId, useProfiles, type Profile } from '../lib/profiles';
 import { navigate } from '../lib/router';
 import {
   cleanTitle,
@@ -56,8 +56,10 @@ function EditorForm({ profile }: { profile?: Profile }) {
       const trainer = { ...look, title: look.title.trim() };
       const saved = await saveProfile({ displayName: name, showdownName: showdown, trainer, sidekick: sidekickId }, profile?.id);
       setMeId(saved.id);
-      sessionStorage.setItem(SAY_KEY, 'trainerSaved');
-      navigate('/');
+      const back = sessionStorage.getItem(RETURN_KEY);
+      sessionStorage.removeItem(RETURN_KEY);
+      if (!back) sessionStorage.setItem(SAY_KEY, 'trainerSaved');
+      navigate(back ?? '/');
     } catch (e) {
       setProblem((e as Error).message);
       setSaving(false);
@@ -192,7 +194,15 @@ function EditorForm({ profile }: { profile?: Profile }) {
       <div className="editor-actions">
         {problem && <p className="editor-problem" role="alert">{problem}</p>}
         <PixelButton variant="primary" onClick={save} disabled={saving}>{saving ? 'Saving…' : 'Save trainer'}</PixelButton>
-        <PixelButton onClick={() => (profile ? navigate('/') : navigate('/players'))}>Cancel</PixelButton>
+        <PixelButton
+          onClick={() => {
+            const back = sessionStorage.getItem(RETURN_KEY);
+            sessionStorage.removeItem(RETURN_KEY);
+            navigate(back ?? (profile ? '/' : '/players'));
+          }}
+        >
+          Cancel
+        </PixelButton>
       </div>
     </main>
   );
