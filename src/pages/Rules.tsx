@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Host from '../components/Host';
-import { Marquee, PixelButton, TextBox } from '../components/ui';
+import { Plaque, PixelButton, TextBox } from '../components/ui';
 import { DEFAULT_SETTINGS, GAME_MODE_NAMES, roundRobinGames, settingsPoolSize, type GameMode, type RoomSettings } from '../lib/settings';
 
 /** The rules, filled in from a room's settings. Without a room, it shows the defaults
@@ -11,11 +11,13 @@ export default function Rules({ settings: given }: { settings?: RoomSettings }) 
   const players = s.players.length;
   const pool = settingsPoolSize(s);
   const draftPicks = s.picksPerPlayer - s.anchorsPerPlayer;
+  // Steps are numbered in order; optional ones (bans, anchors) only appear when they're on.
+  let step = 1;
 
   return (
-    <main className="page rules">
-      <Marquee>The Rules of the Ring</Marquee>
-      <Host moment="rules" size="small" />
+    <main className="page page-open rules">
+      <Plaque>Rules of the Summit</Plaque>
+      <Host moment="rules" size="small" scene />
 
       {!given && (
         <p className="muted rules-note">
@@ -23,13 +25,13 @@ export default function Rules({ settings: given }: { settings?: RoomSettings }) 
         </p>
       )}
 
-      <TextBox title="Tonight's program">
+      <TextBox title="Tonight's settings">
         <dl className="program">
           <Item k="Players" v={`${players} (${s.players.join(', ')})`} />
           <Item k="Pool" v={`${pool} Pokémon (${s.multiplier}× the picks)`} />
           <Item k="Picks per player" v={`${s.picksPerPlayer}, and you bring 6 to each battle`} />
           <Item k="Anchors" v={s.anchorsPerPlayer ? `${s.anchorsPerPlayer} each, ${s.anchorsVisible ? 'shown to everyone' : 'secret until the draft ends'}` : 'None'} />
-          <Item k="Ban phase" v={s.banPhase ? 'On: everyone removes 1 Pokémon first' : 'Off'} />
+          <Item k="Ban phase" v={s.banPhase ? 'On: 1 ban each, before anchors and picks' : 'Off'} />
           <Item k="Pick timer" v={`${s.pickTimerSec} seconds`} />
           <Item k="Build timer" v={`${s.buildTimerMin} minutes`} />
           <Item k="Game mode" v={GAME_MODE_NAMES[s.gameMode]} />
@@ -38,7 +40,7 @@ export default function Rules({ settings: given }: { settings?: RoomSettings }) 
       </TextBox>
 
       <div className="rules-steps">
-        <TextBox title="1. The pool">
+        <TextBox title={`${step++}. The pool`}>
           <p>I roll a pool of <strong>{pool}</strong> Pokémon from the current National Dex Champions format.</p>
           <ul>
             <li>About 20% are <strong>Top</strong> threats, 40% <strong>Mid</strong> and 40% <strong>Niche</strong>, by Smogon usage.</li>
@@ -47,9 +49,19 @@ export default function Rules({ settings: given }: { settings?: RoomSettings }) 
           </ul>
         </TextBox>
 
+        {s.banPhase && (
+          <TextBox title={`${step++}. Bans`}>
+            <p>Before anything else, each of you <strong>bans 1 Pokémon</strong> from the pool, in draft order.</p>
+            <ul>
+              <li>Banned Pokémon leave the pool for the night.</li>
+              <li>A banned Pokémon can't be anyone's anchor or pick.</li>
+            </ul>
+          </TextBox>
+        )}
+
         {s.anchorsPerPlayer > 0 && (
-          <TextBox title="2. Anchors">
-            <p>Each of you is handed <strong>{s.anchorsPerPlayer}</strong> free Pokémon before the draft, always from the Mid bucket.</p>
+          <TextBox title={`${step++}. Anchors`}>
+            <p>Each of you is handed <strong>{s.anchorsPerPlayer}</strong> free Pokémon after the bans, always from the Mid bucket.</p>
             <ul>
               <li>Anchors are locked to you and leave the pool.</li>
               <li>{s.anchorsVisible ? 'Everyone can see everyone\'s anchors.' : 'Anchors stay secret until the draft ends.'}</li>
@@ -57,16 +69,15 @@ export default function Rules({ settings: given }: { settings?: RoomSettings }) 
           </TextBox>
         )}
 
-        <TextBox title={`${s.anchorsPerPlayer > 0 ? 3 : 2}. The draft`}>
+        <TextBox title={`${step++}. The draft`}>
           <p>A <strong>snake draft</strong> of <strong>{draftPicks}</strong> rounds. The order is random and reverses every round.</p>
           <ul>
-            {s.banPhase && <li>First, each of you bans 1 Pokémon from the pool.</li>}
             <li>You have <strong>{s.pickTimerSec} seconds</strong> per pick. Run out and I pick for you!</li>
             <li>Picks show up live on everyone's screen.</li>
           </ul>
         </TextBox>
 
-        <TextBox title={`${s.anchorsPerPlayer > 0 ? 4 : 3}. Build your acts`}>
+        <TextBox title={`${step++}. Build your team`}>
           <ul>
             <li>You get <strong>{s.buildTimerMin} minutes</strong> to build sets for your whole roster in Showdown's teambuilder.</li>
             <li>Paste your full export here. Every Pokémon in it must be one you drafted.</li>
@@ -74,7 +85,7 @@ export default function Rules({ settings: given }: { settings?: RoomSettings }) 
           </ul>
         </TextBox>
 
-        <TextBox title={`${s.anchorsPerPlayer > 0 ? 5 : 4}. Battle and report`}>
+        <TextBox title={`${step++}. Battle and report`}>
           <ul>
             <li>Battle on Pokémon Showdown in the National Dex Champions format.</li>
             <li><strong>Save the replay</strong> on Showdown, then paste its link here.</li>

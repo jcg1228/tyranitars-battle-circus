@@ -2,23 +2,32 @@
 import type { ReactNode } from 'react';
 import { navigate } from '../lib/router';
 
-/** The original wordmark: pixel type on a tent-stripe banner with marquee bulbs. */
+/** Small pixel lightning bolt for the wordmark. Original art. */
+function BoltGlyph() {
+  return (
+    <svg className="wordmark-bolt" viewBox="0 0 10 16" aria-hidden shapeRendering="crispEdges">
+      <polygon points="6,0 1,9 4,9 2,16 9,6 6,6 8,0" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** The original wordmark: pixel type with a lightning accent on a stone slab. */
 export function Wordmark({ size = 'large' }: { size?: 'large' | 'small' }) {
   return (
     <div className={`wordmark wordmark-${size}`}>
-      <div className="wordmark-banner">
-        <span className="pixel wordmark-top">TYRANITAR'S</span>
-        <span className="pixel wordmark-main">BATTLE CIRCUS</span>
-      </div>
+      <span className="pixel wordmark-top">TYRANITAR'S</span>
+      <span className="pixel wordmark-main">
+        DRAFT<BoltGlyph />CLUB
+      </span>
     </div>
   );
 }
 
-/** A heading framed by marquee bulbs. */
-export function Marquee({ children, as: Tag = 'h1' }: { children: ReactNode; as?: 'h1' | 'h2' }) {
+/** A page heading carved into a stone slab. */
+export function Plaque({ children, as: Tag = 'h1' }: { children: ReactNode; as?: 'h1' | 'h2' }) {
   return (
-    <div className="marquee">
-      <Tag className="pixel marquee-text">{children}</Tag>
+    <div className="plaque">
+      <Tag className="pixel plaque-text">{children}</Tag>
     </div>
   );
 }
@@ -60,17 +69,18 @@ export function PixelButton({ children, onClick, to, variant = 'secondary', disa
   );
 }
 
-/** Game-style menu: a ▶ cursor marks the hovered or focused item. */
+/** Game-style menu: a ▶ cursor marks the hovered or focused item.
+ *  `onPoint` fires when an item is hovered or focused (Tyranitar comments on it). */
 export function Menu({ items, label }: {
   label: string;
-  items: { label: ReactNode; hint?: ReactNode; onSelect: () => void }[];
+  items: { label: ReactNode; hint?: ReactNode; onSelect: () => void; onPoint?: () => void }[];
 }) {
   return (
     <nav aria-label={label}>
       <ul className="gb-menu">
         {items.map((it, i) => (
           <li key={i}>
-            <button type="button" className="gb-menu-item" onClick={it.onSelect}>
+            <button type="button" className="gb-menu-item" onClick={it.onSelect} onMouseEnter={it.onPoint} onFocus={it.onPoint}>
               <span className="gb-cursor" aria-hidden>▶</span>
               <span className="gb-menu-label">{it.label}</span>
               {it.hint && <span className="gb-menu-hint">{it.hint}</span>}

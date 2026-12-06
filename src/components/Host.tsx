@@ -3,16 +3,21 @@ import { type HostMoment } from '../content/hostLines';
 import { SHOWDOWN } from '../lib/config';
 import { pickLine, type HostVars } from '../lib/host';
 import { prefersReducedMotion } from '../lib/motion';
+import Summit from './Summit';
 
-/** Tyranitar the ringmaster, with a Game Boy speech box.
+/** Tyranitar the host, with a Game Boy speech box.
+ *  `scene`: Tyranitar towers on a stormy mountain summit, lightning behind him,
+ *  and talks down to the players from above (home, rules, and later the draft screen).
+ *  Without `scene`, he stands beside the speech box (small spots like the 404 page).
  *  Text types out letter by letter (instantly with reduced motion).
  *  Clicking the box finishes the line, or asks Tyranitar for another one. */
-export default function Host({ moment, vars, line, size = 'large' }: {
+export default function Host({ moment, vars, line, size = 'large', scene = false }: {
   moment: HostMoment;
   vars?: HostVars;
   /** Say exactly this instead of a random line. Give the Host a `key` that changes with it. */
   line?: string;
   size?: 'large' | 'small';
+  scene?: boolean;
 }) {
   const [text, setText] = useState(() => line ?? pickLine(moment, vars));
   const [shown, setShown] = useState(prefersReducedMotion() ? Infinity : 0);
@@ -30,16 +35,21 @@ export default function Host({ moment, vars, line, size = 'large' }: {
     setShown(prefersReducedMotion() ? Infinity : 0);
   };
 
-  const px = size === 'large' ? 192 : 96;
+  const still = prefersReducedMotion();
+  const px = scene ? (size === 'large' ? 288 : 192) : size === 'large' ? 192 : 96;
+  const sprite = (
+    <img
+      className="host-sprite"
+      src={`${SHOWDOWN.play}/sprites/${still ? 'gen5' : 'gen5ani'}/tyranitar.${still ? 'png' : 'gif'}`}
+      alt="Tyranitar, the host"
+      width={px}
+      height={px}
+    />
+  );
+
   return (
-    <div className={`host host-${size}`}>
-      <img
-        className="host-sprite"
-        src={`${SHOWDOWN.play}/sprites/${prefersReducedMotion() ? 'gen5' : 'gen5ani'}/tyranitar.${prefersReducedMotion() ? 'png' : 'gif'}`}
-        alt="Tyranitar, the ringmaster"
-        width={px}
-        height={px}
-      />
+    <div className={`host host-${size}${scene ? ' host-scene' : ''}`}>
+      {scene ? <Summit size={size}>{sprite}</Summit> : sprite}
       <button type="button" className="speech" onClick={next} aria-label={`Tyranitar says: ${text} (tap for another line)`}>
         <span className="speech-name pixel">TYRANITAR</span>
         <span className="speech-text pixel" aria-hidden>

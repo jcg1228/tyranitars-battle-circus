@@ -1,17 +1,21 @@
 import Host from './components/Host';
 import Layout from './components/Layout';
-import { Link, matchPath, usePathname } from './lib/router';
+import { PixelButton } from './components/ui';
+import { matchPath, usePathname } from './lib/router';
 import DevPool from './pages/DevPool';
 import Health from './pages/Health';
 import Home from './pages/Home';
-import RingmasterLog from './pages/RingmasterLog';
+import SummitLog from './pages/SummitLog';
+import TyranitarLines from './pages/TyranitarLines';
 import Rules from './pages/Rules';
 
 const ROUTES: [string, () => React.JSX.Element][] = [
   ['/', Home],
   ['/rules', () => <Rules />],
   ['/health', Health],
-  ['/ringmaster-log', RingmasterLog],
+  ['/summit-log', SummitLog],
+  ['/ringmaster-log', SummitLog], // old address, kept so saved links still work
+  ['/tyranitar-lines', TyranitarLines],
   ['/dev/pool', DevPool],
 ];
 
@@ -19,7 +23,7 @@ function NotFound() {
   return (
     <main className="page">
       <Host moment="lost" size="small" />
-      <p><Link to="/">Back to the big top</Link></p>
+      <PixelButton to="/" variant="primary">Back to the summit</PixelButton>
     </main>
   );
 }

@@ -18,23 +18,23 @@ const STATUS_CLASS: Record<string, string> = {
   Approved: 's-approved',
 };
 
-export default function RingmasterLog() {
+export default function SummitLog() {
   const slices = progress.slices as Slice[];
   const approved = slices.filter((s) => s.status === 'Approved').length;
   return (
     <main className="page">
-      <h1 className="pixel">The Ringmaster's Log</h1>
+      <h1 className="pixel">The Summit Log</h1>
       <div className="textbox">
         <img
           className="host-sprite"
           src="https://play.pokemonshowdown.com/sprites/gen5/tyranitar.png"
-          alt="Tyranitar, the ringmaster"
+          alt="Tyranitar, the host"
           width={96}
           height={96}
         />
         <p>
-          Ladies and gentlemen! The big top is going up, one act at a time.{' '}
-          <strong>{approved} of {slices.length}</strong> acts approved.
+          Every boulder of this mountain gets placed by hand, one part at a time.{' '}
+          <strong>{approved} of {slices.length}</strong> parts approved.
         </p>
       </div>
 

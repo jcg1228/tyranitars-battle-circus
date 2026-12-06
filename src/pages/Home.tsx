@@ -1,36 +1,49 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Host from '../components/Host';
 import { Menu, PixelButton, TextBox } from '../components/ui';
+import type { HostMoment } from '../content/hostLines';
 import { pickLine } from '../lib/host';
 import { prefersReducedMotion } from '../lib/motion';
 import { navigate } from '../lib/router';
 import { DEFAULT_SETTINGS } from '../lib/settings';
 
 export default function Home() {
+  // What Tyranitar is saying right now. `n` makes every new line restart his speech box.
+  const [say, setSay] = useState<{ line: string; n: number } | null>(null);
+  const pointed = useRef<HostMoment | null>(null);
+  const speak = (moment: HostMoment) => setSay((s) => ({ line: pickLine(moment), n: (s?.n ?? 0) + 1 }));
+
+  // Tyranitar comments on whichever menu option you point at (once per option until you point elsewhere).
+  const point = (moment: HostMoment) => () => {
+    if (pointed.current === moment) return;
+    pointed.current = moment;
+    speak(moment);
+  };
+
   // Rooms and profiles arrive in later slices; until then those buttons get a "coming soon" line.
-  const [say, setSay] = useState<string | undefined>();
   const soon = () => {
-    setSay(pickLine('comingSoon'));
+    pointed.current = null;
+    speak('comingSoon');
     // On a phone the speech box may be scrolled away; bring it back into view.
-    document.querySelector('.home-hero')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+    document.querySelector('.home-hero .speech')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
   };
   const [code, setCode] = useState('');
 
   return (
-    <main className="page home">
+    <main className="page page-open home">
       <div className="home-hero">
-        <Host key={say ?? 'welcome'} moment="welcome" line={say} />
+        <Host key={say?.n ?? 0} moment="welcome" line={say?.line} scene />
       </div>
 
       <div className="home-grid">
         <div className="home-main">
-          <TextBox title="Tonight's show">
+          <TextBox title="Main menu">
             <Menu
               label="Main menu"
               items={[
-                { label: 'Start a room', hint: 'Host a new draft night', onSelect: soon },
-                { label: 'How it works', hint: 'The rules of the circus', onSelect: () => navigate('/rules') },
-                { label: "The Ringmaster's Log", hint: 'Build progress', onSelect: () => navigate('/ringmaster-log') },
+                { label: 'Start a room', hint: 'Host a new draft night', onSelect: soon, onPoint: point('menuStart') },
+                { label: 'How it works', hint: 'The rules of the club', onSelect: () => navigate('/rules'), onPoint: point('menuRules') },
+                { label: 'The Summit Log', hint: 'Build progress', onSelect: () => navigate('/summit-log'), onPoint: point('menuLog') },
               ]}
             />
             <form
@@ -47,6 +60,7 @@ export default function Home() {
                   className="px-input pixel"
                   value={code}
                   onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4))}
+                  onFocus={point('menuJoin')}
                   placeholder="K7QX"
                   autoComplete="off"
                   inputMode="text"
@@ -63,8 +77,8 @@ export default function Home() {
             <div className="trainer-empty">
               <div className="trainer-silhouette" aria-hidden />
               <div>
-                <p><strong>Who's in the ring?</strong></p>
-                <p className="muted">Pick your player and dress your trainer. Opens in the next act.</p>
+                <p><strong>Who's climbing tonight?</strong></p>
+                <p className="muted">Pick your player and dress your trainer. Coming in the next update.</p>
                 <PixelButton onClick={soon}>Edit trainer</PixelButton>
               </div>
             </div>

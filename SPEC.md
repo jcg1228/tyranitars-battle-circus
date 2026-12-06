@@ -1,17 +1,19 @@
-# Build: Tyranitar's Battle Circus
+# Build: Tyranitar's Draft Club
+
+> Renamed from "Tyranitar's Battle Circus" on 2026-12-05. The theme moved from a circus to a stormy mountain summit; section 5 has the details. The repo and site address keep the old name.
 
 You are a senior full-stack engineer and game UI designer. Build a small, polished, mobile-first web app for me and my friends. Read this whole document before writing any code. It is the single source of truth for the project. Save it in the repo as `SPEC.md`.
 
 ## 1. What this is
 
-Tyranitar's Battle Circus is a private draft game for a small friend group (usually 3 players: John, Connor, Hayden) who play competitive Pokémon on Pokémon Showdown.
+Tyranitar's Draft Club is a private draft game for a small friend group (usually 3 players: John, Connor, Hayden) who play competitive Pokémon on Pokémon Showdown.
 
 The loop for one night:
 
 1. Someone opens the site and starts a room, then shares the room link.
 2. Friends join from the link with nothing but a browser, and pick their saved player profile.
 3. The app generates a random, balanced pool of Pokémon from the current Smogon format.
-4. Each player is handed 1 to 2 random "anchor" Pokémon, then everyone snake-drafts the rest live.
+4. Each player bans 1 Pokémon from the pool, then is handed 1 to 2 random "anchor" Pokémon, then everyone snake-drafts the rest live.
 5. Everyone builds sets for their whole drafted roster once, in Showdown's teambuilder, and pastes them into the app.
 6. The group plays a series of battles on Showdown using a game mode (Round Robin or King of the Hill). Before each battle, each player picks 6 of their drafted Pokémon and the app hands them a ready-to-import Showdown team.
 7. After each battle, a player pastes the Showdown replay link. The app reads it, records the winner, KOs and an MVP, and shows a victory screen.
@@ -19,7 +21,7 @@ The loop for one night:
 
 Battles themselves always happen on Pokémon Showdown. This app handles the draft, team prep, results, records, and the show around it.
 
-Tyranitar is the host and ringmaster of the circus and appears throughout the app as the announcer.
+Tyranitar is the club's host. It towers over the app from a stormy mountain summit and announces everything.
 
 ## 2. Hard constraints
 
@@ -54,16 +56,16 @@ Research and confirm each of these, write what you found in `NOTES.md`, and tell
 
 ## 5. Branding and look
 
-Name: Tyranitar's Battle Circus. The host is Tyranitar, the ringmaster.
+Name: Tyranitar's Draft Club. The host is Tyranitar.
 
-Vibe: a retro Pokémon fan page crossed with a circus big top. It should feel like an early Game Boy and Game Boy Advance era game screen, built for the web.
+Vibe: Tyranitar-themed with general Pokémon elements. The players gather at the top of a giant mountain under a stormy night sky. Lightning flashes behind Tyranitar, who stands at the back of the summit and talks down to the party as they pick menu options, and on the Pokémon select (draft) screen. It should still feel like an early Game Boy and Game Boy Advance era game screen, built for the web. No memes (removed 2026-12-05).
 
-- **Colors:** classic Pokémon-feeling red, yellow, blue, white and near-black, plus big-top accents like red and white tent stripes and gold marquee lights. Use the standard Pokémon type colors for type badges.
+- **Colors:** calm and dark, not jarring: storm-night navy and slate, mountain rock grays, Tyranitar's own green and blue-gray, and electric yellow for lightning and highlights. Use the standard Pokémon type colors for type badges.
 - **Type:** a pixel font for headings, logo and announcer lines only (for example Press Start 2P or Silkscreen from Google Fonts). Use a highly readable font for body text and numbers. Keep body text 14px or larger.
-- **UI language:** chunky Game Boy-style text boxes with thick borders, menu-style selection cursors, pixel-edged buttons, a scanline or dither texture used lightly, and marquee bulbs around key headers.
-- **Do not use:** a Poké Ball or any Poké Ball-like shape, the official Pokémon logo or its lettering, or any official Nintendo or Game Freak artwork. Make the wordmark original, for example "TYRANITAR'S BATTLE CIRCUS" in pixel type on a tent-stripe banner.
+- **UI language:** chunky Game Boy-style text boxes with thick borders, menu-style selection cursors, pixel-edged buttons, a scanline or dither texture used lightly, and stone-plaque headers.
+- **Do not use:** a Poké Ball or any Poké Ball-like shape, the official Pokémon logo or its lettering, or any official Nintendo or Game Freak artwork. Make the wordmark original, for example "TYRANITAR'S DRAFT CLUB" in pixel type with a lightning accent.
 - **Tyranitar as host:** show the Tyranitar sprite from Showdown's sprite library (do not draw custom Tyranitar art) next to a speech-box. Tyranitar announces moments throughout the night, for example:
-  - Lobby: "Welcome to the Battle Circus! Step right up, challengers."
+  - Lobby: "Welcome to the summit, challengers. Few make the climb."
   - Draft: "John, you're on the clock!" and "Hayden snatches Garchomp from the pool!"
   - Build phase: "Five minutes to prepare your acts!"
   - Victory: "Connor defends the hill! That's 3 in a row!"
@@ -98,7 +100,7 @@ Vibe: a retro Pokémon fan page crossed with a circus big top. It should feel li
   - Picks per player: 6 to 10, default 8. Players always bring 6 per battle.
   - Anchors per player: 0 to 2, default 2.
   - Anchors visible to everyone (default) or hidden until the draft ends.
-  - Ban phase: off by default. When on, each player removes 1 Pokémon from the pool before picks start.
+  - Ban phase: on by default (changed 2026-12-05). Each player removes 1 Pokémon from the pool, in draft order, before anchors are dealt and before picks start.
   - Pool size multiplier: 1.7x, 2.0x (default), 2.2x or 2.5x of total picks. Show the resulting pool size live.
   - Pick timer: 30s, 45s (default) or 60s.
   - Build timer: 3, 5 (default) or 8 minutes.
@@ -124,9 +126,9 @@ Vibe: a retro Pokémon fan page crossed with a circus big top. It should feel li
   - Priority users: at least players + 1.
   - Pivots (U-turn, Volt Switch, Flip Turn, Parting Shot, Teleport, Chilly Reception): at least players + 1.
   - Setup sweepers: at least players + 1.
-- **Anchors:** drawn from the Mid bucket only (Top would be a free win and Niche a punishment), dealt round-robin in draft order, locked to that player and removed from the pool.
+- **Anchors:** dealt after the ban phase, so a banned Pokémon is never an anchor. Drawn from the Mid bucket only (Top would be a free win and Niche a punishment), dealt round-robin in draft order, locked to that player and removed from the pool.
 - **Variety over time:** lower the odds for Pokémon that appeared in or were picked from the last few sessions, so the same handful doesn't show up every night.
-- **Pool Ready screen:** the mix bar, the balance check results, the snake order, each player's anchors, and buttons to reroll or continue to the rules and then the draft.
+- **Pool Ready screen:** the mix bar, the balance check results, the snake order, and buttons to reroll or continue to the rules and then the draft.
 
 ## 9. Draft and team building
 
@@ -191,7 +193,9 @@ Both modes use the same pre-battle lineup step, results logging and victory scre
   - MVP card: sprite, name, owner and KO count, for example "Psyduck, 3 KOs."
   - A draw shows both trainers side by side under "Draw!"
   - The final crown screen at the end of the night shows the champion, their MVPs and their night stats.
-- **Sound:** Pokémon cries from Showdown's audio, played on draft picks, on the MVP reveal, and on victory screens (the sidekick's cry). There is a mute toggle in the header and a room setting. Unlock audio on the first tap, since browsers block autoplay. Preload only what's needed and fail silently if a cry is missing.
+- **Results screen** (added 2026-12-05) after each battle: stats for every Pokémon that played (KOs, faints, damage dealt and taken where the log shows it) and fun awards beyond the MVP, for example Wall of the Match or Last One Standing.
+- **Sound:** Pokémon cries from Showdown's audio, played on draft picks, on the MVP reveal, and on victory screens (the sidekick's cry). There is a mute toggle in the header and a room setting.
+- **Music** (added 2026-12-05): calm background music, nothing annoying. Official Pokémon music is copyrighted and must not be bundled, so use free-to-use tracks with a clear license. John approves a shortlist first. Music has its own on/off switch and starts only after a tap. Unlock audio on the first tap, since browsers block autoplay. Preload only what's needed and fail silently if a cry is missing.
 
 ## 12. Records
 
@@ -211,11 +215,11 @@ Finish each slice with something I can test, then follow the review loop in sect
 3. **Look and feel:** design tokens, fonts, pixel UI components, the Tyranitar host component and line bank, the home screen and the rules screen.
 4. **Profiles and trainers:** the player list, "who are you" flow, trainer creator and sidekick picker.
 5. **Rooms and lobby:** create and join, live presence, settings, and the Pool Ready screen.
-6. **Draft:** snake order, RPC-validated picks, server deadlines and auto-pick, Pool and Teams views, filters, tray, and cries on pick.
+6. **Draft:** ban phase, snake order, RPC-validated picks, server deadlines and auto-pick, Pool and Teams views, filters, tray, and cries on pick.
 7. **Build phase:** export parsing, validation, saved rosters, and lineup selection with export generation.
 8. **Game modes:** Round Robin and King of the Hill logic with tests, the Hill screen, and the standings table.
-9. **Results:** replay fetch and parse, KO attribution, MVP, the manual fallback, victory and crown screens.
-10. **Records and polish:** player pages, seasons, fun stats, sound settings, empty states, loading states, error states, and a performance pass on phones.
+9. **Results:** replay fetch and parse, KO attribution, MVP, the manual fallback, the results screen with per-Pokémon stats and awards, victory and crown screens.
+10. **Records and polish:** player pages, seasons, fun stats, sound settings and background music, empty states, loading states, error states, and a performance pass on phones.
 
 ## 14. Progress tracker and review loop
 
@@ -239,11 +243,11 @@ I want to perfect each slice before adding the next. Run every slice through thi
 
 **Where I can see the tracker:**
 
-- **In the app:** a themed page at `/ringmaster-log`, read-only and phone-friendly, built from `PROGRESS.json` and redeployed with every update. Tyranitar presents it as the Ringmaster's Log. It shows:
+- **In the app:** a themed page at `/summit-log` (the old `/ringmaster-log` address still works), read-only and phone-friendly, built from `PROGRESS.json` and redeployed with every update. Tyranitar presents it as the Summit Log. It shows:
   - Overall progress as approved slices out of 10.
   - Each slice with its status, checklist and open feedback.
   - The current preview link.
-- **As a Claude artifact, if your session can publish one:** if you have a tool for publishing Claude artifacts, publish a tracker page titled "Battle Circus Build Tracker" with the same content. Save its link in `PROGRESS.json`, and update that same artifact (never a new one) whenever the tracker changes. If you don't have that tool, say so once and rely on the in-app page.
+- **As a Claude artifact, if your session can publish one:** if you have a tool for publishing Claude artifacts, publish a tracker page titled "Draft Club Build Tracker" (renamed from "Battle Circus Build Tracker") with the same content. Save its link in `PROGRESS.json`, and update that same artifact (never a new one) whenever the tracker changes. If you don't have that tool, say so once and rely on the in-app page.
 
 **Acceptance checklists (add items whenever my feedback reveals a gap):**
 
@@ -255,7 +259,7 @@ I want to perfect each slice before adding the next. Run every slice through thi
    - Anchors always come from Mid.
    - The dev pool page works on my phone.
 3. **Look and feel:**
-   - The home and rules screens match section 5: retro Pokémon colors, pixel headings, Game Boy text boxes, the circus theme and the Tyranitar host.
+   - The home and rules screens match section 5: retro Pokémon colors, pixel headings, Game Boy text boxes, the summit theme and the Tyranitar host.
    - No Poké Ball or official logos anywhere.
 4. **Profiles and trainers:**
    - Creating a player opens the trainer creator.
@@ -292,7 +296,7 @@ I want to perfect each slice before adding the next. Run every slice through thi
 - Picks never double up, timers stay in sync across devices, and refreshing a phone mid-draft puts you right back where you were.
 - Pools come from the real current format and pass the balance checks.
 - Pasting a saved replay records the right winner, KOs and MVP.
-- It looks and sounds like Tyranitar's Battle Circus, not a generic dashboard.
+- It looks and sounds like Tyranitar's Draft Club, not a generic dashboard.
 
 ## 16. Out of scope for v1
 

@@ -24,7 +24,7 @@ export const DEFAULT_SETTINGS: RoomSettings = {
   picksPerPlayer: 8,
   anchorsPerPlayer: 2,
   anchorsVisible: true,
-  banPhase: false,
+  banPhase: true, // on by default since 2026-12-05
   multiplier: POOL.defaultMultiplier,
   pickTimerSec: 45,
   buildTimerMin: 5,

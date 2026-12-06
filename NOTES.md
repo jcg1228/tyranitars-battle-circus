@@ -178,12 +178,21 @@ There are no accounts. Every client uses the Supabase anon key, so anyone with t
 - 2026-12-05: anchors come from the pool's own Mid entries; one base species per pool.
 - 2026-12-05 (slice 3): **draws get no MVP.** SPEC section 11 asked me to choose, and the rules page says so.
 - 2026-12-05 (slice 3): look and feel.
-  - Tokens and components live in `src/index.css` and `src/components/ui.tsx`: Wordmark, Marquee, TextBox, PixelButton, Menu.
+  - Tokens and components live in `src/index.css` and `src/components/ui.tsx`: Wordmark, Marquee (now Plaque), TextBox, PixelButton, Menu.
   - Tyranitar is `src/components/Host.tsx`. Every line it says is in `src/content/hostLines.ts`.
   - The wordmark is original pixel type on a scalloped tent banner. There is no Poké Ball shape and no official logo.
   - Until rooms and profiles exist, the home screen's Start a room, Join and Edit trainer buttons get a Tyranitar "coming soon" line.
   - The rules page shows the defaults from `src/lib/settings.ts`. Slice 5 passes a room's real settings in.
   - The sound on/off switch is in the header now, saved on the device. Cries arrive in slice 6.
+- 2026-12-05 (slice 3 rework, John's feedback): **renamed to Tyranitar's Draft Club**, with a stormy mountain-summit theme in place of the circus.
+  - `src/components/Summit.tsx` draws the scene from scratch: storm clouds, three flashing lightning bolts, distant ranges and a stepped rocky peak. Tyranitar's Showdown sprite stands on the peak at 3× size, and his speech box sits below so he talks down to the players. `<Host scene />` turns it on. The draft screen (slice 6) will reuse it.
+  - On the home menu, pointing at an option (hover or keyboard focus) makes Tyranitar comment on it.
+  - Colors: storm-night navy and slate, stone grays, Tyranitar green (primary buttons), blue-gray, and lightning yellow. Marquee bulbs and tent stripes are gone; headings sit on a stone `Plaque`.
+  - The voice-line catalogue is at `/tyranitar-lines`, built from `hostLines.ts` plus the where-and-when notes in `HOST_MOMENTS`.
+  - The Ringmaster's Log is now the Summit Log at `/summit-log`. The old `/ringmaster-log` address still works. The repo, Vercel project and site address keep the old name. Renaming them is optional and would change the link.
+  - Memes are dropped (John, 2026-12-05).
+  - Ban phase: on by default. Order: pool, bans, anchors, draft. Anchors are dealt after bans, so a banned Pokémon can't be an anchor. The Pool lab (slice 2) still deals anchors at generation; slice 6 moves that step after the bans.
+  - Added to later slices: a per-Pokémon results screen with awards (slice 9), and calm, free-to-use background music from a shortlist John approves (slice 10). Official Pokémon music is copyrighted, so it can't be bundled.
 - 2026-12-05: no router library. A ~30-line pathname router covers the handful of routes, which avoids a dependency not in the spec.
 
 ## Dependencies beyond SPEC

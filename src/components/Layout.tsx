@@ -18,12 +18,12 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <>
       <header className="site-header">
-        <Link to="/" className="site-home" aria-label="Tyranitar's Battle Circus home">
+        <Link to="/" className="site-home" aria-label="Tyranitar's Draft Club home">
           <Wordmark size="small" />
         </Link>
         <nav className="site-nav" aria-label="Main">
           <Link to="/rules">Rules</Link>
-          <Link to="/ringmaster-log">Ringmaster's Log</Link>
+          <Link to="/summit-log">Summit Log</Link>
           <button
             type="button"
             className="mute"
@@ -38,10 +38,10 @@ export default function Layout({ children }: { children: ReactNode }) {
       </header>
       {children}
       <footer className="site-footer">
-        A fan-made draft circus for friends. Pokémon and its sprites belong to their owners; battles happen on{' '}
+        A fan-made draft club for friends. Pokémon and its sprites belong to their owners; battles happen on{' '}
         <a href="https://play.pokemonshowdown.com">Pokémon Showdown</a>.
         <span className="dev-links">
-          Behind the scenes: <Link to="/dev/pool">Pool lab (dev)</Link> · <Link to="/health">Health check</Link>
+          Behind the scenes: <Link to="/tyranitar-lines">Tyranitar's lines</Link> · <Link to="/dev/pool">Pool lab (dev)</Link> · <Link to="/health">Health check</Link>
         </span>
       </footer>
     </>

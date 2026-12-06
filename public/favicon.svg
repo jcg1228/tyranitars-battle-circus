@@ -1,12 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
-  <!-- Pixel big-top tent: original art, red and white stripes with a gold flag. -->
-  <rect x="7" y="0" width="1" height="3" fill="#1a1a22"/>
-  <rect x="8" y="0" width="3" height="2" fill="#f8c820"/>
-  <polygon points="8,3 1,10 15,10" fill="#e03030"/>
-  <polygon points="8,3 5,10 8,10" fill="#ffffff"/>
-  <polygon points="8,3 11,10 14,10" fill="#ffffff"/>
-  <rect x="2" y="10" width="12" height="5" fill="#e03030"/>
-  <rect x="4" y="10" width="2" height="5" fill="#ffffff"/>
-  <rect x="10" y="10" width="2" height="5" fill="#ffffff"/>
-  <rect x="7" y="11" width="2" height="4" fill="#1a1a22"/>
+  <!-- Pixel mountain peak under a lightning bolt: original art. -->
+  <rect width="16" height="16" fill="#0b1020"/>
+  <polygon points="9,0 5,7 8,7 6,12 12,4 9,4 11,0" fill="#ffd84a"/>
+  <polygon points="0,16 0,13 3,11 5,11 8,8 11,11 13,11 16,13 16,16" fill="#4a5269"/>
+  <polygon points="8,8 11,11 13,11 16,13 16,16 8,16" fill="#2a3042"/>
 </svg>

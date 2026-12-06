@@ -1,5 +1,5 @@
 {
-  "project": "Tyranitar's Battle Circus",
+  "project": "Tyranitar's Draft Club",
   "updated": "2026-12-05",
   "currentSlice": 3,
   "previewUrl": "https://tyranitars-battle-circus.vercel.app",
@@ -83,10 +83,22 @@
     {
       "id": 3,
       "title": "Look and feel",
-      "status": "Changes requested",
+      "status": "Ready for review",
       "checklist": [
         {
-          "item": "Home and rules screens match section 5: retro Pokémon colors, pixel headings, Game Boy text boxes, circus theme, Tyranitar host",
+          "item": "Renamed to Tyranitar's Draft Club everywhere",
+          "done": true
+        },
+        {
+          "item": "Mountain-summit storm scene: lightning in the sky, Tyranitar towering behind it, talking down to the players on the home menu (and reusable for the draft screen)",
+          "done": true
+        },
+        {
+          "item": "Calmer colors that replace the circus stripes, with Game Boy text boxes, pixel headings and type colors kept",
+          "done": true
+        },
+        {
+          "item": "Voice-line catalogue: every Tyranitar line grouped by screen and moment, including the radioactive-potion origin and GOAT jokes",
           "done": true
         },
         {
@@ -95,19 +107,23 @@
         }
       ],
       "howToTest": [
-        "Open https://tyranitars-battle-circus.vercel.app on your PC. You should see the dark header with the tent-stripe TYRANITAR’S BATTLE CIRCUS banner, Tyranitar in a Game Boy speech box, the main menu, the trainer card and standings.",
-        "Watch Tyranitar’s line type out, then click the speech box for another line. Reload a few times to hear different welcomes.",
-        "Hover the main menu items: a red ▶ cursor should appear. Click Start a room or Edit trainer: Tyranitar should say that part opens later.",
-        "Click How it works (or Rules in the header). Check the rules read clearly and in Tyranitar’s voice, and switch between Round Robin and King of the Hill.",
-        "Click Sound on/off in the header: it should flip and stay that way after a reload.",
-        "Look over every page for anything that looks like a Poké Ball or an official logo. There should be none.",
-        "Open the site on your phone and check the home and rules pages read fine.",
-        "Optional: open src/content/hostLines.ts on GitHub. That one file holds every Tyranitar line, and you can edit it."
+        "Open https://tyranitars-battle-circus.vercel.app on your PC. You should see Tyranitar standing on a mountain peak at night, with lightning flashing behind him, and the new Tyranitar's Draft Club name in the header.",
+        "Point your mouse at each main-menu option (Start a room, How it works, The Summit Log). Tyranitar says something different about each one. Click his speech box for a new line.",
+        "Click Start a room. Tyranitar says that part isn't built yet.",
+        "Click Rules. Check the steps run Pool, Bans, Anchors, Draft, and that Ban phase shows as On. Switch between Round Robin and King of the Hill.",
+        "At the bottom of any page, click Tyranitar's lines. That is the voice-line catalogue: every line, grouped by screen, with where and when it shows up. Tell me any lines to change, add or cut.",
+        "Click Summit Log and check it still shows the build progress.",
+        "Open the site on your phone and check the pages read fine."
       ],
       "feedback": [
         {
           "text": "* Is there any chance you can make a catalogue of tyranitar voice lines that show up at different parts of the game and where he appears.  Like on the home screen, after a battle throwing some shade or praising someone, etc.  Maybe one is a joke about how a trainer gave him a radioactive potion and now he runs a circus.  Another one or two sprinkled in with the online jjokes about him being the GOAT.\n* can you load certain memes in to winning screens (lets add a results screen with stats and awards to pokemon not just the mvp.  But go find some popular memes around tyranitar and when you win a match with him it pops on the screen for a second and then goes away.\n* Do you have any music picked out yet?  If not go find some pokemon soothing music, nothing annoying\n* We need to add a ban phase to the gaemplay before your locks/staples and of course before you fill out the rest of your team\n* I dont love the visual design.  I think the circus colors are a bit jarring. Before executing anything can you suggest me some new names that would have a fun brand/vibe that are somewhat pokemon related",
-          "status": "open",
+          "status": "fixed",
+          "date": "2026-12-05"
+        },
+        {
+          "text": "lets remove the meme thing\n\nTyranitar's Draft Club is the name and lets make it tyranitar themed along with general pokemon elements.  Maybe top of a giant mountain with lightinign in the sky and tyranitar in the back with the lightining behind him talkinmg down to the party as they pick menu options and on the pokemon select screen",
+          "status": "fixed",
           "date": "2026-12-05"
         }
       ],
@@ -155,6 +171,10 @@
         {
           "item": "The rules screen shows the room's real settings",
           "done": false
+        },
+        {
+          "item": "Ban phase setting is on by default",
+          "done": false
         }
       ],
       "howToTest": [],
@@ -169,6 +189,10 @@
       "status": "Not started",
       "checklist": [
         {
+          "item": "Ban phase runs first: each player bans 1 Pokémon, then anchors are dealt, then the draft fills the rest",
+          "done": false
+        },
+        {
           "item": "A full 3-player draft works on three phones with no double picks",
           "done": false
         },
@@ -182,6 +206,10 @@
         },
         {
           "item": "Cries play on picks",
+          "done": false
+        },
+        {
+          "item": "The draft screen shows the summit scene with Tyranitar calling the picks",
           "done": false
         }
       ],
@@ -251,6 +279,10 @@
         {
           "item": "Victory, draw and crown screens show trainers, sidekicks and the MVP sprite",
           "done": false
+        },
+        {
+          "item": "A results screen after each battle shows stats and awards for every Pokémon, not just the MVP",
+          "done": false
         }
       ],
       "howToTest": [],
@@ -274,6 +306,10 @@
         },
         {
           "item": "Everything feels fast on a phone",
+          "done": false
+        },
+        {
+          "item": "Calm, free-to-use background music with its own on/off switch (shortlist approved by John first)",
           "done": false
         }
       ],
