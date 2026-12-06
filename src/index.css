@@ -4,17 +4,25 @@
 
 /* ---------- Tokens ---------- */
 :root {
+  /* Classic Pokémon colors */
+  --poke-red: #d32f2f;   /* primary buttons, AA with white text */
+  --poke-red-dark: #a51f1f;
+  --poke-blue: #2160ad;  /* titles, headers, AA on paper */
+  --poke-blue-dark: #16457f;
+  --poke-yellow: #ffcb05;
+  --poke-yellow-pale: #fff4c2;
+
   /* Night and stone */
-  --night: #0b1020;      /* sky top, header */
-  --night-2: #18203a;    /* sky middle */
-  --dusk: #2b3557;       /* sky near the horizon */
+  --night: #120d33;      /* sky top, header */
+  --night-2: #2a1f66;    /* sky middle */
+  --dusk: #4a2a7a;       /* sky near the horizon */
   --range-far: #222b47;  /* distant mountains */
   --range-near: #1a2139;
   --rock: #4a5269;       /* summit stone */
   --rock-light: #7a8399;
   --rock-dark: #2a3042;
   --snow: #eef1f7;       /* light text on dark */
-  --haze: #b9c1d4;       /* muted text on dark, AA on --night */
+  --haze: #c9c3e6;       /* muted text on dark, AA on --night */
 
   /* Tyranitar */
   --ttar: #3d7a2d;       /* Tyranitar green: primary buttons, AA with white text */
@@ -31,7 +39,7 @@
   --ink: #141826;        /* borders, text on light */
   --paper: #f4f3ee;      /* text boxes */
   --white: #ffffff;
-  --rim: #cdd3df;        /* text box inner rim */
+  --rim: #b9d3f2;        /* text box inner rim (light Pokémon blue) */
   --muted: #4d5466;      /* secondary text on paper, AA */
   --blue: #2457b3;       /* links on paper */
   --blue-dark: #183d82;
@@ -65,7 +73,7 @@ body {
   min-height: 100vh;
   /* Night sky fading toward the horizon, with mountain ranges along the bottom of the window. */
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpolygon fill='%23161d33' points='0,120 0,70 70,40 140,65 220,20 300,60 380,35 470,75 560,30 650,65 730,25 820,60 900,35 1000,60 1000,120'/%3E%3C/svg%3E") bottom / 100% 160px no-repeat fixed,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpolygon fill='%233b2f7a' points='0,120 0,60 70,30 140,55 220,12 300,50 380,25 470,65 560,20 650,55 730,15 820,50 900,25 1000,50 1000,120'/%3E%3Cpolygon fill='%23234a7a' points='0,120 0,85 90,70 180,88 280,66 380,92 480,74 580,95 680,70 780,90 880,72 1000,88 1000,120'/%3E%3Cpolygon fill='%231d4d5c' points='0,120 0,104 120,96 260,108 400,98 540,110 680,98 820,108 1000,100 1000,120'/%3E%3C/svg%3E") bottom / 100% 200px no-repeat fixed,
     linear-gradient(180deg, var(--night) 0%, var(--night-2) 55%, var(--dusk) 100%) fixed;
 }
 a { color: var(--blue); font-weight: 700; }
@@ -91,7 +99,7 @@ button { font: inherit; color: inherit; }
 .page.page-open { background: none; border: 0; box-shadow: none; padding: 0 24px; color: var(--snow); }
 .page-open .muted { color: var(--haze); }
 .page-open .gb-box .muted { color: var(--muted); }
-h1.pixel { font-size: 20px; color: var(--ttar-dark); margin-top: 0; }
+h1.pixel { font-size: 20px; color: var(--poke-blue); margin-top: 0; }
 h2 { font-size: 17px; margin: 0 0 8px; }
 @media (max-width: 640px) {
   .page { margin: 0; padding: 16px; box-shadow: none; border-width: 0 0 var(--border); }
@@ -102,23 +110,31 @@ h2 { font-size: 17px; margin: 0 0 8px; }
 .site-header {
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   padding: 12px max(24px, calc((100% - 1280px) / 2 + 24px));
-  background: rgba(6, 9, 20, 0.92); border-bottom: 3px solid var(--rock-dark);
-  box-shadow: 0 3px 0 var(--bolt-glow);
+  background: #0e0a2a; border-bottom: 0;
+}
+/* The 18 type colors, in a strip under the header. */
+.type-stripe {
+  height: 8px;
+  background: linear-gradient(90deg,
+    #9a9a6c 0 5.56%, #e0701f 0 11.11%, #4f78d8 0 16.67%, #f2c40c 0 22.22%, #5ea33a 0 27.78%, #5fb8b8 0 33.33%,
+    #b0281f 0 38.89%, #923c92 0 44.44%, #b8953e 0 50%, #8a72d8 0 55.56%, #e04876 0 61.11%, #8a9a1a 0 66.67%,
+    #a08c34 0 72.22%, #634e8a 0 77.78%, #5a2ef0 0 83.33%, #5e4a3c 0 88.89%, #8c8ca8 0 94.44%, #d2609a 0 100%);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
 }
 .site-home { text-decoration: none; }
 .site-nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .site-nav a, .mute {
   display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 14px;
   background: transparent; color: var(--snow); text-decoration: none; font-weight: 800;
-  border: 3px solid var(--rock); cursor: pointer;
+  border: 3px solid var(--poke-blue); cursor: pointer;
 }
-.site-nav a:hover, .mute:hover { background: var(--bolt); border-color: var(--bolt); color: var(--ink); }
+.site-nav a:hover, .mute:hover { background: var(--poke-yellow); border-color: var(--poke-yellow); color: var(--ink); }
 .site-footer {
   max-width: 1120px; margin: 8px auto 24px; padding: 10px 16px; text-align: center; font-size: 14px;
-  color: var(--haze); background: rgba(6, 9, 20, 0.85); border: 2px solid var(--rock-dark);
+  color: var(--haze); background: rgba(14, 10, 42, 0.9); border: 2px solid var(--poke-blue);
 }
 .site-footer .dev-links { display: block; margin-top: 4px; }
-.site-footer a { color: var(--bolt); }
+.site-footer a { color: var(--poke-yellow); }
 .site-footer a:hover { color: var(--bolt-core); }
 @media (max-width: 640px) {
   .site-header { padding: 10px 10px 8px; justify-content: center; }
@@ -132,8 +148,8 @@ h2 { font-size: 17px; margin: 0 0 8px; }
   font-family: var(--font-pixel); white-space: nowrap;
   text-shadow: 3px 3px 0 #000;
 }
-.wordmark-top { font-size: 10px; color: var(--belly); margin-bottom: 6px; letter-spacing: 0.12em; }
-.wordmark-main { display: inline-flex; align-items: center; gap: 4px; font-size: 18px; color: var(--snow); }
+.wordmark-top { font-size: 10px; color: #8fc3ff; margin-bottom: 6px; letter-spacing: 0.12em; }
+.wordmark-main { display: inline-flex; align-items: center; gap: 4px; font-size: 18px; color: var(--poke-yellow); text-shadow: 2px 2px 0 var(--poke-blue), 4px 4px 0 #000; }
 .wordmark-bolt { width: 0.75em; height: 1.2em; color: var(--bolt); filter: drop-shadow(0 0 4px var(--bolt-glow)) drop-shadow(2px 2px 0 #000); }
 .wordmark-large .wordmark-top { font-size: 16px; }
 .wordmark-large .wordmark-main { font-size: 34px; }
@@ -145,10 +161,10 @@ h2 { font-size: 17px; margin: 0 0 8px; }
 /* ---------- Stone plaque heading ---------- */
 .plaque {
   display: flex; justify-content: center; margin: 24px 0 20px; padding: 16px 28px;
-  background: linear-gradient(170deg, var(--rock-light), var(--rock) 45%, var(--rock-dark));
-  border: var(--border) solid var(--ink); box-shadow: var(--shadow), inset 0 3px 0 rgba(255, 255, 255, 0.18);
+  background: linear-gradient(180deg, #2f78cc, var(--poke-blue) 55%, var(--poke-blue-dark));
+  border: var(--border) solid var(--ink); box-shadow: inset 0 -6px 0 var(--poke-red), inset 0 3px 0 rgba(255, 255, 255, 0.25), var(--shadow);
 }
-.plaque .plaque-text { margin: 0; font-size: 22px; color: var(--snow); text-align: center; text-shadow: 3px 3px 0 var(--ink); }
+.plaque .plaque-text { margin: 0; font-size: 22px; color: var(--poke-yellow); text-align: center; text-shadow: 3px 3px 0 var(--ink); }
 @media (max-width: 640px) { .plaque .plaque-text { font-size: 15px; } .plaque { padding: 14px 12px; margin-top: 8px; } }
 
 /* ---------- Game Boy text box ---------- */
@@ -163,7 +179,7 @@ h2 { font-size: 17px; margin: 0 0 8px; }
   content: ''; position: absolute; inset: 4px; border-radius: 4px; pointer-events: none;
   background: repeating-linear-gradient(0deg, rgba(20, 24, 38, 0.035) 0 1px, transparent 1px 3px);
 }
-.gb-title { font-size: 12px; margin: 0 0 12px; color: var(--ttar-dark); }
+.gb-title { font-size: 12px; margin: 0 0 12px; color: var(--poke-blue); }
 .gb-box ul { padding-left: 22px; margin: 8px 0 0; }
 .gb-box li { margin: 6px 0; }
 .gb-box p { margin: 8px 0; }
@@ -180,11 +196,11 @@ h2 { font-size: 17px; margin: 0 0 8px; }
 .px-btn:hover:not(:disabled) { background: #eceef3; }
 .px-btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.18), 1px 1px 0 var(--ink); }
 .px-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.px-primary { background: var(--ttar); color: var(--white); }
-.px-primary:hover:not(:disabled) { background: var(--ttar-dark); }
+.px-primary { background: var(--poke-red); color: var(--white); }
+.px-primary:hover:not(:disabled) { background: var(--poke-red-dark); }
 .px-danger { background: var(--red); color: var(--white); }
 .px-danger:hover:not(:disabled) { background: var(--red-dark); }
-.px-btn[aria-pressed='true'] { background: var(--ttar); color: var(--white); }
+.px-btn[aria-pressed='true'] { background: var(--poke-blue); color: var(--white); }
 
 /* ---------- Inputs ---------- */
 .px-input {
@@ -204,9 +220,9 @@ h2 { font-size: 17px; margin: 0 0 8px; }
   background: none; border: 0; border-bottom: 2px dashed var(--rim);
 }
 .gb-menu li:last-child .gb-menu-item { border-bottom: 0; }
-.gb-cursor { grid-row: span 2; color: var(--ttar); visibility: hidden; font-size: 14px; }
+.gb-cursor { grid-row: span 2; color: var(--poke-red); visibility: hidden; font-size: 14px; }
 .gb-menu-item:hover .gb-cursor, .gb-menu-item:focus-visible .gb-cursor { visibility: visible; animation: nudge 0.6s steps(2) infinite; }
-.gb-menu-item:hover, .gb-menu-item:focus-visible { background: var(--ttar-pale); outline: none; box-shadow: none; }
+.gb-menu-item:hover, .gb-menu-item:focus-visible { background: var(--poke-yellow-pale); outline: none; box-shadow: none; }
 .gb-menu-label { font-family: var(--font-pixel); font-size: 13px; line-height: 1.6; }
 .gb-menu-hint { grid-column: 2; font-size: 14px; color: var(--muted); }
 @keyframes nudge { 50% { transform: translateX(3px); } }
@@ -228,11 +244,11 @@ h2 { font-size: 17px; margin: 0 0 8px; }
 }
 .speech-name {
   position: absolute; top: -14px; left: 16px; padding: 2px 8px; font-size: 10px;
-  background: var(--ttar); color: var(--white); border: 3px solid var(--ink);
+  background: var(--poke-red); color: var(--white); border: 3px solid var(--ink);
 }
 .speech-text { display: block; font-size: 14px; line-height: 2; }
 .speech-ghost { visibility: hidden; }
-.speech-next { position: absolute; right: 14px; bottom: 6px; font-size: 12px; color: var(--ttar); visibility: hidden; }
+.speech-next { position: absolute; right: 14px; bottom: 6px; font-size: 12px; color: var(--poke-red); visibility: hidden; }
 .speech-next.on { visibility: visible; animation: blink 1s steps(2) infinite; }
 .host-small .speech { min-height: 80px; }
 .host-small .speech-text { font-size: 12px; }
@@ -256,68 +272,61 @@ h2 { font-size: 17px; margin: 0 0 8px; }
 }
 
 /* ---------- The summit scene ---------- */
+/* Sizes are tuned so Tyranitar's whole body, head included, always fits:
+   stage height ≥ sprite + the peak's standing height + a margin. */
 .summit {
-  --stage: 340px; --peak-w: 460px; --peak-h: 110px;
+  --stage: 420px; --peak-w: 460px; --peak-h: 140px;
   position: relative; height: var(--stage); overflow: hidden;
   border: var(--border) solid var(--ink); border-radius: 8px; box-shadow: var(--shadow);
-  /* storm clouds over a night sky */
-  background:
-    radial-gradient(ellipse 22% 16% at 18% 18%, rgba(70, 82, 118, 0.85), transparent 70%),
-    radial-gradient(ellipse 26% 14% at 46% 10%, rgba(58, 68, 100, 0.9), transparent 70%),
-    radial-gradient(ellipse 24% 18% at 80% 16%, rgba(70, 82, 118, 0.85), transparent 70%),
-    radial-gradient(ellipse 40% 30% at 50% 45%, rgba(138, 163, 204, 0.22), transparent 75%),
-    linear-gradient(180deg, #070b17 0%, var(--night-2) 60%, var(--dusk) 100%);
+  background: #140f38;
 }
-.summit-small { --stage: 250px; --peak-w: 340px; --peak-h: 80px; }
+.summit-small { --stage: 300px; --peak-w: 340px; --peak-h: 104px; }
+.summit-sky { position: absolute; inset: 0; width: 100%; height: 100%; }
 .summit-flash {
-  position: absolute; inset: 0; background: rgba(200, 215, 255, 0.0);
+  position: absolute; inset: 0; background: rgba(220, 225, 255, 0);
   animation: sky-flash 7s infinite;
 }
 .bolt {
-  position: absolute; top: 0; width: 60px; height: 70%;
-  opacity: 0.45; filter: drop-shadow(0 0 10px var(--bolt-glow));
+  position: absolute; top: 0; width: 60px; height: 64%;
+  opacity: 0.6; filter: drop-shadow(0 0 10px var(--bolt-glow));
   animation: strike 7s infinite;
 }
-.bolt-a { left: calc(50% - 190px); transform: rotate(-6deg); }
-.bolt-b { left: calc(50% + 120px); height: 82%; animation-delay: -3.1s; transform: rotate(5deg) scaleX(-1); }
-.bolt-c { left: 9%; height: 46%; width: 40px; opacity: 0.25; animation-delay: -5.4s; }
-.summit-small .bolt-a { left: calc(50% - 140px); }
-.summit-small .bolt-b { left: calc(50% + 84px); }
-.summit-ranges { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 55%; }
-/* The rocky peak Tyranitar stands on (stepped, pixel-edged). */
-.summit-peak {
-  position: absolute; left: 50%; bottom: 0; width: var(--peak-w); height: var(--peak-h); transform: translateX(-50%);
-  background: linear-gradient(165deg, var(--rock-light) 0%, var(--rock) 40%, var(--rock-dark) 100%);
-  clip-path: polygon(0 100%, 6% 86%, 10% 86%, 14% 70%, 19% 70%, 23% 52%, 27% 52%, 31% 30%, 35% 30%, 38% 12%, 62% 12%, 65% 30%, 69% 30%, 73% 52%, 77% 52%, 81% 70%, 86% 70%, 90% 86%, 94% 86%, 100% 100%);
-}
+.bolt-a { left: calc(50% - 200px); transform: rotate(-6deg); }
+.bolt-b { left: calc(50% + 130px); height: 74%; animation-delay: -3.1s; transform: rotate(5deg) scaleX(-1); }
+.bolt-c { left: 9%; height: 42%; width: 40px; opacity: 0.35; animation-delay: -5.4s; }
+.summit-small .bolt-a { left: calc(50% - 150px); }
+.summit-small .bolt-b { left: calc(50% + 92px); }
+.summit-ranges { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 62%; }
+/* The rocky peak Tyranitar stands on. */
+.summit-peak { position: absolute; left: 50%; bottom: 0; width: var(--peak-w); height: var(--peak-h); transform: translateX(-50%); }
 .summit-stand {
   position: absolute; left: 50%; transform: translateX(-50%);
-  /* feet on the flat top of the peak (12% down from its top edge) */
-  bottom: calc(var(--peak-h) * 0.88 - 14px);
+  /* feet on the flat top of the peak (13% down from its top edge) */
+  bottom: calc(var(--peak-h) * 0.87 - 14px);
   line-height: 0; z-index: 2;
 }
-.summit-stand .host-sprite { filter: drop-shadow(0 0 14px rgba(138, 163, 204, 0.35)); }
+.summit-stand .host-sprite { filter: drop-shadow(0 0 12px rgba(255, 216, 74, 0.35)); }
 @keyframes strike {
-  0%, 56% { opacity: 0.45; }
+  0%, 56% { opacity: 0.6; }
   57% { opacity: 1; }
-  58% { opacity: 0.5; }
+  58% { opacity: 0.6; }
   60% { opacity: 1; }
-  66%, 100% { opacity: 0.45; }
+  66%, 100% { opacity: 0.6; }
 }
 @keyframes sky-flash {
-  0%, 56% { background-color: rgba(200, 215, 255, 0); }
-  57% { background-color: rgba(200, 215, 255, 0.16); }
-  58% { background-color: rgba(200, 215, 255, 0.03); }
-  60% { background-color: rgba(200, 215, 255, 0.12); }
-  66%, 100% { background-color: rgba(200, 215, 255, 0); }
+  0%, 56% { background-color: rgba(220, 225, 255, 0); }
+  57% { background-color: rgba(220, 225, 255, 0.18); }
+  58% { background-color: rgba(220, 225, 255, 0.03); }
+  60% { background-color: rgba(220, 225, 255, 0.12); }
+  66%, 100% { background-color: rgba(220, 225, 255, 0); }
 }
 @media (max-width: 640px) {
-  .summit { --stage: 250px; --peak-w: 300px; --peak-h: 74px; }
+  .summit { --stage: 310px; --peak-w: 300px; --peak-h: 92px; }
   .summit .host-sprite { width: 192px; height: 192px; }
-  .summit-small { --stage: 200px; }
+  .summit-small { --stage: 250px; }
   .summit-small .host-sprite { width: 144px; height: 144px; }
-  .bolt-a { left: calc(50% - 130px); }
-  .bolt-b { left: calc(50% + 70px); }
+  .bolt-a { left: calc(50% - 140px); }
+  .bolt-b { left: calc(50% + 80px); }
 }
 
 /* ---------- Home ---------- */
@@ -325,7 +334,7 @@ h2 { font-size: 17px; margin: 0 0 8px; }
 .home-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: start; }
 @media (max-width: 860px) { .home-grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .home-hero { margin-top: 0; } }
-.join { margin-top: 14px; padding-top: 14px; border-top: 3px solid var(--ink); }
+.join { margin-top: 14px; padding-top: 14px; border-top: 3px solid var(--poke-blue); }
 .join-label { display: block; font-family: var(--font-pixel); font-size: 12px; margin-bottom: 8px; }
 .join-row { display: flex; gap: 10px; }
 .join-row .px-input { width: 9.5em; text-transform: uppercase; letter-spacing: 0.2em; }
@@ -340,7 +349,7 @@ h2 { font-size: 17px; margin: 0 0 8px; }
 .standings { width: 100%; border-collapse: collapse; font-size: 16px; }
 .standings th, .standings td { padding: 8px 10px; border-bottom: 2px solid var(--rim); text-align: center; }
 .standings th:first-child, .standings td:first-child { text-align: left; font-weight: 800; }
-.standings th { font-family: var(--font-pixel); font-size: 10px; background: var(--ink); color: var(--bolt); }
+.standings th { font-family: var(--font-pixel); font-size: 10px; background: var(--poke-blue); color: var(--poke-yellow); }
 
 /* ---------- Rules ---------- */
 .rules .host { margin-bottom: 24px; }
@@ -351,7 +360,7 @@ h2 { font-size: 17px; margin: 0 0 8px; }
 .program dd { margin: 0; text-align: right; }
 .rules-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 24px; }
 .mode-tabs { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-.mode-name { font-size: 13px; color: var(--ttar-dark); margin: 8px 0 4px; }
+.mode-name { font-size: 13px; color: var(--poke-red); margin: 8px 0 4px; }
 
 /* ---------- Tyranitar's lines (voice-line catalogue) ---------- */
 .lines .host { margin-bottom: 20px; }

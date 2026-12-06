@@ -187,7 +187,8 @@ There are no accounts. Every client uses the Supabase anon key, so anyone with t
 - 2026-12-05 (slice 3 rework, John's feedback): **renamed to Tyranitar's Draft Club**, with a stormy mountain-summit theme in place of the circus.
   - `src/components/Summit.tsx` draws the scene from scratch: storm clouds, three flashing lightning bolts, distant ranges and a stepped rocky peak. Tyranitar's Showdown sprite stands on the peak at 3× size, and his speech box sits below so he talks down to the players. `<Host scene />` turns it on. The draft screen (slice 6) will reuse it.
   - On the home menu, pointing at an option (hover or keyboard focus) makes Tyranitar comment on it.
-  - Colors: storm-night navy and slate, stone grays, Tyranitar green (primary buttons), blue-gray, and lightning yellow. Marquee bulbs and tent stripes are gone; headings sit on a stone `Plaque`.
+  - Colors (second pass, John wanted more Pokémon and more color): classic Pokémon red (main buttons, speech tag), blue (titles, headings, borders) and yellow (wordmark, highlights), a strip of the 18 type colors under the header, and a stormy purple dusk. Marquee bulbs and tent stripes are gone; headings sit on a blue `Plaque`.
+  - The scene is sized so the whole sprite fits: stage height is at least sprite + standing height + margin, on PC and phone.
   - The voice-line catalogue is at `/tyranitar-lines`, built from `hostLines.ts` plus the where-and-when notes in `HOST_MOMENTS`.
   - The Ringmaster's Log is now the Summit Log at `/summit-log`. The old `/ringmaster-log` address still works. The repo, Vercel project and site address keep the old name. Renaming them is optional and would change the link.
   - Memes are dropped (John, 2026-12-05).

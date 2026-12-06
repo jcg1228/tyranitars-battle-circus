@@ -104,10 +104,22 @@
         {
           "item": "No Poké Ball or official logos anywhere",
           "done": true
+        },
+        {
+          "item": "More Pokémon-themed colors: classic red, blue and yellow, plus the 18 type colors",
+          "done": true
+        },
+        {
+          "item": "A more colorful, detailed mountain scene",
+          "done": true
+        },
+        {
+          "item": "Tyranitar's head is never cut off, on PC or phone",
+          "done": true
         }
       ],
       "howToTest": [
-        "Open https://tyranitars-battle-circus.vercel.app on your PC. You should see Tyranitar standing on a mountain peak at night, with lightning flashing behind him, and the new Tyranitar's Draft Club name in the header.",
+        "Open https://tyranitars-battle-circus.vercel.app on your PC. You should see Tyranitar, head and all, on a rocky peak at stormy dusk: purple clouds, stars, a moon, snowy purple mountains, blue ranges, pine trees, green hills and flashing lightning. A strip of the 18 type colors runs under the header.",
         "Point your mouse at each main-menu option (Start a room, How it works, The Summit Log). Tyranitar says something different about each one. Click his speech box for a new line.",
         "Click Start a room. Tyranitar says that part isn't built yet.",
         "Click Rules. Check the steps run Pool, Bans, Anchors, Draft, and that Ban phase shows as On. Switch between Round Robin and King of the Hill.",
@@ -123,6 +135,11 @@
         },
         {
           "text": "lets remove the meme thing\n\nTyranitar's Draft Club is the name and lets make it tyranitar themed along with general pokemon elements.  Maybe top of a giant mountain with lightinign in the sky and tyranitar in the back with the lightining behind him talkinmg down to the party as they pick menu options and on the pokemon select screen",
+          "status": "fixed",
+          "date": "2026-12-05"
+        },
+        {
+          "text": "* i would like it to be a tiny bit more pokemon themed with the colors and everything.\n* More colorful in general and in more details for the mountains and such\n* Tyranitars head is cut off",
           "status": "fixed",
           "date": "2026-12-05"
         }

@@ -36,6 +36,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </button>
         </nav>
       </header>
+      <div className="type-stripe" aria-hidden />
       {children}
       <footer className="site-footer">
         A fan-made draft club for friends. Pokémon and its sprites belong to their owners; battles happen on{' '}
