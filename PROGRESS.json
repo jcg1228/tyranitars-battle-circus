@@ -1,7 +1,7 @@
 {
   "project": "Tyranitar's Battle Circus",
   "updated": "2026-12-05",
-  "currentSlice": 2,
+  "currentSlice": 3,
   "previewUrl": "https://tyranitars-battle-circus.vercel.app",
   "trackerArtifactUrl": "https://claude.ai/artifact/GqAfPZCWXEG8mKPhktLeRp",
   "slices": [
@@ -42,7 +42,7 @@
     {
       "id": 2,
       "title": "Data and pool",
-      "status": "Ready for review",
+      "status": "Approved",
       "checklist": [
         {
           "item": "The legal list matches the real format",
@@ -78,26 +78,35 @@
       "feedback": [],
       "started": "2026-12-05",
       "submitted": "2026-12-05",
-      "approved": null
+      "approved": "2026-12-05"
     },
     {
       "id": 3,
       "title": "Look and feel",
-      "status": "Not started",
+      "status": "Ready for review",
       "checklist": [
         {
           "item": "Home and rules screens match section 5: retro Pokémon colors, pixel headings, Game Boy text boxes, circus theme, Tyranitar host",
-          "done": false
+          "done": true
         },
         {
           "item": "No Poké Ball or official logos anywhere",
-          "done": false
+          "done": true
         }
       ],
-      "howToTest": [],
+      "howToTest": [
+        "Open https://tyranitars-battle-circus.vercel.app on your PC. You should see the dark header with the tent-stripe TYRANITAR’S BATTLE CIRCUS banner, Tyranitar in a Game Boy speech box, the main menu, the trainer card and standings.",
+        "Watch Tyranitar’s line type out, then click the speech box for another line. Reload a few times to hear different welcomes.",
+        "Hover the main menu items: a red ▶ cursor should appear. Click Start a room or Edit trainer: Tyranitar should say that part opens later.",
+        "Click How it works (or Rules in the header). Check the rules read clearly and in Tyranitar’s voice, and switch between Round Robin and King of the Hill.",
+        "Click Sound on/off in the header: it should flip and stay that way after a reload.",
+        "Look over every page for anything that looks like a Poké Ball or an official logo. There should be none.",
+        "Open the site on your phone and check the home and rules pages read fine.",
+        "Optional: open src/content/hostLines.ts on GitHub. That one file holds every Tyranitar line, and you can edit it."
+      ],
       "feedback": [],
-      "started": null,
-      "submitted": null,
+      "started": "2026-12-05",
+      "submitted": "2026-12-05",
       "approved": null
     },
     {

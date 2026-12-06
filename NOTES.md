@@ -176,6 +176,14 @@ There are no accounts. Every client uses the Supabase anon key, so anyone with t
 - 2026-12-05: **desktop-first** layout, with phones still usable. SPEC section 2 updated.
 - 2026-12-05: pool data is a saved snapshot, refreshed nightly or by hand (GitHub → Actions → Sync format data → Run workflow, about 1 to 2 minutes). It is not pulled live while drafting.
 - 2026-12-05: anchors come from the pool's own Mid entries; one base species per pool.
+- 2026-12-05 (slice 3): **draws get no MVP.** SPEC section 11 asked me to choose, and the rules page says so.
+- 2026-12-05 (slice 3): look and feel.
+  - Tokens and components live in `src/index.css` and `src/components/ui.tsx`: Wordmark, Marquee, TextBox, PixelButton, Menu.
+  - Tyranitar is `src/components/Host.tsx`. Every line it says is in `src/content/hostLines.ts`.
+  - The wordmark is original pixel type on a scalloped tent banner. There is no Poké Ball shape and no official logo.
+  - Until rooms and profiles exist, the home screen's Start a room, Join and Edit trainer buttons get a Tyranitar "coming soon" line.
+  - The rules page shows the defaults from `src/lib/settings.ts`. Slice 5 passes a room's real settings in.
+  - The sound on/off switch is in the header now, saved on the device. Cries arrive in slice 6.
 - 2026-12-05: no router library. A ~30-line pathname router covers the handful of routes, which avoids a dependency not in the spec.
 
 ## Dependencies beyond SPEC
