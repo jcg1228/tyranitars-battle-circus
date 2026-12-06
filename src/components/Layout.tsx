@@ -22,7 +22,6 @@ export default function Layout({ children }: { children: ReactNode }) {
           <Wordmark size="small" />
         </Link>
         <nav className="site-nav" aria-label="Main">
-          <Link to="/rules">Rules</Link>
           <Link to="/summit-log">Summit Log</Link>
           <button
             type="button"

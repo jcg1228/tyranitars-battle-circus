@@ -1,6 +1,6 @@
 {
   "project": "Tyranitar's Draft Club",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "currentSlice": 5,
   "previewUrl": "https://tyranitars-battle-circus.vercel.app",
   "trackerArtifactUrl": "https://claude.ai/artifact/GqAfPZCWXEG8mKPhktLeRp",
@@ -211,29 +211,40 @@
           "done": true
         },
         {
-          "item": "The rules screen shows the room's real settings",
-          "done": true
-        },
-        {
           "item": "Ban phase setting is on by default",
           "done": true
         },
         {
-          "item": "Pool Ready screen: mix, balance checks, ban and snake order, reroll, continue to the rules",
+          "item": "Pool Ready screen: Pokémon-themed draft board (bans, anchors, snake rounds), centered Start / Reroll / Back buttons at the top, reroll",
+          "done": true
+        },
+        {
+          "item": "Rules live only in the main menu (How it works), not in the room flow",
+          "done": true
+        },
+        {
+          "item": "Mix and balance-check box shows only on the dev build, never on the live site",
           "done": true
         }
       ],
       "howToTest": [
-        "On your PC, open https://tyranitars-battle-circus.vercel.app, tap your name if asked, then click Start a room. You land in the lobby with a 4-letter code.",
+        "On your PC, open https://tyranitars-battle-circus.vercel.app, tap your name if asked, then click Start a room. You land in the lobby with a 4-letter code. There is no Rules button in the room or the header anymore; rules live under How it works on the home screen.",
         "Click Copy link and open it on your phone (or text it to Connor and Hayden). Each phone taps its name and shows up under \"On the summit\" on every screen.",
         "On the PC (you are the host), change a few settings: picks, ban phase, pool size, game mode. Watch them change on the phone right away. The phone can see them but not change them.",
         "Tap a player under \"Who's playing tonight\" to sit them out, then add them back. The pool size updates.",
-        "Click Read the rules. They show this room's real settings and players. Then go back to the room.",
-        "Click Roll the pool. Every screen switches to Pool Ready: the mix bar, the balance checks, the ban order and the snake order. Try Reroll.",
-        "Click Continue to the rules, then Start the draft (Tyranitar says it's coming in a later update), then Back to the pool and Back to settings.",
+        "Click Roll the pool. Every screen switches to Pool Ready. Right under Tyranitar, the Start the draft, Reroll pool and Back to settings buttons sit centered.",
+        "Look at the Draft board: one column per player with their trainer, a Bans row, Anchor rows, then rounds R1, R2... with pick numbers like 1.01 and arrows showing the snake turning back each round. The mix and balance checks box should NOT appear.",
+        "Click Start the draft (Tyranitar says it's coming in a later update), try Reroll pool, then Back to settings.",
+        "Check the board on your phone: three players fit across without scrolling sideways.",
         "Try Join with code on the home screen with the room code, and with a made-up code like QQQQ."
       ],
-      "feedback": [],
+      "feedback": [
+        {
+          "text": "* the start draft button is off center that whole window is on the bottom\n* Rules should not be part of the room starting thing.  They should be available only in the main menu as an option toreview\n* This section should not exist once we go to production .  Not visible i mean\n* Snake should be represented in a fantasy football draft board type format with a pokemon theme.  Im talking about just changing the snake draft visibility.  \n* If easy add draft sound effect to the draft room\n*\n(Screenshot attached: the Pool Ready screen's \"The mix\" box with the mix bar and balance checks.)",
+          "status": "fixed",
+          "date": "2026-12-06"
+        }
+      ],
       "started": "2026-12-06",
       "submitted": "2026-12-06",
       "approved": null
@@ -265,6 +276,10 @@
         },
         {
           "item": "The draft screen shows the summit scene with Tyranitar calling the picks",
+          "done": false
+        },
+        {
+          "item": "Draft sound effects in the draft room (a sound when a pick is made, and when your turn starts)",
           "done": false
         }
       ],

@@ -2,31 +2,28 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import Host from '../components/Host';
 import PlayerPicker from '../components/PlayerPicker';
 import { useSidekick } from '../components/SidekickPicker';
+import DraftBoard from '../components/DraftBoard';
 import Sprite from '../components/Sprite';
 import { NamePlate, TrainerStage } from '../components/Trainer';
 import { Plaque, PixelButton, TextBox } from '../components/ui';
 import type { HostMoment } from '../content/hostLines';
 import { POOL } from '../lib/config';
 import { getFormatData, ROLE_LABELS, type Bucket, type PoolMon } from '../lib/formatData';
-import { pickLine } from '../lib/host';
 import { useMeId, useProfiles, type Profile } from '../lib/profiles';
 import {
   roomLink,
   rollRoomPool,
   setRoomPool,
   setRoomStatus,
-  snakeRounds,
   updateSettings,
   usePresence,
   useRoom,
   type Room as RoomT,
 } from '../lib/rooms';
-import { navigate } from '../lib/router';
 import { GAME_MODE_NAMES, settingsPoolSize, type GameMode, type RoomSettings } from '../lib/settings';
-import Rules from './Rules';
 
 /** /room/:code (and /room/:code/rules): the lobby, the Pool Ready screen and the room's rules. */
-export default function Room({ code, rulesOnly = false }: { code: string; rulesOnly?: boolean }) {
+export default function Room({ code }: { code: string }) {
   const { room, setRoom, error, missing } = useRoom(code);
   const { profiles, error: profilesError } = useProfiles();
   const meId = useMeId();
@@ -47,19 +44,6 @@ export default function Room({ code, rulesOnly = false }: { code: string; rulesO
 
   const byId = new Map(profiles.map((p) => [p.id, p]));
   const nameOf = (id: string) => byId.get(id)?.displayName ?? 'Someone';
-  // The rules page reads player names, not ids.
-  const namedSettings: RoomSettings = { ...room.settings, players: room.settings.players.map(nameOf) };
-
-  if (rulesOnly) {
-    return (
-      <>
-        <Rules settings={namedSettings} />
-        <div className="page room-actions">
-          <PixelButton to={`/room/${room.code}`} variant="primary">Back to room {room.code}</PixelButton>
-        </div>
-      </>
-    );
-  }
 
   if (!me) {
     return (
@@ -77,8 +61,8 @@ export default function Room({ code, rulesOnly = false }: { code: string; rulesO
   const isHost = room.hostId === me.id;
   const ctx: Ctx = { room, setRoom, me, isHost, byId, nameOf, here, profiles };
 
-  if (room.status === 'pool' && room.pool) return <PoolReady ctx={ctx} />;
-  if (room.status === 'rules') return <RoomRules ctx={ctx} settings={namedSettings} />;
+  // 'rules' was a step in an earlier build; rooms left there show the pool.
+  if ((room.status === 'pool' || room.status === 'rules') && room.pool) return <PoolReady ctx={ctx} />;
   if (room.status === 'draft') return <main className="page"><p>The draft arrives in slice 6.</p></main>;
   return <Lobby ctx={ctx} />;
 }
@@ -162,7 +146,6 @@ function Lobby({ ctx }: { ctx: Ctx }) {
           <p className="room-link">{roomLink(room.code)}</p>
           <div className="room-buttons">
             <PixelButton variant="primary" onClick={copy}>{copied ? 'Copied!' : 'Copy link'}</PixelButton>
-            <PixelButton to={`/room/${room.code}/rules`}>Read the rules</PixelButton>
           </div>
           <p className="muted">Send the link, or have them type the code on the home screen.</p>
         </TextBox>
@@ -307,9 +290,9 @@ function PoolReady({ ctx }: { ctx: Ctx }) {
   const pool = room.pool!;
   const s = room.settings;
   const { busy, problem, run } = useAction(setRoom);
-  const [line, setLine] = useState(() => pickLine('poolReady'));
-  // A new line each time the pool is rerolled.
-  useEffect(() => setLine(pickLine('poolReady')), [pool.attempts, pool.order.join()]);
+  const [say, setSay] = useState<{ moment: HostMoment; n: number }>({ moment: 'poolReady', n: 0 });
+  // A fresh line each time the pool is rerolled.
+  useEffect(() => setSay((v) => ({ moment: 'poolReady', n: v.n + 1 })), [pool.attempts, pool.order.join()]);
   const host = byId.get(room.hostId);
   const rounds = s.picksPerPlayer - s.anchorsPerPlayer;
   const anchorOwner = useMemo(() => {
@@ -326,16 +309,42 @@ function PoolReady({ ctx }: { ctx: Ctx }) {
   return (
     <main className="page page-open room pool-ready">
       <Plaque>Pool ready · {room.code}</Plaque>
-      <Host moment="poolReady" line={line} key={line} size="small" scene />
+      <Host key={say.n} moment={say.moment} size="small" scene />
 
-      <div className="pool-summary">
-        <TextBox title={`The mix (${pool.pool.length} Pokémon)`}>
+      <div className="room-actions room-actions-center">
+        {problem && <p className="editor-problem" role="alert">{problem}</p>}
+        {isHost ? (
+          <>
+            <PixelButton variant="primary" disabled={busy} onClick={() => setSay((v) => ({ moment: 'comingSoon', n: v.n + 1 }))}>
+              Start the draft
+            </PixelButton>
+            <PixelButton disabled={busy} onClick={reroll}>🎲 Reroll pool</PixelButton>
+            <PixelButton disabled={busy} onClick={() => run(() => setRoomStatus(room.code, me.id, 'lobby'))}>Back to settings</PixelButton>
+          </>
+        ) : (
+          <p className="room-wait">{host?.displayName ?? 'The host'} starts the draft, or rerolls the pool.</p>
+        )}
+      </div>
+
+      <TextBox title="Draft board">
+        <DraftBoard
+          order={pool.order}
+          rounds={rounds}
+          players={byId}
+          banPhase={s.banPhase}
+          anchors={pool.anchors}
+          anchorsPerPlayer={s.anchorsPerPlayer}
+        />
+      </TextBox>
+
+      {/* Pool-fairness details are for checking the generator while building; players don't see them. */}
+      {import.meta.env.DEV && (
+        <TextBox title={`Dev only: the mix (${pool.pool.length} Pokémon)`}>
           <div className="mixbar" role="img" aria-label={`Top ${pool.mix.Top}, Mid ${pool.mix.Mid}, Niche ${pool.mix.Niche}`}>
             {BUCKETS.map((b) => (
               <div key={b} className={`mix-${b.toLowerCase()}`} style={{ flex: pool.mix[b] }}>{b} {pool.mix[b]}</div>
             ))}
           </div>
-          <h3 className="pool-h3">Balance checks</h3>
           <ul className="checks">
             {pool.checks.map((c) => (
               <li key={c.key} className={c.pass ? 'pass' : 'fail'}>
@@ -343,49 +352,10 @@ function PoolReady({ ctx }: { ctx: Ctx }) {
               </li>
             ))}
           </ul>
-          {!pool.passed && <p className="muted">This was the best of {pool.attempts} tries. The host can reroll.</p>}
         </TextBox>
+      )}
 
-        <TextBox title="Snake order">
-          {s.banPhase && <p>Bans first, 1 each: {pool.order.map(nameOf).join(' → ')}</p>}
-          <ol className="snake">
-            {snakeRounds(pool.order, rounds).map((round, r) => <li key={r}>{round.map(nameOf).join(' → ')}</li>)}
-          </ol>
-          {s.anchorsPerPlayer > 0 && pool.anchors && (
-            <>
-              <h3 className="pool-h3">Anchors</h3>
-              <ul className="anchors">
-                {pool.order.map((p) => (
-                  <li key={p}>
-                    <strong>{nameOf(p)}:</strong>{' '}
-                    {(pool.anchors?.[p] ?? []).map((a) => (
-                      <span key={a.id} className="anchor-chip">
-                        <Sprite id={a.sprite} base={a.base} alt="" size={40} />
-                        {a.name}
-                      </span>
-                    ))}
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-          {s.anchorsPerPlayer > 0 && !pool.anchors && <p className="muted">Anchors are dealt after the bans, from the Mid bucket.</p>}
-        </TextBox>
-      </div>
-
-      <div className="room-actions">
-        {problem && <p className="editor-problem" role="alert">{problem}</p>}
-        {isHost ? (
-          <>
-            <PixelButton variant="primary" disabled={busy} onClick={() => run(() => setRoomStatus(room.code, me.id, 'rules'))}>Continue to the rules</PixelButton>
-            <PixelButton disabled={busy} onClick={reroll}>🎲 Reroll pool</PixelButton>
-            <PixelButton disabled={busy} onClick={() => run(() => setRoomStatus(room.code, me.id, 'lobby'))}>Back to settings</PixelButton>
-          </>
-        ) : (
-          <p className="muted">{host?.displayName ?? 'The host'} can reroll or move on to the rules.</p>
-        )}
-      </div>
-
+      <h2 className="pool-heading pixel">The pool · {pool.pool.length} Pokémon</h2>
       <ul className="pool-grid">
         {pool.pool.map((p) => <PoolCard key={p.id} mon={p} anchor={anchorOwner.get(p.id)} />)}
       </ul>
@@ -407,32 +377,5 @@ function PoolCard({ mon, anchor }: { mon: PoolMon; anchor?: string }) {
       </div>
       {anchor && <div className="anchor-label">Anchor: {anchor}</div>}
     </li>
-  );
-}
-
-// ---------------------------------------------------------------- Rules (before the draft)
-
-function RoomRules({ ctx, settings }: { ctx: Ctx; settings: RoomSettings }) {
-  const { room, setRoom, me, isHost, byId } = ctx;
-  const { busy, problem, run } = useAction(setRoom);
-  const [say, setSay] = useState<{ moment: HostMoment; n: number } | null>(null);
-  const host = byId.get(room.hostId);
-  return (
-    <>
-      <Rules settings={settings} />
-      <div className="page room-actions">
-        {say && <Host key={say.n} moment={say.moment} size="small" />}
-        {problem && <p className="editor-problem" role="alert">{problem}</p>}
-        {isHost ? (
-          <>
-            <PixelButton variant="primary" onClick={() => setSay((v) => ({ moment: 'comingSoon', n: (v?.n ?? 0) + 1 }))}>Start the draft</PixelButton>
-            <PixelButton disabled={busy} onClick={() => run(() => setRoomStatus(room.code, me.id, 'pool'))}>Back to the pool</PixelButton>
-          </>
-        ) : (
-          <p className="muted">Read up! {host?.displayName ?? 'The host'} starts the draft.</p>
-        )}
-        <PixelButton onClick={() => navigate('/')}>Leave room</PixelButton>
-      </div>
-    </>
   );
 }

@@ -21,7 +21,7 @@ export default function Rules({ settings: given }: { settings?: RoomSettings }) 
 
       {!given && (
         <p className="muted rules-note">
-          Showing the default settings. Inside a room, this page shows that room's real settings.
+          These are the default settings. The host can change them in the room's lobby before rolling the pool.
         </p>
       )}
 

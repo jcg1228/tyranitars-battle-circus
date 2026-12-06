@@ -104,7 +104,7 @@ Vibe: Tyranitar-themed with general Pokémon elements. The players gather at the
   - Build timer: 3, 5 (default) or 8 minutes.
   - Game mode: Round Robin or King of the Hill, with each mode's own settings (section 10).
   - Pokémon cries: on (default) or off.
-- **Rules page:** before the draft starts, everyone sees a Rules screen filled in with this room's actual settings (pool size, anchors, timers, picks, game mode and its rules, scoring, tiebreakers). It's also reachable anytime from the home screen and the room menu. Write the copy in Tyranitar's voice, but keep it clear and skimmable.
+- **Rules page:** (changed 2026-12-06: the rules are no longer a step inside a room, and are only reachable from the main menu's "How it works", showing the default settings.) Originally: before the draft starts, everyone sees a Rules screen filled in with this room's actual settings (pool size, anchors, timers, picks, game mode and its rules, scoring, tiebreakers). It's also reachable anytime from the home screen and the room menu. Write the copy in Tyranitar's voice, but keep it clear and skimmable.
 
 ## 8. The pool
 
@@ -126,7 +126,7 @@ Vibe: Tyranitar-themed with general Pokémon elements. The players gather at the
   - Setup sweepers: at least players + 1.
 - **Anchors:** dealt after the ban phase, so a banned Pokémon is never an anchor. Drawn from the Mid bucket only (Top would be a free win and Niche a punishment), dealt round-robin in draft order, locked to that player and removed from the pool.
 - **Variety over time:** lower the odds for Pokémon that appeared in or were picked from the last few sessions, so the same handful doesn't show up every night.
-- **Pool Ready screen:** the mix bar, the balance check results, the snake order, and buttons to reroll or continue to the rules and then the draft.
+- **Pool Ready screen:** (changed 2026-12-06) a fantasy-football style draft board with a Pokémon theme showing the snake order (a column per player, a row per round, Poké Ball slots with pick numbers, and the ban and anchor rows), the pool itself, and buttons to start the draft, reroll, or go back to settings. The mix bar and balance checks are for development only and are hidden on the live site.
 
 ## 9. Draft and team building
 

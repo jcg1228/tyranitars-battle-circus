@@ -241,3 +241,9 @@ None. The Showdown-source build and the Vercel validation function are no longer
 - Hosting: Vercel, project `tyranitars-battle-circus`, production at https://tyranitars-battle-circus.vercel.app. Every push to `main` deploys.
 - Supabase variables come from Vercel's Supabase integration (`SUPABASE_URL`, `SUPABASE_ANON_KEY`). `vite.config.ts` maps them, and only them, into the browser build. Locally, `.env.local` uses the `VITE_` names.
 - ⚠️ The integration set its variables for **Production only**. Branch preview deployments won't reach Supabase until Preview is also ticked in the integration's settings. That doesn't matter until slice 4, the first slice that uses the database.
+
+## 2026-12-06 · Slice 5 rework (John's feedback)
+- Rules left the room flow; the header Rules link is gone. Rules live only under How it works on the home screen.
+- Pool Ready now leads with centered host actions, then a fantasy-football-style draft board (`DraftBoard.tsx`): a column per player in draft order, Bans and Anchor rows, then snake rounds labelled 1.01, 1.02... Slice 6 fills its `picks` prop by overall pick number.
+- The mix and balance checks render only when `import.meta.env.DEV`; the production bundle doesn't contain them.
+- Draft sound effects moved to slice 6 (the draft room).

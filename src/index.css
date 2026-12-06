@@ -566,3 +566,45 @@ summary { cursor: pointer; font-weight: 700; min-height: 32px; }
 .pool-h3 { font-size: 16px; margin: 14px 0 4px; }
 .page-open .mon-card { color: var(--ink); }
 .page-open .mon-card .role { color: var(--ink); border-color: var(--ink); }
+
+/* ---------- Draft board (slice 5 rework) ---------- */
+.room-actions-center { justify-content: center; margin: 4px 0 24px; }
+.room-actions-center .editor-problem { text-align: center; }
+.room-wait { margin: 0; padding: 10px 16px; font-weight: 800; color: var(--ink); background: var(--poke-yellow-pale); border: 3px solid var(--ink); }
+.pool-heading { color: var(--poke-yellow); font-size: 16px; margin: 28px 0 12px; text-shadow: 2px 2px 0 var(--ink); }
+.draft-board-wrap { overflow-x: auto; }
+.draft-board { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; min-width: calc(68px + var(--cols) * 92px); }
+.draft-board th, .draft-board td { padding: 0; }
+.draft-board thead th { vertical-align: bottom; }
+.db-corner { width: 68px; }
+.db-player { text-align: center; padding: 6px 4px 4px !important; background: linear-gradient(180deg, #8fdcef 0%, #d9f6f0 58%, #a6e08f 58%); border: 3px solid var(--ink); }
+.db-player .trainer { display: block; margin: 0 auto -4px; }
+.db-name { display: block; padding: 4px 2px; font-family: var(--font-pixel); font-size: 11px; border: 2px solid var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.db-seat { display: block; font-size: 11px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+.draft-board tbody th { font-family: var(--font-pixel); font-size: 11px; color: var(--white); background: var(--poke-red); border: 3px solid var(--ink); text-align: center; line-height: 1.3; padding: 4px 2px; }
+.db-round { display: block; }
+.db-dir { display: block; color: var(--poke-yellow); font-size: 13px; }
+.draft-board .db-special th { background: var(--ink); font-size: 9px; }
+.db-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; padding: 6px 2px;
+  border: 3px solid var(--ink); background: var(--white); color: var(--ink); text-align: center; }
+.db-fwd .db-slot { background: #e9f3ff; }
+.db-rev .db-slot { background: #fff6d6; }
+.db-bans .db-slot { background: #ffe1df; }
+.db-anchors .db-slot { background: #e5f6dc; }
+@media (max-width: 480px) {
+  .draft-board { border-spacing: 3px; min-width: calc(54px + var(--cols) * 76px); }
+  .db-corner { width: 54px; }
+  .db-name { font-size: 9px; }
+  .draft-board .db-special th { font-size: 8px; }
+  .db-slot .db-label { font-size: 9px; }
+}
+.db-label { font-family: var(--font-pixel); font-size: 10px; }
+.db-mon { font-size: 12px; font-weight: 800; line-height: 1.1; }
+.db-filled { background: var(--white) !important; }
+/* An empty Poké Ball: red top, white bottom, black band and button. */
+.db-ball { position: relative; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); opacity: 0.45;
+  background: linear-gradient(180deg, var(--poke-red) 0 44%, var(--ink) 44% 56%, var(--white) 56% 100%); }
+.db-ball::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; transform: translate(-50%, -50%);
+  border-radius: 50%; background: var(--white); border: 2px solid var(--ink); }
+.db-slot-ban .db-ball { opacity: 0.6; filter: grayscale(0.2); }
+.db-slot-ban .db-ball::before { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 3px; background: var(--fail); transform: rotate(-45deg); z-index: 1; }
