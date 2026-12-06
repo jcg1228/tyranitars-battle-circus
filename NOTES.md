@@ -194,6 +194,13 @@ There are no accounts. Every client uses the Supabase anon key, so anyone with t
   - Memes are dropped (John, 2026-12-05).
   - Ban phase: on by default. Order: pool, bans, anchors, draft. Anchors are dealt after bans, so a banned Pokémon can't be an anchor. The Pool lab (slice 2) still deals anchors at generation; slice 6 moves that step after the bans.
   - Added to later slices: a per-Pokémon results screen with awards (slice 9), and calm, free-to-use background music from a shortlist John approves (slice 10). Official Pokémon music is copyrighted, so it can't be bundled.
+- 2026-12-05 (slice 4): profiles.
+  - Database setup is `supabase/migrations/001_profiles.sql`, run by hand in Supabase's SQL Editor (the app only holds the anon key, which can't create tables). It is safe to run again.
+  - Anyone can read profiles. Direct writes are denied by RLS, and all writes go through `create_profile` and `update_profile` (security definer), which check the name (1 to 20 characters, unique ignoring case), the Showdown username, the trainer JSON and the sidekick id. `pin_hash` is reserved for v1.1.
+  - The SQL seeds John, Connor and Hayden with default looks, so everyone can pick themselves on day one.
+  - The trainer is an original 32×48 pixel figure drawn in SVG (`src/components/Trainer.tsx`). The six parts and their 6 to 8 swatch palettes are in `src/lib/trainer.ts`. Saved looks are cleaned on read, so an old or empty look still draws.
+  - The device remembers its player in localStorage (`bc.me`), with "Not you?" on the home card. The Showdown username is optional for now and becomes needed in slice 9.
+  - Sidekick picker: all 1,221 legal Pokémon, most-used first, searchable, shown 36 at a time.
 - 2026-12-05: no router library. A ~30-line pathname router covers the handful of routes, which avoids a dependency not in the spec.
 
 ## Dependencies beyond SPEC
