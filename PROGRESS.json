@@ -8,7 +8,7 @@
     {
       "id": 1,
       "title": "Setup and research",
-      "status": "Building",
+      "status": "Ready for review",
       "checklist": [
         {
           "item": "Repo builds",
@@ -27,10 +27,16 @@
           "done": true
         }
       ],
-      "howToTest": [],
+      "howToTest": [
+        "Open https://tyranitars-battle-circus.vercel.app on your PC. You should see the Tyranitar's Battle Circus placeholder on red and white tent stripes.",
+        "Click Health check. All three rows should show a green check: Supabase, Showdown replay fetch, Sprites and cries.",
+        "Click back and open The Ringmaster's Log. Slice 1 should say Ready for review, and the other 9 Not started.",
+        "Open the same address on your phone and check the pages still read fine.",
+        "Skim NOTES.md on GitHub (sections 1 to 7) and say if any finding or decision looks wrong."
+      ],
       "feedback": [],
       "started": "2026-12-05",
-      "submitted": null,
+      "submitted": "2026-12-05",
       "approved": null
     },
     {

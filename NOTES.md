@@ -156,3 +156,9 @@ None. The Showdown-source build and the Vercel validation function are no longer
 - Usage stats: https://www.smogon.com/stats/2026-11/chaos/
 - Web API (CORS): https://github.com/smogon/pokemon-showdown-client/blob/master/WEB-API.md
 - @pkmn packages: https://github.com/pkmn/ps
+
+## Deployment notes
+
+- Hosting: Vercel, project `tyranitars-battle-circus`, production at https://tyranitars-battle-circus.vercel.app. Every push to `main` deploys.
+- Supabase variables come from Vercel's Supabase integration (`SUPABASE_URL`, `SUPABASE_ANON_KEY`). `vite.config.ts` maps them, and only them, into the browser build. Locally, `.env.local` uses the `VITE_` names.
+- ⚠️ The integration set its variables for **Production only**. Branch preview deployments won't reach Supabase until Preview is also ticked in the integration's settings. That doesn't matter until slice 4, the first slice that uses the database.
