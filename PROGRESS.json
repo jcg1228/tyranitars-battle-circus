@@ -1,7 +1,7 @@
 {
   "project": "Tyranitar's Draft Club",
   "updated": "2026-12-05",
-  "currentSlice": 3,
+  "currentSlice": 4,
   "previewUrl": "https://tyranitars-battle-circus.vercel.app",
   "trackerArtifactUrl": "https://claude.ai/artifact/GqAfPZCWXEG8mKPhktLeRp",
   "slices": [
@@ -83,7 +83,7 @@
     {
       "id": 3,
       "title": "Look and feel",
-      "status": "Ready for review",
+      "status": "Approved",
       "checklist": [
         {
           "item": "Renamed to Tyranitar's Draft Club everywhere",
@@ -146,12 +146,12 @@
       ],
       "started": "2026-12-05",
       "submitted": "2026-12-05",
-      "approved": null
+      "approved": "2026-12-05"
     },
     {
       "id": 4,
       "title": "Profiles and trainers",
-      "status": "Not started",
+      "status": "Building",
       "checklist": [
         {
           "item": "Creating a player opens the trainer creator",
@@ -168,7 +168,7 @@
       ],
       "howToTest": [],
       "feedback": [],
-      "started": null,
+      "started": "2026-12-05",
       "submitted": null,
       "approved": null
     },
