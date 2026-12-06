@@ -10,11 +10,12 @@ export const supabase: SupabaseClient | null = supabaseConfigured
   ? createClient(url!, anonKey!)
   : null;
 
-/** Pings Supabase's REST endpoint with the anon key. Resolves to an error message, or null if OK. */
+/** Pings Supabase with the anon key. Resolves to an error message, or null if OK.
+ *  (The REST root only accepts the service_role key, so we use the auth health endpoint.) */
 export async function checkSupabase(): Promise<string | null> {
   if (!supabaseConfigured) return 'Not configured: set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.';
   try {
-    const res = await fetch(`${url}/rest/v1/`, { headers: { apikey: anonKey! } });
+    const res = await fetch(`${url}/auth/v1/health`, { headers: { apikey: anonKey! } });
     return res.ok ? null : `Supabase answered HTTP ${res.status}.`;
   } catch (e) {
     return `Could not reach Supabase: ${(e as Error).message}`;
