@@ -1,7 +1,7 @@
 {
   "project": "Tyranitar's Draft Club",
-  "updated": "2026-12-06",
-  "currentSlice": 5,
+  "updated": "2026-12-08",
+  "currentSlice": 6,
   "previewUrl": "https://tyranitars-battle-circus.vercel.app",
   "trackerArtifactUrl": "https://claude.ai/artifact/GqAfPZCWXEG8mKPhktLeRp",
   "slices": [
@@ -200,7 +200,7 @@
     {
       "id": 5,
       "title": "Rooms and lobby",
-      "status": "Ready for review",
+      "status": "Approved",
       "checklist": [
         {
           "item": "Three phones can join one room by link",
@@ -243,16 +243,21 @@
           "text": "* the start draft button is off center that whole window is on the bottom\n* Rules should not be part of the room starting thing.  They should be available only in the main menu as an option toreview\n* This section should not exist once we go to production .  Not visible i mean\n* Snake should be represented in a fantasy football draft board type format with a pokemon theme.  Im talking about just changing the snake draft visibility.  \n* If easy add draft sound effect to the draft room\n*\n(Screenshot attached: the Pool Ready screen's \"The mix\" box with the mix bar and balance checks.)",
           "status": "fixed",
           "date": "2026-12-06"
+        },
+        {
+          "text": "looks good",
+          "status": "fixed",
+          "date": "2026-12-08"
         }
       ],
       "started": "2026-12-06",
       "submitted": "2026-12-06",
-      "approved": null
+      "approved": "2026-12-08"
     },
     {
       "id": 6,
       "title": "Draft",
-      "status": "Not started",
+      "status": "Building",
       "checklist": [
         {
           "item": "Ban phase runs first: each player bans 1 Pokémon, then anchors are dealt, then the draft fills the rest",
@@ -285,7 +290,7 @@
       ],
       "howToTest": [],
       "feedback": [],
-      "started": null,
+      "started": "2026-12-08",
       "submitted": null,
       "approved": null
     },
