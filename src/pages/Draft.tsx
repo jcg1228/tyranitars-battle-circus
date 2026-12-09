@@ -21,7 +21,7 @@ import {
 import { ROLE_LABELS, ROLES, type Bucket, type PoolMon, type Role } from '../lib/formatData';
 import { pickLine } from '../lib/host';
 import type { Profile } from '../lib/profiles';
-import { draftAct, draftTimeout, serverOffset, setRoomStatus, type Room } from '../lib/rooms';
+import { draftAct, draftTimeout, serverOffset, setRoomStatus, startBuild, type Room } from '../lib/rooms';
 import { playCry, sfx } from '../lib/sound';
 import { isLight } from '../lib/trainer';
 
@@ -149,6 +149,14 @@ export default function DraftRoom({ room, setRoom, me, isHost, byId }: {
       setBusy(false);
     }
   };
+  const openBuild = async () => {
+    setProblem(null);
+    try {
+      setRoom(await startBuild(room.code, me.id));
+    } catch (e) {
+      setProblem((e as Error).message);
+    }
+  };
   const callOff = async () => {
     if (!window.confirm('Call off the draft and go back to the lobby? Every pick so far is lost.')) return;
     try {
@@ -264,8 +272,15 @@ export default function DraftRoom({ room, setRoom, me, isHost, byId }: {
 
       {d.phase === 'done' && (
         <div className="room-actions room-actions-center">
-          <p className="room-wait">Team building opens in the next update. For now, screenshot your team!</p>
-          {isHost && <PixelButton onClick={callOff}>Back to the lobby</PixelButton>}
+          {problem && <p className="editor-problem" role="alert">{problem}</p>}
+          {isHost ? (
+            <>
+              <PixelButton variant="primary" onClick={openBuild}>Start team building</PixelButton>
+              <PixelButton onClick={callOff}>Back to the lobby</PixelButton>
+            </>
+          ) : (
+            <p className="room-wait">Waiting for {nameOf(room.hostId)} to start team building.</p>
+          )}
         </div>
       )}
 

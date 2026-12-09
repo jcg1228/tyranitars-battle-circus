@@ -690,3 +690,39 @@ button.draft-card-btn:focus-visible { outline: 3px solid var(--poke-blue); outli
   .tray-go { min-width: 0; width: 100%; }
   .tray-action { width: 100%; }
 }
+
+/* ---------------------------------------------------------------- Team building (slice 7) */
+a.px-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: var(--ink); }
+.build-banner .draft-clock { min-width: 96px; }
+.build-status { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.build-player { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; background: var(--white); color: var(--ink); border: 3px solid var(--ink); }
+.build-player.is-done { background: #e5f6dc; }
+.build-name { font-weight: 800; padding: 2px 8px; border: 2px solid var(--ink); }
+.build-state { font-weight: 700; font-size: 14px; }
+.build-roster { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+.build-mon { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px; border: 3px solid var(--ink); background: var(--white); text-align: center; }
+.build-mon.has-set { background: #e5f6dc; }
+.build-mon-name { font-weight: 800; font-size: 14px; }
+.build-mon-state { font-size: 12px; font-weight: 700; color: var(--muted); }
+.build-mon.has-set .build-mon-state { color: #1d6b2a; }
+.build-steps { padding-left: 22px; display: grid; gap: 10px; margin: 0 0 12px; }
+.build-step-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.build-paste { width: 100%; min-height: 200px; font-family: ui-monospace, Consolas, monospace; font-size: 14px; resize: vertical; }
+.build-check { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; font-weight: 700; }
+.build-check .good { color: #1d6b2a; }
+.build-check .bad { color: var(--poke-red-dark); }
+.build-check .warn { color: #7a5600; }
+.build-warn { color: var(--poke-red-dark); font-weight: 800; }
+.lineup-grid { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+.lineup-mon { position: relative; width: 100%; min-height: 120px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px;
+  background: var(--white); color: var(--ink); border: 3px solid var(--ink); cursor: pointer; font: inherit; }
+.lineup-mon:hover:not(:disabled) { background: var(--poke-yellow-pale); }
+.lineup-mon.on { background: var(--poke-yellow-pale); outline: 4px solid var(--poke-red); outline-offset: -2px; }
+.lineup-mon:disabled { opacity: 0.45; cursor: not-allowed; }
+.lineup-mon:focus-visible { outline: 3px solid var(--poke-blue); outline-offset: 2px; }
+.lineup-no { position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; display: grid; place-items: center; background: var(--poke-red); color: var(--white); font-size: 10px; }
+.lineup-item { font-size: 12px; color: var(--muted); }
+.lineup-help { text-align: center; }
+.build-board { margin: 16px 0; }
+.build-board summary { cursor: pointer; color: var(--poke-yellow); padding: 10px 0; min-height: 44px; font-size: 12px; }
+.build-next { color: var(--white); }

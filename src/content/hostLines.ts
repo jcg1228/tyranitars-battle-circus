@@ -159,6 +159,18 @@ export const HOST_LINES = {
     'Polish those sets! The battles start in {n} minutes.',
   ],
 
+  // When the build timer runs out
+  buildOver: [
+    "Time's up! Lock in those sets and pick your six.",
+    'The build clock has stopped. Whatever you have now is what you bring.',
+  ],
+  // Right after you save your team
+  teamSaved: [
+    'Saved. Those sets are yours for the whole night.',
+    'Got it. Now pick the six you bring to battle.',
+    "Team locked in. I've seen scarier. I've also seen worse.",
+  ],
+
   // ----- Results and victory screens -----
   victory: [
     '{winner} defeats {loser}!',
@@ -246,7 +258,9 @@ export const HOST_MOMENTS: Record<HostMoment, { screen: string; when: string; li
   pickTyranitar: { screen: 'Draft', when: 'When someone drafts Tyranitar', live: true },
   autoPick: { screen: 'Draft', when: 'When the pick timer runs out', live: true },
   draftDone: { screen: 'Draft', when: 'When the last pick is in', live: true },
-  build: { screen: 'Build phase', when: 'When the build timer starts', live: false },
+  build: { screen: 'Build phase', when: 'When the build timer starts', live: true },
+  buildOver: { screen: 'Build phase', when: 'When the build timer runs out', live: true },
+  teamSaved: { screen: 'Build phase', when: 'Right after you save your team', live: true },
   victory: { screen: 'Results', when: 'Headline after every battle', live: false },
   praise: { screen: 'Results', when: 'Praise for the winner, after a battle', live: false },
   shade: { screen: 'Results', when: 'Shade for the loser, after a battle', live: false },

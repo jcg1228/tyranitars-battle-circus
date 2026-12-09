@@ -3,6 +3,7 @@ import Host from '../components/Host';
 import PlayerPicker from '../components/PlayerPicker';
 import { useSidekick } from '../components/SidekickPicker';
 import DraftBoard from '../components/DraftBoard';
+import BuildRoom from './Build';
 import DraftRoom from './Draft';
 import Sprite from '../components/Sprite';
 import { NamePlate, TrainerStage } from '../components/Trainer';
@@ -24,7 +25,7 @@ import {
 } from '../lib/rooms';
 import { GAME_MODE_NAMES, settingsPoolSize, type GameMode, type RoomSettings } from '../lib/settings';
 
-/** /room/:code: the lobby, the Pool Ready screen and the draft. */
+/** /room/:code: the lobby, the Pool Ready screen, the draft and team building. */
 export default function Room({ code }: { code: string }) {
   const { room, setRoom, error, missing } = useRoom(code);
   const { profiles, error: profilesError } = useProfiles();
@@ -65,6 +66,7 @@ export default function Room({ code }: { code: string }) {
 
   // 'rules' was a step in an earlier build; rooms left there show the pool.
   if ((room.status === 'pool' || room.status === 'rules') && room.pool) return <PoolReady ctx={ctx} />;
+  if (room.status === 'build' && room.draft && room.pool) return <BuildRoom room={room} setRoom={setRoom} me={me} isHost={isHost} byId={byId} />;
   if (room.status === 'draft' && room.draft && room.pool) return <DraftRoom room={room} setRoom={setRoom} me={me} isHost={isHost} byId={byId} />;
   return <Lobby ctx={ctx} />;
 }

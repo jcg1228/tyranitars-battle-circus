@@ -9,7 +9,19 @@ import type { DraftState } from './draft';
 import { DEFAULT_SETTINGS, type RoomSettings } from './settings';
 import { supabase } from './supabase';
 
-export type RoomStatus = 'lobby' | 'pool' | 'rules' | 'draft';
+export type RoomStatus = 'lobby' | 'pool' | 'rules' | 'draft' | 'build';
+
+/** The shared build countdown (slice 7). */
+export interface RoomBuild {
+  startedAt: string;
+  deadline: string;
+}
+
+/** A player's pasted Showdown export, saved for the night. */
+export interface SavedTeam {
+  export: string;
+  savedAt: string;
+}
 
 export interface RoomPool {
   /** Profile ids in draft order (round 1; the snake reverses each round). */
@@ -33,10 +45,13 @@ export interface Room {
   pool: RoomPool | null;
   /** The draft, once the host starts it (slice 6). */
   draft: DraftState | null;
+  build: RoomBuild | null;
+  /** Saved exports by player id. */
+  teams: Record<string, SavedTeam>;
   updatedAt: string;
 }
 
-type Row = { id: string; code: string; host_id: string; status: RoomStatus; settings: unknown; pool: RoomPool | null; draft: DraftState | null; updated_at: string };
+type Row = { id: string; code: string; host_id: string; status: RoomStatus; settings: unknown; pool: RoomPool | null; draft: DraftState | null; build?: RoomBuild | null; teams?: Record<string, SavedTeam> | null; updated_at: string };
 
 export const CODE_RE = /^[A-Z0-9]{4}$/;
 export const cleanCode = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
@@ -63,6 +78,8 @@ const fromRow = (r: Row): Room => ({
   settings: normalizeSettings(r.settings),
   pool: r.pool,
   draft: r.draft ?? null,
+  build: r.build ?? null,
+  teams: r.teams ?? {},
   updatedAt: r.updated_at,
 });
 
@@ -94,6 +111,8 @@ export const setRoomStatus = (code: string, actor: string, status: RoomStatus) =
 export const startDraft = (code: string, actor: string) => rpc('start_draft', { p_code: code, p_actor: actor });
 export const draftAct = (code: string, actor: string, seq: number, mon: string) =>
   rpc('draft_act', { p_code: code, p_actor: actor, p_seq: seq, p_mon: mon });
+export const startBuild = (code: string, actor: string) => rpc('start_build', { p_code: code, p_actor: actor });
+export const saveTeam = (code: string, actor: string, text: string) => rpc('save_team', { p_code: code, p_actor: actor, p_export: text });
 export const draftTimeout = (code: string, seq: number) => rpc('draft_timeout', { p_code: code, p_seq: seq });
 
 /** How far this phone's clock is from the server's (server minus phone, in ms). */

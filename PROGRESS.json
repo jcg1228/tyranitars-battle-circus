@@ -328,21 +328,34 @@
     {
       "id": 7,
       "title": "Build phase",
-      "status": "Building",
+      "status": "Ready for review",
       "checklist": [
         {
           "item": "Pasted exports are checked against the player's roster (format validation dropped for v1 by decision 2026-12-05)",
-          "done": false
+          "done": true
         },
         {
           "item": "Picking 6 produces a team Showdown accepts on import",
-          "done": false
+          "done": true
+        },
+        {
+          "item": "Shared build countdown with Tyranitar announcing it; each player sees who has saved",
+          "done": true
         }
       ],
-      "howToTest": [],
+      "howToTest": [
+        "Start a room with Connor and Hayden on their phones, roll the pool and run a draft (or let the timers auto-pick to go fast).",
+        "When the draft is done, the host clicks Start team building. Every screen switches to Team building with a shared countdown (5 minutes by default) and Tyranitar announcing it.",
+        "Under Your team, click Copy my Pokémon, then Open Showdown. In Showdown: Teambuilder, New Team, Import from text, paste, and pick the format [Gen 9 Champions] National Dex. Your drafted Pokémon appear, ready to build. Megas come in as their normal form: give them their Mega Stone.",
+        "Build the sets, then in Showdown click Import/Export, copy everything and paste it in the app. Try adding a Pokémon you did not draft: the app says it is not on your team and will not save.",
+        "Fix it and click Save my team. Your name shows Team saved on every phone.",
+        "Under Pick your 6, tap six Pokémon, then Copy my 6 for Showdown. In Showdown make a new team, Import from text, paste: those six appear with your sets.",
+        "Refresh the page: your saved team and your six picks are still there.",
+        "The host can click End the night to go back to the lobby. Battles come in slice 8."
+      ],
       "feedback": [],
       "started": "2026-12-08",
-      "submitted": null,
+      "submitted": "2026-12-08",
       "approved": null
     },
     {
