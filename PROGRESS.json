@@ -1,7 +1,7 @@
 {
   "project": "Tyranitar's Draft Club",
   "updated": "2026-12-08",
-  "currentSlice": 6,
+  "currentSlice": 7,
   "previewUrl": "https://tyranitars-battle-circus.vercel.app",
   "trackerArtifactUrl": "https://claude.ai/artifact/GqAfPZCWXEG8mKPhktLeRp",
   "slices": [
@@ -257,7 +257,7 @@
     {
       "id": 6,
       "title": "Draft",
-      "status": "Ready for review",
+      "status": "Approved",
       "checklist": [
         {
           "item": "Ban phase runs first: each player bans 1 Pokémon, then anchors are dealt, then the draft fills the rest",
@@ -299,15 +299,36 @@
         "Try the Pool and Teams buttons. Pool has filters (Top, Mid, Niche, roles, Hide taken); taken cards are greyed out and say who has them. Teams is the draft board filling in live.",
         "When the last pick is in, everyone sees Draft complete with the full board. The host can click Back to the lobby. (During a draft the host also has Call off the draft at the bottom.)"
       ],
-      "feedback": [],
+      "feedback": [
+        {
+          "text": "mostly from mid group?",
+          "status": "fixed",
+          "date": "2026-12-08"
+        },
+        {
+          "text": "im split on if we should include megas as anchor pokemon since only one mega",
+          "status": "fixed",
+          "date": "2026-12-08"
+        },
+        {
+          "text": "lets keep megas as random anchors the way it is now",
+          "status": "fixed",
+          "date": "2026-12-08"
+        },
+        {
+          "text": "approved",
+          "status": "fixed",
+          "date": "2026-12-08"
+        }
+      ],
       "started": "2026-12-08",
       "submitted": "2026-12-08",
-      "approved": null
+      "approved": "2026-12-08"
     },
     {
       "id": 7,
       "title": "Build phase",
-      "status": "Not started",
+      "status": "Building",
       "checklist": [
         {
           "item": "Pasted exports are checked against the player's roster (format validation dropped for v1 by decision 2026-12-05)",
@@ -320,7 +341,7 @@
       ],
       "howToTest": [],
       "feedback": [],
-      "started": null,
+      "started": "2026-12-08",
       "submitted": null,
       "approved": null
     },
