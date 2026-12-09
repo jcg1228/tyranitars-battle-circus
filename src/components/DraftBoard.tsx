@@ -8,7 +8,8 @@ import Trainer from './Trainer';
 
 /** A fantasy-football style draft board: one column per player in draft order, one row per round.
  *  The pick number in each slot follows the snake, and each row shows which way it runs.
- *  Picks are empty until the draft (slice 6), which fills `picks` by overall pick number. */
+ *  During the draft, `picks` fills in by overall pick number (1-based), `bans` by player, and
+ *  `current` lights up the slot on the clock. */
 export default function DraftBoard({
   order,
   rounds,
@@ -17,6 +18,9 @@ export default function DraftBoard({
   anchors,
   anchorsPerPlayer,
   picks = {},
+  bans,
+  hiddenAnchors,
+  current,
 }: {
   order: string[];
   rounds: number;
@@ -26,6 +30,12 @@ export default function DraftBoard({
   anchors: Record<string, PoolMon[]> | null;
   anchorsPerPlayer: number;
   picks?: Record<number, PoolMon>;
+  /** Bans so far by player: a Pokémon, or null when the timer ran out. */
+  bans?: Record<string, PoolMon | null>;
+  /** Players whose anchors are dealt but hidden from this phone. */
+  hiddenAnchors?: Set<string>;
+  /** The slot on the clock: a ban (by player) or a pick (1-based overall number). */
+  current?: { kind: 'ban'; player: string } | { kind: 'pick'; pick: number };
 }) {
   const n = order.length;
   const snake = snakeRounds(order, rounds);
@@ -59,9 +69,15 @@ export default function DraftBoard({
           {banPhase && (
             <tr className="db-special db-bans">
               <th scope="row">Bans</th>
-              {order.map((id) => (
-                <td key={id}><Slot kind="ban">Ban</Slot></td>
-              ))}
+              {order.map((id) => {
+                const b = bans?.[id];
+                const now = current?.kind === 'ban' && current.player === id;
+                return (
+                  <td key={id} className={now ? 'db-now' : undefined}>
+                    {b ? <Filled mon={b} tag="Banned" /> : <Slot kind="ban">{b === null ? 'No ban' : now ? 'Banning…' : 'Ban'}</Slot>}
+                  </td>
+                );
+              })}
             </tr>
           )}
           {anchorsPerPlayer > 0 &&
@@ -75,7 +91,7 @@ export default function DraftBoard({
                   const mon = anchors?.[id]?.[a];
                   return (
                     <td key={id}>
-                      {mon ? <Filled mon={mon} tag="Anchor" /> : <Slot kind="anchor">{anchors ? '—' : 'After bans'}</Slot>}
+                      {mon ? <Filled mon={mon} tag="Anchor" /> : <Slot kind="anchor">{hiddenAnchors?.has(id) ? 'Hidden' : anchors ? '—' : 'After bans'}</Slot>}
                     </td>
                   );
                 })}
@@ -88,8 +104,14 @@ export default function DraftBoard({
                 <span className="db-dir" aria-label={r % 2 ? 'right to left' : 'left to right'}>{r % 2 ? '◀' : '▶'}</span>
               </th>
               {order.map((id, c) => {
-                const mon = picks[pickNo(r, c)];
-                return <td key={id}>{mon ? <Filled mon={mon} tag={label(r, c)} /> : <Slot kind="pick">{label(r, c)}</Slot>}</td>;
+                const no = pickNo(r, c);
+                const mon = picks[no];
+                const now = current?.kind === 'pick' && current.pick === no;
+                return (
+                  <td key={id} className={now ? 'db-now' : undefined}>
+                    {mon ? <Filled mon={mon} tag={label(r, c)} /> : <Slot kind="pick">{now ? 'On the clock' : label(r, c)}</Slot>}
+                  </td>
+                );
               })}
             </tr>
           ))}

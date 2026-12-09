@@ -3,6 +3,7 @@ import Host from '../components/Host';
 import PlayerPicker from '../components/PlayerPicker';
 import { useSidekick } from '../components/SidekickPicker';
 import DraftBoard from '../components/DraftBoard';
+import DraftRoom from './Draft';
 import Sprite from '../components/Sprite';
 import { NamePlate, TrainerStage } from '../components/Trainer';
 import { Plaque, PixelButton, TextBox } from '../components/ui';
@@ -15,6 +16,7 @@ import {
   rollRoomPool,
   setRoomPool,
   setRoomStatus,
+  startDraft,
   updateSettings,
   usePresence,
   useRoom,
@@ -22,7 +24,7 @@ import {
 } from '../lib/rooms';
 import { GAME_MODE_NAMES, settingsPoolSize, type GameMode, type RoomSettings } from '../lib/settings';
 
-/** /room/:code (and /room/:code/rules): the lobby, the Pool Ready screen and the room's rules. */
+/** /room/:code: the lobby, the Pool Ready screen and the draft. */
 export default function Room({ code }: { code: string }) {
   const { room, setRoom, error, missing } = useRoom(code);
   const { profiles, error: profilesError } = useProfiles();
@@ -63,7 +65,7 @@ export default function Room({ code }: { code: string }) {
 
   // 'rules' was a step in an earlier build; rooms left there show the pool.
   if ((room.status === 'pool' || room.status === 'rules') && room.pool) return <PoolReady ctx={ctx} />;
-  if (room.status === 'draft') return <main className="page"><p>The draft arrives in slice 6.</p></main>;
+  if (room.status === 'draft' && room.draft && room.pool) return <DraftRoom room={room} setRoom={setRoom} me={me} isHost={isHost} byId={byId} />;
   return <Lobby ctx={ctx} />;
 }
 
@@ -315,7 +317,7 @@ function PoolReady({ ctx }: { ctx: Ctx }) {
         {problem && <p className="editor-problem" role="alert">{problem}</p>}
         {isHost ? (
           <>
-            <PixelButton variant="primary" disabled={busy} onClick={() => setSay((v) => ({ moment: 'comingSoon', n: v.n + 1 }))}>
+            <PixelButton variant="primary" disabled={busy} onClick={() => run(() => startDraft(room.code, me.id))}>
               Start the draft
             </PixelButton>
             <PixelButton disabled={busy} onClick={reroll}>🎲 Reroll pool</PixelButton>

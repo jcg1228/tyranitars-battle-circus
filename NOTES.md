@@ -247,3 +247,12 @@ None. The Showdown-source build and the Vercel validation function are no longer
 - Pool Ready now leads with centered host actions, then a fantasy-football-style draft board (`DraftBoard.tsx`): a column per player in draft order, Bans and Anchor rows, then snake rounds labelled 1.01, 1.02... Slice 6 fills its `picks` prop by overall pick number.
 - The mix and balance checks render only when `import.meta.env.DEV`; the production bundle doesn't contain them.
 - Draft sound effects moved to slice 6 (the draft room).
+
+## 2026-12-08 · Slice 6: the draft
+- **Database:** `supabase/migrations/003_draft.sql` adds `rooms.draft` (jsonb) and the functions `start_draft`, `draft_act`, `draft_timeout`, `server_time`, plus an updated `set_room_status` (the host can leave a draft for the lobby). John ran it on 2026-12-08.
+- **No double picks:** every action sends the `seq` it saw; the server locks the row and refuses a stale or repeated action ("Too late: that turn already passed."). It also refuses a pick from the wrong player and a Pokémon that's taken or not in the pool.
+- **Timers:** the deadline is on the server clock. Every phone counts down against `server_time()` and, when time's up, asks `draft_timeout`; the server checks the clock and the turn, so only the first ask counts. If nobody has the room open, the turn waits until someone comes back.
+- **Decisions:** a ban that times out is skipped (no ban). An auto-pick takes one of the 3 most-used Pokémon left in the best bucket left (Top first). Anchors are dealt by the server after the last ban: Mid first, other buckets only if bans left too few Mid. The pick clock gets 5 extra seconds right after anchors are dealt.
+- **Hidden anchors** are hidden on screen only; the data is readable by anyone in the room (same friends'-app tradeoff as the host check).
+- **Sound:** cries come from Showdown (`audio/cries/<id>.mp3`, forme first, then base). Draft sound effects are synthesized with Web Audio (no files, nothing to license). The header mute switch now lives in `src/lib/sound.ts` and covers everything; the room's "Pokémon cries" setting covers cries only.
+- **Tested:** a full 3-player draft (John in the browser, Connor and Hayden from a test script): ban skip on timeout, auto-pick on timeout, refresh mid-turn, wrong-player and same-turn-twice refused, early timeout ignored, phone layout at 375px.

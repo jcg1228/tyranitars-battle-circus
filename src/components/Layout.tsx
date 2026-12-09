@@ -1,17 +1,7 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { useMuted } from '../lib/sound';
 import { Link } from '../lib/router';
 import { Wordmark } from './ui';
-
-const MUTE_KEY = 'bc.muted';
-
-/** Sound on/off, remembered on this device. Cries arrive in slice 6; the switch lives here now. */
-export function useMuted(): [boolean, (m: boolean) => void] {
-  const [muted, setMuted] = useState(() => localStorage.getItem(MUTE_KEY) === '1');
-  useEffect(() => {
-    localStorage.setItem(MUTE_KEY, muted ? '1' : '0');
-  }, [muted]);
-  return [muted, setMuted];
-}
 
 export default function Layout({ children }: { children: ReactNode }) {
   const [muted, setMuted] = useMuted();

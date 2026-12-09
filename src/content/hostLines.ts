@@ -108,6 +108,11 @@ export const HOST_LINES = {
     '{pokemon} is banned. {name} clearly had nightmares about it.',
     '{name} bans {pokemon}. Fear is a valid strategy.',
   ],
+  // When a player's ban timer runs out
+  banSkip: [
+    '{name} hesitated. No ban for them!',
+    "{name} froze up. The pool survives untouched, this time.",
+  ],
   // Anchors are dealt after the bans
   anchors: [
     'Anchors! A free Pokémon each, straight from the Mid tier. No complaining.',
@@ -138,6 +143,13 @@ export const HOST_LINES = {
     "Time's up! I'll pick for {name}: {pokemon}!",
     '{name} froze in the cold, so {pokemon} it is!',
     "{name} took too long. I chose {pokemon}. You're welcome.",
+  ],
+
+  // When the last pick is in
+  draftDone: [
+    'The draft is done! Look at those teams. Some of you should be worried.',
+    'Every pick is in. The summit has spoken.',
+    "That's the draft! Now go make those teams look good.",
   ],
 
   // ----- Build phase -----
@@ -225,13 +237,15 @@ export const HOST_MOMENTS: Record<HostMoment, { screen: string; when: string; li
   lobby: { screen: 'Lobby', when: 'While players gather in a room', live: true },
   poolReady: { screen: 'Pool Ready', when: 'When the host rolls the pool', live: true },
   noRoom: { screen: 'Lobby', when: "When a room code doesn't exist", live: true },
-  banPhase: { screen: 'Ban phase', when: 'When the ban phase starts', live: false },
-  ban: { screen: 'Ban phase', when: 'Each time someone bans a Pokémon', live: false },
-  anchors: { screen: 'Ban phase', when: 'When anchors are dealt, right after the bans', live: false },
-  onTheClock: { screen: 'Draft', when: "When it's someone's turn to pick", live: false },
-  pick: { screen: 'Draft', when: 'Each time someone picks', live: false },
-  pickTyranitar: { screen: 'Draft', when: 'When someone drafts Tyranitar', live: false },
-  autoPick: { screen: 'Draft', when: 'When the pick timer runs out', live: false },
+  banPhase: { screen: 'Ban phase', when: 'When the ban phase starts', live: true },
+  ban: { screen: 'Ban phase', when: 'Each time someone bans a Pokémon', live: true },
+  banSkip: { screen: 'Ban phase', when: "When someone's ban timer runs out", live: true },
+  anchors: { screen: 'Ban phase', when: 'When anchors are dealt, right after the bans', live: true },
+  onTheClock: { screen: 'Draft', when: "When it's someone's turn to pick", live: true },
+  pick: { screen: 'Draft', when: 'Each time someone picks', live: true },
+  pickTyranitar: { screen: 'Draft', when: 'When someone drafts Tyranitar', live: true },
+  autoPick: { screen: 'Draft', when: 'When the pick timer runs out', live: true },
+  draftDone: { screen: 'Draft', when: 'When the last pick is in', live: true },
   build: { screen: 'Build phase', when: 'When the build timer starts', live: false },
   victory: { screen: 'Results', when: 'Headline after every battle', live: false },
   praise: { screen: 'Results', when: 'Praise for the winner, after a battle', live: false },

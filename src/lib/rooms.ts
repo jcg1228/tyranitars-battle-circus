@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Bucket, FormatData, PoolMon } from './formatData';
 import { generatePool, shuffle, type BalanceCheck, type Rng } from './pool';
+import type { DraftState } from './draft';
 import { DEFAULT_SETTINGS, type RoomSettings } from './settings';
 import { supabase } from './supabase';
 
@@ -30,10 +31,12 @@ export interface Room {
   /** Players are profile ids here. */
   settings: RoomSettings;
   pool: RoomPool | null;
+  /** The draft, once the host starts it (slice 6). */
+  draft: DraftState | null;
   updatedAt: string;
 }
 
-type Row = { id: string; code: string; host_id: string; status: RoomStatus; settings: unknown; pool: RoomPool | null; updated_at: string };
+type Row = { id: string; code: string; host_id: string; status: RoomStatus; settings: unknown; pool: RoomPool | null; draft: DraftState | null; updated_at: string };
 
 export const CODE_RE = /^[A-Z0-9]{4}$/;
 export const cleanCode = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
@@ -59,6 +62,7 @@ const fromRow = (r: Row): Room => ({
   status: r.status,
   settings: normalizeSettings(r.settings),
   pool: r.pool,
+  draft: r.draft ?? null,
   updatedAt: r.updated_at,
 });
 
@@ -69,7 +73,7 @@ function need() {
 
 function explain(e: { message: string; code?: string }): Error {
   if (['PGRST205', 'PGRST202', '42P01', '42883'].includes(e.code ?? '')) {
-    return new Error("Rooms aren't set up yet. Run supabase/migrations/002_rooms.sql in Supabase's SQL Editor.");
+    return new Error("This part isn't set up yet. Run the newest file in supabase/migrations in Supabase's SQL Editor.");
   }
   return new Error(e.message);
 }
@@ -86,6 +90,20 @@ export const updateSettings = (code: string, actor: string, settings: RoomSettin
 export const setRoomPool = (code: string, actor: string, pool: RoomPool) => rpc('set_room_pool', { p_code: code, p_actor: actor, p_pool: pool });
 export const setRoomStatus = (code: string, actor: string, status: RoomStatus) =>
   rpc('set_room_status', { p_code: code, p_actor: actor, p_status: status });
+
+export const startDraft = (code: string, actor: string) => rpc('start_draft', { p_code: code, p_actor: actor });
+export const draftAct = (code: string, actor: string, seq: number, mon: string) =>
+  rpc('draft_act', { p_code: code, p_actor: actor, p_seq: seq, p_mon: mon });
+export const draftTimeout = (code: string, seq: number) => rpc('draft_timeout', { p_code: code, p_seq: seq });
+
+/** How far this phone's clock is from the server's (server minus phone, in ms). */
+export async function serverOffset(): Promise<number> {
+  const t0 = Date.now();
+  const { data, error } = await need().rpc('server_time');
+  const t1 = Date.now();
+  if (error) throw explain(error);
+  return Date.parse(data as string) - (t0 + t1) / 2;
+}
 
 /** Rolls a pool for the room's players in a fresh random draft order. */
 export function rollRoomPool(data: FormatData, s: RoomSettings, rng: Rng = Math.random): RoomPool {

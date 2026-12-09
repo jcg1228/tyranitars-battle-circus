@@ -608,3 +608,85 @@ summary { cursor: pointer; font-weight: 700; min-height: 32px; }
   border-radius: 50%; background: var(--white); border: 2px solid var(--ink); }
 .db-slot-ban .db-ball { opacity: 0.6; filter: grayscale(0.2); }
 .db-slot-ban .db-ball::before { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 3px; background: var(--fail); transform: rotate(-45deg); z-index: 1; }
+
+/* ---------------------------------------------------------------- Draft (slice 6) */
+.draft.has-tray { padding-bottom: 150px; }
+.draft-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0; padding: 10px 14px;
+  background: var(--white); color: var(--ink); border: 4px solid var(--ink); box-shadow: var(--shadow); }
+.draft-banner.is-me { background: var(--poke-yellow-pale); border-color: var(--poke-red); }
+.draft-banner-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.draft-banner-name { margin: 0; font-size: 16px; }
+.draft-banner-sub { margin: 4px 0 0; font-weight: 700; font-size: 14px; }
+.draft-clock { min-width: 72px; text-align: center; font-size: 28px; padding: 10px 6px; background: var(--ink); color: var(--poke-yellow); border: 3px solid var(--ink); }
+.draft-banner.is-low .draft-clock { background: var(--poke-red); color: var(--white); }
+@media (prefers-reduced-motion: no-preference) {
+  .draft-banner.is-me.is-low .draft-clock { animation: clock-pulse 1s steps(2) infinite; }
+}
+@keyframes clock-pulse { 50% { transform: scale(1.08); } }
+
+.up-next { list-style: none; display: flex; gap: 6px; padding: 0; margin: 0 0 12px; overflow-x: auto; align-items: stretch; }
+.up-next-label { align-self: center; font-size: 10px; color: var(--poke-yellow); padding-right: 4px; white-space: nowrap; }
+.up-next-item { display: flex; flex-direction: column; border: 3px solid var(--ink); background: var(--white); color: var(--ink); min-width: 72px; text-align: center; }
+.up-next-item.is-me { outline: 3px solid var(--poke-yellow); }
+.up-next-tag { font-family: var(--font-pixel); font-size: 9px; padding: 3px 4px; }
+.up-next-name { font-weight: 800; font-size: 13px; padding: 3px 6px; white-space: nowrap; }
+
+.draft-feed { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 4px; }
+.feed-item { display: flex; align-items: center; gap: 8px; padding: 2px 10px; background: rgba(255, 255, 255, 0.9); color: var(--ink); border: 2px solid var(--ink); }
+.feed-item.is-new { background: var(--white); border-width: 3px; }
+.feed-item:not(.is-new) { opacity: 0.8; }
+.feed-ban.is-new { background: #ffe1df; }
+.feed-none { display: inline-grid; place-items: center; width: 48px; height: 48px; font-size: 20px; color: var(--poke-red); }
+
+.draft-views { margin: 4px 0 12px; }
+.draft-views .seg-btn { color: var(--ink); }
+.draft-views .seg-btn.on { color: var(--white); }
+.draft-filters { display: grid; gap: 8px; margin-bottom: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.draft-filters .chip { min-height: 44px; padding: 6px 14px; border: 3px solid var(--ink); background: var(--white); color: var(--ink); font-weight: 800; cursor: pointer; }
+.draft-filters .chip.on { background: var(--poke-yellow); color: var(--ink); }
+.draft-filters .chip:focus-visible { outline: 3px solid var(--poke-blue); outline-offset: 2px; }
+
+.draft-card { padding: 0; }
+.draft-card-btn { all: unset; box-sizing: border-box; width: 100%; height: 100%; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+button.draft-card-btn { cursor: pointer; }
+button.draft-card-btn:hover { background: var(--poke-yellow-pale); }
+button.draft-card-btn:focus-visible { outline: 3px solid var(--poke-blue); outline-offset: -6px; }
+.draft-card.is-selected { outline: 5px solid var(--poke-red); outline-offset: -2px; background: var(--poke-yellow-pale); }
+.draft-card.is-taken { background: #d9d6cf; }
+.draft-card.is-taken img, .draft-card.is-taken .types, .draft-card.is-taken .roles { opacity: 0.4; filter: grayscale(0.7); }
+.taken-label { font-size: 12px; font-weight: 800; padding: 1px 6px; background: var(--ink); color: var(--white); }
+.taken-ban { background: var(--poke-red); }
+.taken-anchor { background: var(--yellow); color: var(--ink); }
+
+.draft-calloff { text-align: center; margin: 20px 0 0; }
+.link-button { background: none; border: 0; padding: 10px; min-height: 44px; color: var(--poke-yellow); text-decoration: underline; font: inherit; font-weight: 700; cursor: pointer; }
+
+.draft-tray { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 16px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--ink); border-top: 4px solid var(--poke-yellow); }
+.tray-slots { list-style: none; padding: 0; margin: 0; display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.tray-slot { width: 44px; height: 44px; display: grid; place-items: center; background: #2a3048; border: 2px solid #5a6078; }
+.tray-slot.filled { background: var(--white); border-color: var(--poke-yellow); }
+.tray-slot img { width: 40px; height: 40px; }
+.tray-action { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tray-go { min-width: 220px; }
+.tray-wait { margin: 0; color: var(--white); font-weight: 700; }
+.tray-problem { margin: 0; color: #ffb3ab; font-weight: 700; font-size: 14px; }
+
+.db-now .db-slot { outline: 4px solid var(--poke-yellow); outline-offset: -2px; background: var(--poke-yellow-pale) !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .db-now .db-ball { animation: ball-wobble 1.2s steps(4) infinite; }
+}
+@keyframes ball-wobble { 25% { transform: rotate(-15deg); } 75% { transform: rotate(15deg); } }
+.db-filled { min-height: 64px; }
+
+@media (max-width: 480px) {
+  .draft-banner { padding: 8px; }
+  .draft-banner-name { font-size: 12px; }
+  .draft-banner-sub { font-size: 12px; }
+  .draft-clock { min-width: 56px; font-size: 20px; }
+  .tray-slot { width: 36px; height: 36px; }
+  .tray-slot img { width: 34px; height: 34px; }
+  .tray-go { min-width: 0; width: 100%; }
+  .tray-action { width: 100%; }
+}

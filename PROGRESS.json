@@ -257,41 +257,51 @@
     {
       "id": 6,
       "title": "Draft",
-      "status": "Building",
+      "status": "Ready for review",
       "checklist": [
         {
           "item": "Ban phase runs first: each player bans 1 Pokémon, then anchors are dealt, then the draft fills the rest",
-          "done": false
+          "done": true
         },
         {
           "item": "A full 3-player draft works on three phones with no double picks",
-          "done": false
+          "done": true
         },
         {
           "item": "Timeouts auto-pick",
-          "done": false
+          "done": true
         },
         {
           "item": "Refreshing mid-draft restores the state",
-          "done": false
+          "done": true
         },
         {
           "item": "Cries play on picks",
-          "done": false
+          "done": true
         },
         {
           "item": "The draft screen shows the summit scene with Tyranitar calling the picks",
-          "done": false
+          "done": true
         },
         {
           "item": "Draft sound effects in the draft room (a sound when a pick is made, and when your turn starts)",
-          "done": false
+          "done": true
         }
       ],
-      "howToTest": [],
+      "howToTest": [
+        "On your PC, open https://tyranitars-battle-circus.vercel.app, tap your name, click Start a room. Have Connor and Hayden open the link on their phones and tap their names.",
+        "Roll the pool, then click Start the draft. Every screen switches to the Ban phase with Tyranitar on the summit, a banner with whose turn it is and a countdown, and an Up next strip.",
+        "Each player bans one Pokémon: tap a card, then the big red Ban button in the bar at the bottom. Let one person's ban timer run out on purpose: Tyranitar says they hesitated, and they get no ban.",
+        "After the last ban, Tyranitar deals the anchors (2 each, from the Mid group). They show up in your tray at the bottom and on the board.",
+        "Draft in snake order: tap a card, then Draft [name]. The pick only works on your turn. Each pick plays the Pokémon's cry and a little jingle; your turn plays a ding. Tap the Sound switch in the header to mute.",
+        "Let someone's pick timer run out: Tyranitar picks a strong Pokémon for them, marked (auto).",
+        "Mid-draft, refresh a phone. It comes right back to the same turn and the same time left.",
+        "Try the Pool and Teams buttons. Pool has filters (Top, Mid, Niche, roles, Hide taken); taken cards are greyed out and say who has them. Teams is the draft board filling in live.",
+        "When the last pick is in, everyone sees Draft complete with the full board. The host can click Back to the lobby. (During a draft the host also has Call off the draft at the bottom.)"
+      ],
       "feedback": [],
       "started": "2026-12-08",
-      "submitted": null,
+      "submitted": "2026-12-08",
       "approved": null
     },
     {
